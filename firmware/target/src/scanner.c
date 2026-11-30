@@ -139,6 +139,7 @@ static int sample(void *ctx, uint8_t ain, uint32_t acquisition) {
   if (io_fault)
     return -EIO;
   static bool saadc_calibrated;
+  bool do_calibrate = !saadc_calibrated;
   struct adc_channel_cfg channel = {
       .gain = ADC_GAIN_1_6,
       .reference = ADC_REF_INTERNAL,
@@ -152,7 +153,7 @@ static int sample(void *ctx, uint8_t ain, uint32_t acquisition) {
                              .buffer = &value,
                              .buffer_size = sizeof(value),
                              .resolution = 12,
-                             .calibrate = !saadc_calibrated};
+                             .calibrate = do_calibrate};
   if (err)
     return err;
   err = adc_read(saadc, &seq);
@@ -162,7 +163,8 @@ static int sample(void *ctx, uint8_t ain, uint32_t acquisition) {
   int normalized = yeti_saadc_normalize(value);
   if (normalized < 0)
     return normalized;
-  if (ain == YETI_ADC_AIN && pulse_active) {
+  /* Exclude the one-time boot CALIBRATEOFFSET read from scan timing stats. */
+  if (!do_calibrate && ain == YETI_ADC_AIN && pulse_active) {
     uint32_t elapsed = k_cycle_get_32() - pulse_started;
     timing_min = MIN(timing_min, elapsed);
     timing_max = MAX(timing_max, elapsed);

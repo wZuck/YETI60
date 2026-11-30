@@ -24,7 +24,7 @@
     "firmware/target/config/yeti60.keymap": "bb26bb848769ada293de3ee11fa968692a502139c186fabbda408edadb322979",
     "firmware/target/dts/bindings/kscan/yeti,ec60.yaml": "f9519f67d55c79e5049e197ffca79c90a6130b86624e57a511f976b725f25fcb",
     "firmware/target/src/gpio_modes.h": "3fae72b5f56a0ecddcb21cd68c103612aa2ab219363373b4275381e203796a8b",
-    "firmware/target/src/scanner.c": "49fb9d18c5ed8672d76bdfd1db256d091ed1ccefeb5653d9ae44111110389151",
+    "firmware/target/src/scanner.c": "ca00bfc24035baafb02c55cecdf65880b45497882eaa322d66784df1a8bd055d",
     "firmware/target/src/scanner_control.c": "7214d930f8c4d6144a7d74657e79b14380a336356f508edf59f0fc1ddcf5006a",
     "firmware/target/src/scanner_control.h": "8198cb579fde32f52247776bfc4d07f3fa91969b0c095b3e0633133539f057fd",
     "firmware/target/src/usb_policy.c": "a59aae14ae70c1e90d1d6c053447981ba4e8396a0539311956d67689ef94a0ac",
@@ -96,24 +96,24 @@
     "docs/testing/analog-waveform-inputs.json": "9ff139d65bfb4cff5c05c7a2bb8ca6dbcdf5a8f647cc732b452424baaced841f"
   },
   "published_outputs": {
-    "hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.hex": "048d343d573fba3b9b5a2b448fbffbfadf931d4aa7a5442424bf072e4a6275dd",
-    "hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.bin": "bc21555b3d180ddf040389eef82409727187d71560031c9f6f1b1585c654ea9a",
-    "hardware/e73-hhkb-corner/firmware/releases/calibrator/yeti60-e73.hex": "f7618f818d38fdc9ceb02e96cef1dcbdbf2aabeb5acf5a5a13d3b1efa1cc857c",
-    "hardware/e73-hhkb-corner/firmware/releases/calibrator/yeti60-e73.bin": "b431a3472648bd442296b98235ebe5f0415965b7c65f56c04385bdcf8aa5ee91"
+    "hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.hex": "1b6391d1f67d183aa8575daf3a0809173ce2d617c4ea54839037a8192ada3c4a",
+    "hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.bin": "e3d3deb032904c582cb649146f2228d6dbd2d4d8426e46c13af1248f7d6444bd",
+    "hardware/e73-hhkb-corner/firmware/releases/calibrator/yeti60-e73.hex": "7d30ce4e0c54dbf720d58e22eaa11b2def90c544d0869d3b6b3cdc40b8a894e2",
+    "hardware/e73-hhkb-corner/firmware/releases/calibrator/yeti60-e73.bin": "d7e681e86b17cd355e20bb0369affc25ba9882812a00664923eb66d79095fe6d"
   },
   "evidence": {
-    "hardware/e73-hhkb-corner/firmware/yeti60-target-build.json": "61b9f33b08c6459ef38a96d2651df2a31d676c9e4f422e7990524c0814a37bc3",
-    "hardware/e73-hhkb-corner/firmware/yeti60-target-check.json": "a800947a6cf53a8be01aee903b429c0dddd9311e76bdb5df469ec75215b77a7c",
+    "hardware/e73-hhkb-corner/firmware/yeti60-target-build.json": "fd2d5dfceb93c2d4f87727b5fed9f91eb2c577690145643ee6bedfe12c4a8879",
+    "hardware/e73-hhkb-corner/firmware/yeti60-target-check.json": "b2ec0d41f916e984cba41f7ee60621fae2486ef34474f19619af19ea4f730a80",
     "hardware/e73-hhkb-corner/firmware/yeti60-firmware-simulation.json": "33ab5be501194cb6e6e9ce29d827317e3179b890ebbdf40005055573fa4dc646",
     "hardware/e73-hhkb-corner/firmware/calibration.json": "7bd498d4b0da480c99e8ae7a72c971856a3fdd69f32a8a7343cca6866f49b092",
-    "hardware/e73-hhkb-corner/firmware/gpio-mode-policy.json": "ca2b6b9f03f48de160ca083179d2e8f6eed17d92682e100b061633457aeb6add",
-    "hardware/e73-hhkb-corner/firmware/scan-control.json": "12e2187c38587dcf9882d0b8be7d47cd01cc95af44d6616def4bf6797077884d",
-    "hardware/e73-hhkb-corner/firmware/key-pipeline.json": "32b6222d177d800dd76698a851954f895dacaf1e026f4239645eac9fa6e05016",
-    "hardware/e73-hhkb-corner/firmware/nvs-powercut.json": "b46bde0a4b466043012ca66221ccc0009ad8da7903946c375d881670ca8f01a2",
-    "hardware/e73-hhkb-corner/firmware/firmware-recovery.json": "2f6dd80e3329e72062925f429a4f8413e8e299423d0c33a84a093fdf030af9bf",
-    "hardware/e73-hhkb-corner/firmware/analog-waveform.json": "09c8d1cc1a2f7835d1c65214a06da735b7e2fa6dd17cb3164069eb81d463fcb2",
-    "hardware/e73-hhkb-corner/firmware/usb-event-policy.json": "1cd498abca176da52881ee1a5d0397f3d4bf7ad1b14316c5acbdd262e186d003",
-    "hardware/e73-hhkb-corner/firmware/firmware-suite.json": "274e70b8bc3080e6989adec30f1430d734ab2bb842fd36bb43d9d6399a28bff5"
+    "hardware/e73-hhkb-corner/firmware/gpio-mode-policy.json": "9ae9e07df03e8fd72975a131511f6df25b5cb9dd791b64d73005d7900ddf79ea",
+    "hardware/e73-hhkb-corner/firmware/scan-control.json": "cbb337ee761dfc3f2eb32e67b30d247f3a1bee08f522d3a90fd18440ec2acabf",
+    "hardware/e73-hhkb-corner/firmware/key-pipeline.json": "5b076e099d5332f3d30a2dfb1399e343283d26bab0dc4c696612095b10ba4e89",
+    "hardware/e73-hhkb-corner/firmware/nvs-powercut.json": "1ca5c3456a0e684db3b6a871e51ca038dcde85010139aeb0488b877b735fc1d0",
+    "hardware/e73-hhkb-corner/firmware/firmware-recovery.json": "27ba5a1c22bdf562844b2a9b033175f7e622dd7e3795f6567678d4bf001c3468",
+    "hardware/e73-hhkb-corner/firmware/analog-waveform.json": "bca81e9c354b6cce62f215134c53ad6a014af8922455f0364d682960c172c74c",
+    "hardware/e73-hhkb-corner/firmware/usb-event-policy.json": "9dd9634eb2b2cf768cf045f8e5d1f6f5715423c4003aa2cc572862585c647771",
+    "hardware/e73-hhkb-corner/firmware/firmware-suite.json": "2501e58d96ad6c91a0ecb6f12d199a9bb2569f33b03f9883d9a73014ad9002c5"
   },
   "native_evidence_sha256": "d330a4c84bbb1a296bcffda8bcf2997702fbe6c7e32b73105754871bbfa86fe0",
   "source_PCB_sha256": "91141670a2a7b371c2c121c1481781b0e585ac223b461793f6bc5cf10a037e16",

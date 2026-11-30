@@ -77,7 +77,7 @@
     "NVS_bytes": 32768,
     "write_bytes": 4,
     "global_NVS_CRC": false,
-    "calibration_version": "0x566a390b"
+    "calibration_version": "0xa2a6b2b5"
   },
   "cut_patterns": [
     "before next four-byte unit",
@@ -88,7 +88,7 @@
     "selected 0xaa bits",
     "after final commit before acknowledgement"
   ],
-  "target_build_manifest_sha256": "61b9f33b08c6459ef38a96d2651df2a31d676c9e4f422e7990524c0814a37bc3",
+  "target_build_manifest_sha256": "fd2d5dfceb93c2d4f87727b5fed9f91eb2c577690145643ee6bedfe12c4a8879",
   "resolved_configuration_sha256": "c9d7f99ac78ed6418ee424d65b7c506cbe00e4f82e8773041ab37e6c1c2b64cc",
   "resolved_devicetree_sha256": "2db90ba623a4039eb42c5e50106b0c0a42fd76051aafbffde75f18b5645c53c8",
   "upstream_revision": "10ba6d0cb38bc3d258775d27982f707599320085",
@@ -116,7 +116,7 @@
     "scripts/yeti60_nvs_contract.py": "3a60fc1bf9f44cd3b34f99cff53133a3429cff1929c230a52830611d2935f9e2",
     "tests/yeti60/nvs_shim.h": "c4548497db5d467f17dbe84f95e7afc88796281198fbc59ad9b01e64f00c50ad",
     "tests/yeti60/nvs_powercut.c": "45b629c503d9066816a754c3401e4cb54b7b2c8525f84f73fbcd200086d45528",
-    "firmware/target/src/scanner.c": "49fb9d18c5ed8672d76bdfd1db256d091ed1ccefeb5653d9ae44111110389151",
+    "firmware/target/src/scanner.c": "ca00bfc24035baafb02c55cecdf65880b45497882eaa322d66784df1a8bd055d",
     "firmware/yeti60/calibration.c": "12eef7ea0b6af3cdcf01b8558f81bb767f137f02b8f523a7950861de9f98a3bf",
     "firmware/yeti60/calibration.h": "df57aaa55fc77794eca70fe1c6d092f4476394bc30d7798a84633e6f3fec6f0c",
     "firmware/yeti60/board_pins.h": "600c09916700dd1087d4394d867c3843ed853852be2b890045508fd2d6668773",

@@ -78,7 +78,7 @@
     "firmware/target/config/yeti60.keymap": "bb26bb848769ada293de3ee11fa968692a502139c186fabbda408edadb322979",
     "firmware/target/dts/bindings/kscan/yeti,ec60.yaml": "f9519f67d55c79e5049e197ffca79c90a6130b86624e57a511f976b725f25fcb",
     "firmware/target/src/gpio_modes.h": "3fae72b5f56a0ecddcb21cd68c103612aa2ab219363373b4275381e203796a8b",
-    "firmware/target/src/scanner.c": "49fb9d18c5ed8672d76bdfd1db256d091ed1ccefeb5653d9ae44111110389151",
+    "firmware/target/src/scanner.c": "ca00bfc24035baafb02c55cecdf65880b45497882eaa322d66784df1a8bd055d",
     "firmware/target/src/scanner_control.c": "7214d930f8c4d6144a7d74657e79b14380a336356f508edf59f0fc1ddcf5006a",
     "firmware/target/src/scanner_control.h": "8198cb579fde32f52247776bfc4d07f3fa91969b0c095b3e0633133539f057fd",
     "firmware/target/src/usb_policy.c": "a59aae14ae70c1e90d1d6c053447981ba4e8396a0539311956d67689ef94a0ac",
@@ -102,9 +102,9 @@
   "variants": {
     "normal": {
       "outputs": {
-        "firmware/releases/normal/yeti60-e73.elf": "adfd4652ee509cec67fa83c81b34d0ec79140c02fbe2bf4333c40a74f144dd1c",
-        "firmware/releases/normal/yeti60-e73.hex": "048d343d573fba3b9b5a2b448fbffbfadf931d4aa7a5442424bf072e4a6275dd",
-        "firmware/releases/normal/yeti60-e73.bin": "bc21555b3d180ddf040389eef82409727187d71560031c9f6f1b1585c654ea9a"
+        "firmware/releases/normal/yeti60-e73.elf": "507ae60147b8d02322ed9d1122f8b45edf2f26b029e5a892cb4a3879b9e12e8b",
+        "firmware/releases/normal/yeti60-e73.hex": "1b6391d1f67d183aa8575daf3a0809173ce2d617c4ea54839037a8192ada3c4a",
+        "firmware/releases/normal/yeti60-e73.bin": "e3d3deb032904c582cb649146f2228d6dbd2d4d8426e46c13af1248f7d6444bd"
       },
       "configuration_sha256": "c9d7f99ac78ed6418ee424d65b7c506cbe00e4f82e8773041ab37e6c1c2b64cc",
       "devicetree_sha256": "2db90ba623a4039eb42c5e50106b0c0a42fd76051aafbffde75f18b5645c53c8",
@@ -115,7 +115,7 @@
         "NFC_pins": "GPIO",
         "HEX_NFCPINS_UICR": 4294967294
       },
-      "calibration_version": "0x566a390b",
+      "calibration_version": "0xa2a6b2b5",
       "calibration_scan_configuration": {
         "CONFIG_YETI60_ACTIVE_SCAN_MS": "4",
         "CONFIG_YETI60_IDLE_SCAN_MS": "30",
@@ -140,9 +140,9 @@
     },
     "calibrator": {
       "outputs": {
-        "firmware/releases/calibrator/yeti60-e73.elf": "acaf5a5e4957eff2aafcf47999d335bf45cc360d9029e154400cb2156eea0dee",
-        "firmware/releases/calibrator/yeti60-e73.hex": "f7618f818d38fdc9ceb02e96cef1dcbdbf2aabeb5acf5a5a13d3b1efa1cc857c",
-        "firmware/releases/calibrator/yeti60-e73.bin": "b431a3472648bd442296b98235ebe5f0415965b7c65f56c04385bdcf8aa5ee91"
+        "firmware/releases/calibrator/yeti60-e73.elf": "e25290f9a33d767d7a5c8690ca30238d7e12cc44557201f5803480adcaaaaf65",
+        "firmware/releases/calibrator/yeti60-e73.hex": "7d30ce4e0c54dbf720d58e22eaa11b2def90c544d0869d3b6b3cdc40b8a894e2",
+        "firmware/releases/calibrator/yeti60-e73.bin": "d7e681e86b17cd355e20bb0369affc25ba9882812a00664923eb66d79095fe6d"
       },
       "configuration_sha256": "9a27a39a9d89f5a0443ea4d738ddb938e7d1e31ebbb9209a9f42cbc93f66a972",
       "devicetree_sha256": "63a16eaf5b777a03c33330f12968d83f311fd9e88c2c58da73f5e3415bb22e33",
@@ -153,7 +153,7 @@
         "NFC_pins": "GPIO",
         "HEX_NFCPINS_UICR": 4294967294
       },
-      "calibration_version": "0x566a390b",
+      "calibration_version": "0xa2a6b2b5",
       "calibration_scan_configuration": {
         "CONFIG_YETI60_ACTIVE_SCAN_MS": "4",
         "CONFIG_YETI60_IDLE_SCAN_MS": "30",

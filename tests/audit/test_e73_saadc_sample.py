@@ -101,7 +101,11 @@ int main(void) {
   assert(calibrate_calls == 1 && cursor == 0);
   read_err = 0;
 
-  /* 2. Small negative single-ended SAADC floor noise clamps to 0 (never wraps to 65535 or faults). */
+  /* 2. Small negative single-ended SAADC floor noise clamps to 0 (never wraps to 65535 or faults).
+   * Even if pulse_active is set during the fallback calibrating read, diagnostic timing is excluded. */
+  pulse_started = 10;
+  now_cycles = 999;
+  pulse_active = true;
   int16_t noise_cases[] = {-1, -2, -16, -64};
   for (size_t i = 0; i < sizeof(noise_cases) / sizeof(noise_cases[0]); i++) {
     read_val = noise_cases[i];
@@ -109,6 +113,10 @@ int main(void) {
     assert(res == 0);
     assert(raw[i % 5][i / 5] == 0);
     assert(cursor == i + 1);
+    if (i == 0) {
+      assert(timing_count == 0 && timing_max == 0);
+      pulse_active = false;
+    }
   }
   /* Calibration triggered once on first successful read (plus the earlier failed attempt). */
   assert(calibrate_calls == 2 && last_input_positive == YETI_ADC_AIN + 1);

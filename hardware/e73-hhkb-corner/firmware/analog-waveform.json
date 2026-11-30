@@ -516,11 +516,11 @@
     "scripts/study_yeti60_analog_waveform.py": "90299c523e3f86998098ca22300351097b55c5b7ee35c3a0bde5d1dc7789ede9",
     "docs/testing/analog-waveform-inputs.json": "9ff139d65bfb4cff5c05c7a2bb8ca6dbcdf5a8f647cc732b452424baaced841f",
     "hardware/ec60-nrf52840/netlist.xml": "8fbe1876d909ea96865a2380070f058f84359f6b0a8d7f8c82091a876db0fdad",
-    "firmware/target/src/scanner.c": "49fb9d18c5ed8672d76bdfd1db256d091ed1ccefeb5653d9ae44111110389151",
+    "firmware/target/src/scanner.c": "ca00bfc24035baafb02c55cecdf65880b45497882eaa322d66784df1a8bd055d",
     "firmware/target/src/gpio_modes.h": "3fae72b5f56a0ecddcb21cd68c103612aa2ab219363373b4275381e203796a8b",
     "firmware/target/src/scanner_control.c": "7214d930f8c4d6144a7d74657e79b14380a336356f508edf59f0fc1ddcf5006a",
     "firmware/target/src/scanner_control.h": "8198cb579fde32f52247776bfc4d07f3fa91969b0c095b3e0633133539f057fd",
-    "docs/audit/yeti60-target-check.json": "a800947a6cf53a8be01aee903b429c0dddd9311e76bdb5df469ec75215b77a7c",
+    "docs/audit/yeti60-target-check.json": "b2ec0d41f916e984cba41f7ee60621fae2486ef34474f19619af19ea4f730a80",
     "firmware/yeti60/core.c": "69a690fccfd063fb2e93362371ad9dcef6944080039bddf52123f8e7d8852dd1",
     "firmware/yeti60/core.h": "af43009d5e105b4afc7d8d8300c0951e1a098b715750b758b68d212f4dbb5849",
     "firmware/yeti60/board_pins.h": "600c09916700dd1087d4394d867c3843ed853852be2b890045508fd2d6668773",
@@ -529,9 +529,9 @@
   },
   "outputs": {
     "docs/testing/images/analog-waveform.png": "7b2b23d31af24ceabfbcf835e2ceb1921d22b7ae7f2ee7ce69138fac5793dea6",
-    "docs/testing/images/analog-waveform.svg": "0a38154bb9478ed53f57d7451f0f46f0f3664d99599eeb5384c15c910dc4967c",
+    "docs/testing/images/analog-waveform.svg": "b1980028648e2013d398f1f05cc9e9580a1aad2a8a3ff351c16b3e54ba3d997d",
     "docs/testing/images/analog-waveform.zh-CN.png": "1af970fb8b87e3b77cbfdc248e2f39e2d9d291cbd2a4fc84632b93ff5bf21f81",
-    "docs/testing/images/analog-waveform.zh-CN.svg": "8f1ee09b551570d724b6a293a2b3992d9d874c7700a0dd6bb31531c6569d3339",
+    "docs/testing/images/analog-waveform.zh-CN.svg": "c892cea8d317e095994e740b2e4d2c0e1e795833092f12a6671f61eb792f5841",
     "docs/testing/analog-waveform-sensitivity.csv": "85f36ffa03e52d3c460ad741052afe7bdb1bce02ac5aa6e1ac29057ef41d9bda"
   },
   "diagnostic_counter": {
