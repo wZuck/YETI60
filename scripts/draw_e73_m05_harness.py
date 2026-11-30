@@ -21,7 +21,7 @@ from e73_service_leads import BATTERY_GUIDE_STATIONS, flex_routes
 
 
 def draw(routes, outlines, exits, phase_windows, zh):
-    plt.rcParams['font.family'] = ['Arial Unicode MS', 'DejaVu Sans']
+    plt.rcParams['font.family'] = ['Arial Unicode MS', 'Noto Sans CJK SC', 'Droid Sans Fallback', 'DejaVu Sans']
     fig, ax = plt.subplots(figsize=(12, 6.3), layout='constrained')
     for outline in outlines:
         ring = outline['outer']

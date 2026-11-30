@@ -38,8 +38,8 @@
     "hardware/e73-corner-harness-spec.json": "015f0904c0868a9563cf9e797a1e858f4b8eb31116829e525f27e6bcf57b930c",
     "hardware/e73-corner-spec.json": "96a845ae9421b2b1e38ecc8aca5baacaed0d759f34f6b1c8d65cbdc0347b12a5",
     "scripts/interconnect_geometry.py": "a3ea2cd5cbe15cfa5aebaf89d961e3387e9c183e147564f27fa4d5aa9477c5c2",
-    "hardware/e73-hhkb-corner/audit/service-case-m05.json": "92e3755f1254cc86fa818798573a54cc7bca349776a93673d3b080d8f68707ae",
-    "hardware/e73-hhkb-corner/audit/m05-harness.json": "5b265d55b7ba9959574f9b87df53e3deedfed3aed6215f964cee13dd6e259312",
+    "hardware/e73-hhkb-corner/audit/service-case-m05.json": "fc7bffcfe085896cbe5c300c06508f9559b489896116f8f345f46f268c6eb279",
+    "hardware/e73-hhkb-corner/audit/m05-harness.json": "ad5300c3b30c228d017f64caebf1bfa200abcb4064f24ac2a71d49afd10e3343",
     "hardware/e73-corner-retention-spec.json": "45fbaa8132a87181daf1d9139ecb7b2ccb5db6e6dda8ea1d43db69d0c0c081b1",
     "delivery/YETI60-E73/02-mechanical/front-retainer-coupon/fit-reference-DO-NOT-UPLOAD.step": "a69e43c84b4ec15762ed2434ba30d1bf269f73ab366a4ffcd7ec581d2daf3743",
     "scripts/e73_service_leads.py": "4ce7fbde3e959b7b89c1b2d7408820da6e961bfc3fb36b9f8d56fa714af83ec5",
@@ -188,7 +188,7 @@
         "wires": 9
       },
       "minimum_image_border_fraction": 0.05357140302658081,
-      "sha256": "45e2f285a930fc7bb85e76853b27c3df3727b3f85903e255f461dc6a57c918e7"
+      "sha256": "0e503c288ce07caf31a3f8a7b3fdd887a3c3841a99f39d0023f24151d2e9c016"
     },
     "exploded": {
       "objects_by_group": {
@@ -217,7 +217,7 @@
         "wires": 9
       },
       "minimum_image_border_fraction": 0.05357128754258156,
-      "sha256": "0f1981102ab2d021eed7c5e7710737f89b5a8ab0cd7bcb7a02eb4fa736ca0538"
+      "sha256": "da3972c9ff01e36ae88e987d6faf5f6cef6071e10f15793e5f25dbd0132f1e44"
     },
     "interior": {
       "objects_by_group": {
@@ -231,7 +231,7 @@
         "wires": 9
       },
       "minimum_image_border_fraction": 0.053571343421936035,
-      "sha256": "429f4a6b27f27a7b298c3da194d7d21e70387722d1d0206a73450de3d6af0624"
+      "sha256": "250d039352884560a131bc5260a4d966c91b895f7ac4abcc0a05239e166c6237"
     },
     "pcb-underside": {
       "objects_by_group": {
@@ -239,7 +239,7 @@
         "pcb": 9
       },
       "minimum_image_border_fraction": 0.053571343421936035,
-      "sha256": "a8ef1c8a0b5c142a905cea61796107952fdf095f6c374e2884e62257bf884230"
+      "sha256": "8d59996aa3c6eceb7998cd89611c53f21d3d400d3059a07146e914a88e5e015f"
     },
     "case-underside": {
       "objects_by_group": {
@@ -248,15 +248,15 @@
         "covers": 2
       },
       "minimum_image_border_fraction": 0.053571105003356934,
-      "sha256": "5d517e58989e6edb623d73f00927b22c37bf550c07b0f4a164500cb96eb22990"
+      "sha256": "b8404047a155cb1ba3c102d748c06d180b137623d888722a6f1f6ba372725445"
     }
   },
   "outputs": {
-    "renders/e73-corner-assembly/assembled.png": "45e2f285a930fc7bb85e76853b27c3df3727b3f85903e255f461dc6a57c918e7",
-    "renders/e73-corner-assembly/exploded.png": "0f1981102ab2d021eed7c5e7710737f89b5a8ab0cd7bcb7a02eb4fa736ca0538",
-    "renders/e73-corner-assembly/interior.png": "429f4a6b27f27a7b298c3da194d7d21e70387722d1d0206a73450de3d6af0624",
-    "renders/e73-corner-assembly/pcb-underside.png": "a8ef1c8a0b5c142a905cea61796107952fdf095f6c374e2884e62257bf884230",
-    "renders/e73-corner-assembly/case-underside.png": "5d517e58989e6edb623d73f00927b22c37bf550c07b0f4a164500cb96eb22990"
+    "renders/e73-corner-assembly/assembled.png": "0e503c288ce07caf31a3f8a7b3fdd887a3c3841a99f39d0023f24151d2e9c016",
+    "renders/e73-corner-assembly/exploded.png": "da3972c9ff01e36ae88e987d6faf5f6cef6071e10f15793e5f25dbd0132f1e44",
+    "renders/e73-corner-assembly/interior.png": "250d039352884560a131bc5260a4d966c91b895f7ac4abcc0a05239e166c6237",
+    "renders/e73-corner-assembly/pcb-underside.png": "8d59996aa3c6eceb7998cd89611c53f21d3d400d3059a07146e914a88e5e015f",
+    "renders/e73-corner-assembly/case-underside.png": "b8404047a155cb1ba3c102d748c06d180b137623d888722a6f1f6ba372725445"
   },
   "case_bounds_mm": {
     "top": [

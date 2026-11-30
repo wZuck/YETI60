@@ -89,7 +89,7 @@ def path_model():
 
 
 def draw(geometry, zh):
-    plt.rcParams["font.family"] = ["Arial Unicode MS", "DejaVu Sans"]
+    plt.rcParams["font.family"] = ["Arial Unicode MS", "Noto Sans CJK SC", "Droid Sans Fallback", "DejaVu Sans"]
     fig = plt.figure(figsize=(11.5, 8.3), layout="constrained")
     grid = fig.add_gridspec(3, 2, height_ratios=[1.3, 1, 1], width_ratios=[2.45, 1])
     top = fig.add_subplot(grid[0, :])

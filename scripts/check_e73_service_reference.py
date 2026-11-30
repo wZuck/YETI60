@@ -25,7 +25,7 @@ from e73_service_leads import (
 
 
 def draw(seated, parked, zh):
-    plt.rcParams['font.family'] = ['Arial Unicode MS', 'DejaVu Sans']
+    plt.rcParams['font.family'] = ['Arial Unicode MS', 'Noto Sans CJK SC', 'Droid Sans Fallback', 'DejaVu Sans']
     fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.8), layout='constrained')
     labels = ('接合', '脱开并停放') if zh else ('Seated', 'Unplugged and parked')
     for ax, family, pin, limits in (

@@ -24,7 +24,7 @@ def main():
   writer=csv.writer(f,lineterminator="\n");writer.writerow(['线束','主板位号','主板针号','远端位号','远端针号','颜色','自由长度_mm','长度定义','状态'])
   for row in rows:writer.writerow([{'usb':'USB','power':'电源桥','battery':'电池'}[row['Harness']],row['MainboardReference'],row['MainboardPin'],row['FarReference'],row['FarPin'],{'red':'红','black':'黑','white':'白','green':'绿','yellow':'黄'}[row['Color']],row['FreeLength_mm'],'两插头出口面／保护包应力释放面之间的绝缘长度，不是裁线长度','工程目标；固定件及供应商压接仍待验收'])
  outputs[str(target.relative_to(ROOT))]=sha(target)
- plt.rcParams['font.family']=['Arial Unicode MS','DejaVu Sans'];plt.rcParams['svg.hashsalt']='yeti60-e73-corner-harness'
+ plt.rcParams['font.family']=['Arial Unicode MS','Noto Sans CJK SC','Droid Sans Fallback','DejaVu Sans'];plt.rcParams['svg.hashsalt']='yeti60-e73-corner-harness'
  for zh in [False,True]:
   fig=plt.figure(figsize=(14,9),facecolor='#f3f1e8');grid=fig.add_gridspec(2,2,height_ratios=[1.25,1],width_ratios=[1.1,1]);ax=fig.add_subplot(grid[0,:]);zoom=fig.add_subplot(grid[1,0]);info=fig.add_subplot(grid[1,1]);info.axis('off')
   for view in [ax,zoom]:

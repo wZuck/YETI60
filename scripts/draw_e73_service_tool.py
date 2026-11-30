@@ -15,7 +15,7 @@ from check_e73_corner_service import read, sha, verify
 
 
 def draw(profile, zh):
-    plt.rcParams['font.family'] = ['Arial Unicode MS','DejaVu Sans']
+    plt.rcParams['font.family'] = ['Arial Unicode MS', 'Noto Sans CJK SC', 'Droid Sans Fallback', 'DejaVu Sans']
     fig, (ax, front) = plt.subplots(1, 2, figsize=(8.8,5.0), layout='constrained')
     ax.add_patch(Polygon(profile['outline'], closed=True, facecolor='#bacece', edgecolor='#2c4f50'))
     for x,z,r in profile['holes']:

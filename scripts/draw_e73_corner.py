@@ -23,7 +23,7 @@ def main():
         assert sha(ROOT / name) == digest, ('Stale drawing proof', name)
     data = json.loads((ROOT / '.assembly-work/e73-corner/native-layout.json').read_text())
     assert data['pcb_sha256'] == sha(pcb_path)
-    plt.rcParams['font.family'] = ['Arial Unicode MS', 'DejaVu Sans']
+    plt.rcParams['font.family'] = ['Arial Unicode MS', 'Noto Sans CJK SC', 'Droid Sans Fallback', 'DejaVu Sans']
     plt.rcParams['svg.hashsalt'] = 'yeti60-e73-hhkb-corner'
     outputs = {}
     for zh in [False, True]:

@@ -16,7 +16,7 @@ def main():
   for section in ['source_sha256','outputs']:
    for rel,digest in report[section].items():assert sha(ROOT/rel)==digest,('Stale retention drawing input',rel)
  study,prints,harness=reports;parts=study['variants'][0]['parts'];assert len(parts)==33 and len(prints['rigid_parts'])==16
- outputs={};plt.rcParams['font.family']=['Arial Unicode MS','DejaVu Sans'];plt.rcParams['svg.hashsalt']='yeti60-e73-retention'
+ outputs={};plt.rcParams['font.family']=['Arial Unicode MS','Noto Sans CJK SC','Droid Sans Fallback','DejaVu Sans'];plt.rcParams['svg.hashsalt']='yeti60-e73-retention'
  for zh in [False,True]:
   fig=plt.figure(figsize=(14,10),facecolor='#f3f1e8');gs=fig.add_gridspec(3,2,height_ratios=[1.1,1,1]);plan=fig.add_subplot(gs[0,:]);left=fig.add_subplot(gs[1,0]);right=fig.add_subplot(gs[1,1]);info=fig.add_subplot(gs[2,:]);info.axis('off')
   for ax in [plan,left,right]:
