@@ -46,7 +46,8 @@ AUDIT = CORNER / "audit"
 CASE_DIR = BASE / "service-case-m05"
 C5_REPORT = "docs/audit/yeti60-daughterboard.json"
 C5_STEP = "hardware/usb-daughterboard/C5-JSH-clearance.step"
-KICAD_PYTHON = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
+import os
+KICAD_PYTHON = os.environ.get("KICAD_PYTHON", "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3")
 STATIONS = ("USB-F1", "USB-F2")
 TRIAL_SURFACE_ERROR_MM = .20
 TRIAL_SEAT_MINIMUM_LATERAL_GAP_MM = .20

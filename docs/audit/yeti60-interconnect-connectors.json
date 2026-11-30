@@ -19,7 +19,7 @@
       "board_angle_deg": -90.0,
       "step": {
         "path": ".assembly-work/interconnect/main-sh.step",
-        "sha256": "10d9c265c32c74bcc3722a9a173e96e1a07eb37b16f302a6f63707b2a99d7eab",
+        "sha256": "5e7d95db55c62392a029cf78d7fb08cab07fe377e86fc417739356c0b1854389",
         "model_source": "KiCad Connector_JST.3dshapes/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.step",
         "model_source_sha256": "4b0f89a75d3758add0041ca9e5ded3a780c23ef4e3e99bcc398b41177dff5d0f"
       }
@@ -60,6 +60,6 @@
     "docs/audit/yeti60-assembly.json": "cb29983409482a311dc39aff1bae88bfec06f2a62e191bf8688d288898a0c0fe",
     "hardware/ec60-nrf52840/YAECKB.pretty/JST-SR-4__J1.kicad_mod": "1e791e4505712fa9296ed34f36e25e3a0a5b0167d4691488ce0ef5326efe7a4d",
     "hardware/ec60-nrf52840/YAECKB.pretty/JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal__J2.kicad_mod": "efa97452c93659b1ebc0573930cd343d2cb372b2932f80d1580f579ad1dc3b1f",
-    "scripts/export_yeti60_interconnects.py": "e00be22d05015ee6538a70acedd1ac22e00e18b554518bfcdc84f329b72376ed"
+    "scripts/export_yeti60_interconnects.py": "65f84a635586118389266c0d002c4c567b7de0922371cd8d034a4262608fbb57"
   }
 }

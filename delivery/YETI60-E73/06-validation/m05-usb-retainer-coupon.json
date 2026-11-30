@@ -4,7 +4,7 @@
   "manufacturing_released": false,
   "physical_verification": false,
   "factory_process_qualified": false,
-  "recess_report_sha256": "fc728bdce2bdabc7d33aad31bb78cbcc5971159a3612fc4995d2d926cead88dc",
+  "recess_report_sha256": "ff05f996523a9204afffc73548636996ab2f6ab6fd215098affa72f6446e1752",
   "hypothetical_surface_point_error_L2_mm": 0.2,
   "published_connected_part_count_max": 10,
   "published_connection_web_mm_must_exceed": 1.5,
@@ -676,9 +676,9 @@
     }
   },
   "files_sha256": {
-    "02-mechanical/front-retainer-coupon/M05-front-guides-SLA-COUPON.stl": "cd5cc926f9bdaaebf7b60487f735744eecaffa870bd86e9673d33eb3bde29716",
-    "02-mechanical/front-retainer-coupon/M05-front-floor-SLA-COUPON.stl": "498e1679da1d6be643bfd16b62593cf4d0038a0fc6a4c4ac30fb9c357f4b114f",
-    "02-mechanical/front-retainer-coupon/fit-reference-DO-NOT-UPLOAD.step": "a92ddd39f295d5b6e275fac8e6b9a96ea5d9bb5287a74271159364a0aacf7a80",
+    "02-mechanical/front-retainer-coupon/M05-front-guides-SLA-COUPON.stl": "222afeec81319f3db9dc6f5a4d0dd2a47cdec48711cedaf990b1db3a6016f089",
+    "02-mechanical/front-retainer-coupon/M05-front-floor-SLA-COUPON.stl": "3f4d50dcfc16b7446e7a675896df8c763f0e3f8957c0b3615cf7e9c61117d652",
+    "02-mechanical/front-retainer-coupon/fit-reference-DO-NOT-UPLOAD.step": "a69e43c84b4ec15762ed2434ba30d1bf269f73ab366a4ffcd7ec581d2daf3743",
     "02-mechanical/front-retainer-coupon/cut-map.svg": "32be293b52bdd4c5e858a12404790951ff239488eff64ff25776b25cbfa670a7"
   },
   "source_sha256": {
@@ -687,10 +687,10 @@
     "hardware/e73-corner-harness-spec.json": "015f0904c0868a9563cf9e797a1e858f4b8eb31116829e525f27e6bcf57b930c",
     "mechanical/e73-fit-spec.json": "10a3810181938c59512117b1f137a75ff824b4f14d0634e2aa9d6caec29451a8",
     "mechanical/assembly-spec.json": "70ffe081e664c3868febb0f4549ebc9c10e43a25ee4164893628805d693e6a81",
-    "hardware/e73-hhkb-corner/audit/harness-native.json": "99b5692eb2929f82c4e749c8c7fe3bb777cab7289ec502e1ca6193cc749c777a",
-    "hardware/e73-hhkb-corner/mechanical/service-case-m05/bottom-m05-REVIEW.step": "4f6a72e62dcf592945097c293bb3ca795cc395b6915328bb41256eb37c7cf007",
-    "scripts/check_e73_retainer_recess.py": "3ecfe8844f72245880abeb1b2e12fc02d0cdbf68179f2e20e3d6f728aa672eee",
-    "scripts/check_e73_delivery.py": "f8a2cefaf99387fa8c21423e12a25d70dddad486b06d88e7680799e77abd524e",
+    "hardware/e73-hhkb-corner/audit/harness-native.json": "845eb9ee362047a6e96a302309ea58aef73cbe6cac4769a533d336e54bd7c12a",
+    "hardware/e73-hhkb-corner/mechanical/service-case-m05/bottom-m05-REVIEW.step": "b70d98dc93f63633883e3fd5e1c698f3f132e43a0b445d6595671aa5d0368ca7",
+    "scripts/check_e73_retainer_recess.py": "6640d56b3cb9381520803a73f951890d9a990fd86b4945f1c03f50cf26e6d5bd",
+    "scripts/check_e73_delivery.py": "f38b197e6c94a7abea5c647943d7e55953e4188e522cda4292d994b0f77cfdc1",
     "scripts/e73_corner_retention.py": "225a62f28ebf9f2861ed903ba005c265b306c5265b11dbb77b66fdc9a5e66dbc",
     "scripts/export_e73_retention_prints.py": "a9e3e667dacbf5b901e8e05144b9c04ec021882b01fd6fd282007e7c6783d86d",
     "scripts/e73_retention_channels.py": "fd7d56c149a25bd4b50eb8a3e59986d473308ab4559e2529697d39cdfa2de819"

@@ -59,12 +59,12 @@
     {
       "case": "commit-before-payload",
       "exit_code": -6,
-      "output": "Assertion failed: (!strcmp(scenario,\"first-save\") || !strcmp(scenario,\"legacy-replacement\")), function verify, file nvs_powercut.c, line 151."
+      "output": "powercut: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/nvs_powercut.c:151: void verify(const char *): Assertion `!strcmp(scenario,\"first-save\") || !strcmp(scenario,\"legacy-replacement\")' failed."
     },
     {
       "case": "omit-live-GC-sentinel",
       "exit_code": -6,
-      "output": "Assertion failed: (nvs_read(&fs,SENTINEL_ID,value,sizeof(value))==sizeof(value)), function verify, file nvs_powercut.c, line 161."
+      "output": "powercut: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/nvs_powercut.c:161: void verify(const char *): Assertion `nvs_read(&fs,SENTINEL_ID,value,sizeof(value))==sizeof(value)' failed."
     }
   ],
   "post_recovery_resave_verified": true,
@@ -77,7 +77,7 @@
     "NVS_bytes": 32768,
     "write_bytes": 4,
     "global_NVS_CRC": false,
-    "calibration_version": "0x5cce7482"
+    "calibration_version": "0x566a390b"
   },
   "cut_patterns": [
     "before next four-byte unit",
@@ -88,8 +88,8 @@
     "selected 0xaa bits",
     "after final commit before acknowledgement"
   ],
-  "target_build_manifest_sha256": "52a2765699da0b4e4b309f1c3871e5774c54f02386920e4b094f3473441149d0",
-  "resolved_configuration_sha256": "f77e2739958b227b96066459ed298b6ab305c6dc7579df19309381a06711b877",
+  "target_build_manifest_sha256": "61b9f33b08c6459ef38a96d2651df2a31d676c9e4f422e7990524c0814a37bc3",
+  "resolved_configuration_sha256": "c9d7f99ac78ed6418ee424d65b7c506cbe00e4f82e8773041ab37e6c1c2b64cc",
   "resolved_devicetree_sha256": "2db90ba623a4039eb42c5e50106b0c0a42fd76051aafbffde75f18b5645c53c8",
   "upstream_revision": "10ba6d0cb38bc3d258775d27982f707599320085",
   "upstream_sha256": {
@@ -116,7 +116,7 @@
     "scripts/yeti60_nvs_contract.py": "3a60fc1bf9f44cd3b34f99cff53133a3429cff1929c230a52830611d2935f9e2",
     "tests/yeti60/nvs_shim.h": "c4548497db5d467f17dbe84f95e7afc88796281198fbc59ad9b01e64f00c50ad",
     "tests/yeti60/nvs_powercut.c": "45b629c503d9066816a754c3401e4cb54b7b2c8525f84f73fbcd200086d45528",
-    "firmware/target/src/scanner.c": "97ce44e37c169145e2fcfc54e3612fcef8e9dbe68f1c2390a29e6c8995842f40",
+    "firmware/target/src/scanner.c": "49fb9d18c5ed8672d76bdfd1db256d091ed1ccefeb5653d9ae44111110389151",
     "firmware/yeti60/calibration.c": "12eef7ea0b6af3cdcf01b8558f81bb767f137f02b8f523a7950861de9f98a3bf",
     "firmware/yeti60/calibration.h": "df57aaa55fc77794eca70fe1c6d092f4476394bc30d7798a84633e6f3fec6f0c",
     "firmware/yeti60/board_pins.h": "600c09916700dd1087d4394d867c3843ed853852be2b890045508fd2d6668773",

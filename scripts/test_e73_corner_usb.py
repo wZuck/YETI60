@@ -42,7 +42,8 @@ def main():
     pcb.ZONE_FILLER(board).Fill(board.Zones());pcb.SaveBoard(str(path),board)
     copper=WORK/'copper.json'
     subprocess.run([sys.executable,str(ROOT/'scripts/export_e73_corner_geometry.py'),'--pcb',str(path),'--output',str(copper)],check=True,capture_output=True)
-    command=['uv','run','--python','3.14.7','--with-requirements',str(ROOT/'requirements-audit.txt'),'python',
+    import os
+    command=['uv','run','--offline','--python',os.environ.get('AUDIT_PYTHON','3.14.7'),'--with-requirements',str(ROOT/'requirements-audit.txt'),'python',
              str(ROOT/'scripts/check_e73_corner_usb.py'),'--require-pass','--spec',str(fixture_spec),'--copper',str(copper)]
     result=subprocess.run(command,text=True,capture_output=True);(WORK/'check.log').write_text(result.stdout+result.stderr)
     failed=json.loads((WORK/'audit/USB-reference.json').read_text())

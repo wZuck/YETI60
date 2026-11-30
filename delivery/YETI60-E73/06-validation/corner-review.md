@@ -4,7 +4,7 @@
 
 **Selected development direction; manufacturing remains on hold.** The [native corner project](../01-pcb/source/EC60-nRF52840.kicad_pro) and [replay specification](https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-spec.json) replace the upper-right module position for development. This candidate is not an order package. Older upper-right acceptance reports do not qualify this revision.
 
-The right-corner layout moves C31, the existing 100 nF 0402 VDD decoupling capacitor, beside the module supply escape. Its local connection is approximately 1.17 mm. Only the E73 module is front-mounted, between the PCB and plate. J4 USB input retains its back-side pose; J5 stays at the same back-side origin and rotates 180 degrees, preserving the already-made UDB-C-JSH C5 daughterboard and its interfaces. The retained 1.6 mm steel plate and case exterior are unchanged. No additional lower-right floor cut is required by the selected placement; the earlier back-mounted trial did not retain the required floor-wall reserve.
+The right-corner layout moves C31 (100 nF 0402) and C30 (10 µF 0603), the existing VDD decoupling capacitors, beside the U1.19 supply escape (local connections ~1.17 mm and ~2.34 mm), retiring the legacy top-right +3.3 V stub. Only the E73 module is front-mounted, between the PCB and plate. J4 USB input retains its back-side pose; J5 stays at the same back-side origin and rotates 180 degrees, preserving the already-made UDB-C-JSH C5 daughterboard and its interfaces. The retained 1.6 mm steel plate and case exterior are unchanged. No additional lower-right floor cut is required by the selected placement; the earlier back-mounted trial did not retain the required floor-wall reserve.
 
 ![Actual PCB geometry and corner detail](corner-layout.png)
 
@@ -17,6 +17,7 @@ Coordinates are PCB top-view coordinates in millimetres, including back-mounted 
 | U1, E73-2G4M08S1C | 332, 195 | 0° | Front |
 | J4, USB input | 346.1, 110.7 | 90° | Back, retained |
 | J5, power bridge | 335.5, 117.5 | 180° | Back, rotated for cable clearance |
+| C30, 3.3 V bulk decoupling | 327.8, 187.8 | 180° | Back |
 | C31, 3.3 V decoupling | 329, 189.7 | 180° | Back |
 | C32, VBUS capacitor | 336.5, 194 | 180° | Back |
 | R24, COL14 pull-down | 319, 194 | −90° | Back |
@@ -36,13 +37,13 @@ The nominal module body occupies **X 332–350, Y 182–195**. The provisional l
 
 The steel plate remains above the antenna band. Its projection covers the nominal 39 mm² band; a copper keepout does not remove that metal. The requested 2–3 m range remains a physical acceptance target. Confirm the keepout with Ebyte and test the assembled board with normal hand positions and orientations. Zero body overlap with active sensing copper does not prove EC noise immunity.
 
-The nominal PCB-to-plate gap is 4.6 mm. Maximum installed heights, including solder and seating, are 3.2 mm for U1/J4/J5, 0.65 mm for C31, 1.0 mm for C32 and 0.6 mm for R24/R25. These are inspection requirements, not vendor maximum-height certifications. Only U1 consumes the front gap. Check NiZ lower flanges/clips, stabilizers, all fasteners, mated plugs, withdrawal sweeps and flexible wires against the final board revision. Body-box checks alone do not establish full assembly fit.
+The nominal PCB-to-plate gap is 4.6 mm. Maximum installed heights, including solder and seating, are 3.2 mm for U1/J4/J5, 1.0 mm for C30/C32, 0.65 mm for C31 and 0.6 mm for R24/R25. These are inspection requirements, not vendor maximum-height certifications. Only U1 consumes the front gap. Check NiZ lower flanges/clips, stabilizers, all fasteners, mated plugs, withdrawal sweeps and flexible wires against the final board revision. Body-box checks alone do not establish full assembly fit.
 
 J4 and C5 retain their poses; J5 retains its origin and reverses its cable exit. Do not change the C5 board. Existing cable specifications are reference inputs; the complete final assembly and service motion still need to be checked before declaring the harness accepted. Battery selection remains the protected 1S 1600 mAh pack envelope, 85 × 43 × 4.8 mm, with supplier electrical and protection parameters pending confirmation.
 
 ## Current checkpoint
 
-The [base routing patch](https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-routing.json) contains 446 traces and 81 vias. A source-bound [J5 orientation repair](j5-repair.json) then retires 12 copper primitives and adds 13, preserving USB data geometry and all effective sensing lands. Native routing has zero violation errors, zero unconnected items and zero schematic-parity differences. Fabrication and complete assembly release remain open. Dangling copper and off-centre via connections have been repaired. The 100 remaining courtyard warnings are checked against non-purchased geometry and the procurement table; purchased-part courtyard omissions fail the checker. This is not a zero-warning claim.
+The [base routing patch](https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-routing.json) contains 446 traces and 81 vias. A source-bound [J5 orientation repair](j5-repair.json) then retires 12 copper primitives and adds 13, followed by the power/aperture repairs and a source-bound [C30 decoupling relocation](https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-c30-repair.json) (retiring 5 legacy stub segments and adding 1 local 0.30 mm B.Cu +3.3 V trace with 0 new vias), preserving USB data geometry and all effective sensing lands. Native routing has zero violation errors, zero unconnected items and zero schematic-parity differences. Fabrication and complete assembly release remain open. Dangling copper and off-centre via connections have been repaired. The 100 remaining courtyard warnings are checked against non-purchased geometry and the procurement table; purchased-part courtyard omissions fail the checker. This is not a zero-warning claim.
 
 | Gate | Current evidence and disposition |
 |---|---|

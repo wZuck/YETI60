@@ -6,6 +6,7 @@ The generated report deliberately records open connections and failed gates.
 """
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 import shutil
@@ -17,7 +18,7 @@ from kicad_sexpr import Atom, child, children, dumps, loads, symbol_pins
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / 'hardware/e73-corner-spec.json'
-CLI = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
+CLI = os.environ.get('KICAD_CLI', '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli')
 NAME = 'EC60-nRF52840'
 
 
@@ -122,8 +123,14 @@ def main():
         from e73_corner_connector_repair import validate_patch
         header_repair=validate_patch(json.loads((ROOT/s['post_route_header_repair']).read_text()))
         assert s['other_placements_PCB_mm'][header_repair['part']]==header_repair['final_pose']
+    decoupling_repair=None
+    if s.get('post_route_decoupling_repair'):
+        from e73_corner_c30_repair import validate_patch as validate_decoupling_patch
+        decoupling_repair=validate_decoupling_patch(json.loads((ROOT/s['post_route_decoupling_repair']).read_text()))
+        assert s['other_placements_PCB_mm'][decoupling_repair['part']]==decoupling_repair['final_pose']
     for ref, pose in s['other_placements_PCB_mm'].items():
         if header_repair and ref==header_repair['part']:pose=header_repair['expected_pose']
+        if decoupling_repair and ref==decoupling_repair['part']:pose=decoupling_repair['expected_pose']
         wanted_side = pcb.F_Cu if ref in s['front_parts'] else pcb.B_Cu
         if fps[ref].GetLayer() != wanted_side:
             fps[ref].Flip(fps[ref].GetPosition(), pcb.FLIP_DIRECTION_TOP_BOTTOM)
@@ -284,6 +291,11 @@ def main():
 
         removed.extend(apply(pcb_path))
         inputs.append(ROOT/'scripts/study_e73_aperture_repair.py')
+    if decoupling_repair:
+        from e73_corner_c30_repair import apply
+
+        removed.extend(apply(pcb_path, decoupling_repair))
+        inputs.extend([ROOT/s['post_route_decoupling_repair'], ROOT/'scripts/e73_corner_c30_repair.py'])
     plugin = pcb.PCB_IO_MGR.FindPlugin(pcb.PCB_IO_MGR.KICAD_SEXP)
     plugin.FootprintSave(str(out / 'YAECKB.pretty'), fps['REF**'])
     # Remove the two unused sensing symbols and only their generated dedicated

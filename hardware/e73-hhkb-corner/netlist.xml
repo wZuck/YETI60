@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/wzy/.codex/worktrees/yeti60-e73/YAECKB/hardware/e73-hhkb-corner/EC60-nRF52840.kicad_sch</source>
+    <source>/home/wzuck/workspace/YETI60/hardware/e73-hhkb-corner/EC60-nRF52840.kicad_sch</source>
     <date>2000-01-01T00:00:00</date>
-    <tool>Eeschema 10.0.7</tool>
+    <tool>Eeschema 10.0.8-10.0.8~ubuntu24.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>EC60 / single nRF52840 / rear USB daughterboard</title>
@@ -1329,8 +1329,8 @@
             <pin num="12"/>
             <pin num="16"/>
             <pin num="13"/>
-            <pin num="8"/>
             <pin num="17"/>
+            <pin num="8"/>
             <pin num="10"/>
             <pin num="11"/>
             <pin num="2"/>

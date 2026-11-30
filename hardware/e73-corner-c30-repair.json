@@ -1,0 +1,58 @@
+{
+  "source_PCB_sha256": "b648911a5f099118ff034f7e53112beef2d1d6a609550604f88e4c478d20b08e",
+  "part": "C30",
+  "expected_pose": [
+    343.0,
+    123.0,
+    180
+  ],
+  "final_pose": [
+    327.8,
+    187.8,
+    180
+  ],
+  "retired": [
+    {
+      "uuid": "31898188-14a0-485d-a729-606b861ee37d",
+      "net": "+3.3V",
+      "sha256": "bc7d2d7329965f96fd17ceeb06a93818df1619540b18c991ee11b81d0a92bc64"
+    },
+    {
+      "uuid": "d08c7bfb-e352-47ce-a6f6-67e0a43f5807",
+      "net": "+3.3V",
+      "sha256": "c22666db03cc0d1d25dfb1577aedc01171fb29851bd325e9a6fd33290a233362"
+    },
+    {
+      "uuid": "2c10e1f9-0741-55b7-a553-23b680380215",
+      "net": "+3.3V",
+      "sha256": "10e72dd81d258c6fa9f2684ac13671f38384acadb2e9490db6e3b7a8979c98e7"
+    },
+    {
+      "uuid": "0d327194-9381-5e78-9746-235ffb5fd930",
+      "net": "+3.3V",
+      "sha256": "8d9b308b8fab3eea88f3daff2aa59e1ce0a50181486468bd7530733a369baa66"
+    },
+    {
+      "uuid": "0c3c3e39-0b8b-56c9-b125-6b257bc1f81c",
+      "net": "+3.3V",
+      "sha256": "d37958abbdb12184babd55d6898e6a77b385730c840dc731b34aa0d00b656e73"
+    }
+  ],
+  "added": [
+    "(segment (start 330.5 189.135) (end 328.575 187.8) (width 0.3) (layer \"B.Cu\") (net \"+3.3V\") (uuid \"c85a8030-04cb-5b19-86e7-6edd8e599c1d\"))"
+  ],
+  "revision": "YETI60-E73-C30-DECOUPLING-01",
+  "manufacturing_released": false,
+  "physical_verification": false,
+  "reason": "Relocate 10 uF +3.3V bulk decoupling capacitor C30 from legacy top-right stub (~70 mm from U1) to U1.19 +3.3V launch next to C31, and retire the dead-end +3.3V stub from R26.1",
+  "allowed_nets": [
+    "+3.3V"
+  ],
+  "repair_bounds_PCB_mm": [
+    326.0,
+    186.0,
+    331.5,
+    191.0
+  ],
+  "maximum_new_vias": 0
+}

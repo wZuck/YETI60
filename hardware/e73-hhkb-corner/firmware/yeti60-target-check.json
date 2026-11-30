@@ -4,7 +4,7 @@
     "normal": {
       "arm_elf": true,
       "hex_checksums": "passed",
-      "programmed_bytes": 231071,
+      "programmed_bytes": 231115,
       "settings_partition_preserved": true,
       "USB_configuration_mA": 500,
       "NFC_GPIO_UICR": true,
@@ -59,7 +59,7 @@
     "calibrator": {
       "arm_elf": true,
       "hex_checksums": "passed",
-      "programmed_bytes": 308387,
+      "programmed_bytes": 308431,
       "settings_partition_preserved": true,
       "USB_configuration_mA": 500,
       "NFC_GPIO_UICR": true,
@@ -112,9 +112,9 @@
       "builtin_atomics": true
     }
   },
-  "build_manifest_sha256": "52a2765699da0b4e4b309f1c3871e5774c54f02386920e4b094f3473441149d0",
+  "build_manifest_sha256": "61b9f33b08c6459ef38a96d2651df2a31d676c9e4f422e7990524c0814a37bc3",
   "physical_verification": false,
-  "calibration_contract_version": "0x5cce7482",
+  "calibration_contract_version": "0x566a390b",
   "recovery_binding": {
     "gesture": "Fn + double-tap Backspace",
     "window_ms": 400,

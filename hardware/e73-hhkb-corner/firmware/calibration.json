@@ -28,17 +28,17 @@
       {
         "case": "omit-CRC-check",
         "exit_code": -6,
-        "output": "Assertion failed: (!yeti_calibration_valid(&record, 0x12345678)), function main, file calibration.c, line 49."
+        "output": "omit-CRC-check: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/calibration.c:49: int main(int, char **): Assertion `!yeti_calibration_valid(&record, 0x12345678)' failed."
       },
       {
         "case": "omit-ADC-range",
         "exit_code": -6,
-        "output": "Assertion failed: (!yeti_calibration_valid(&record, record.version)), function main, file calibration.c, line 38."
+        "output": "omit-ADC-range: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/calibration.c:38: int main(int, char **): Assertion `!yeti_calibration_valid(&record, record.version)' failed."
       },
       {
         "case": "wrong-CRC-polynomial",
         "exit_code": -6,
-        "output": "Assertion failed: (record.crc32 == EXPECTED_RECORD_CRC), function main, file calibration.c, line 30."
+        "output": "wrong-CRC-polynomial: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/calibration.c:30: int main(int, char **): Assertion `record.crc32 == EXPECTED_RECORD_CRC' failed."
       }
     ],
     "physical_power_cut_tested": false

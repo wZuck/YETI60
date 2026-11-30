@@ -165,6 +165,31 @@
       "original_case_gap_excluding_plate_mm": 2.594392378864648
     },
     {
+      "reference": "C30",
+      "proxy": "native courtyard/graphics XY bounds",
+      "installed_height_limit_mm": 1.0,
+      "bounded_envelope_case_mm": [
+        325.945,
+        -188.905,
+        -3.4537999999999993,
+        329.65500000000003,
+        -186.695,
+        -1.5337999999999996
+      ],
+      "overlap_mm3": {
+        "bottom": 0.0,
+        "top": 0.0,
+        "plate": 0.0
+      },
+      "gaps_mm": {
+        "bottom": 2.456199999999982,
+        "top": 7.9238000000000035,
+        "plate": 5.739999999999997
+      },
+      "residual_gap_mm": 2.194392378864651,
+      "original_case_gap_excluding_plate_mm": 2.194392378864651
+    },
+    {
       "reference": "C31",
       "proxy": "native courtyard/graphics XY bounds",
       "installed_height_limit_mm": 0.65,
@@ -604,15 +629,15 @@
   "bottom_source": "hardware/e73-usb-repair/mechanical/yeti60-e73-usb-battery-bottom-m03.step",
   "wrong_30mm_translation_rejected": true,
   "source_sha256": {
-    "hardware/e73-corner-spec.json": "ef6be31e0064764e622404fab90be05624166b41900120c9a50a2d4dc69126bf",
-    "hardware/e73-hhkb-corner/audit/placement-check.json": "81f86fade3c166599c31b9b0efe7fc94b24a36a848bfa800d58532c0d5d7ff1b",
-    "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "b648911a5f099118ff034f7e53112beef2d1d6a609550604f88e4c478d20b08e",
+    "hardware/e73-corner-spec.json": "96a845ae9421b2b1e38ecc8aca5baacaed0d759f34f6b1c8d65cbdc0347b12a5",
+    "hardware/e73-hhkb-corner/audit/placement-check.json": "d330a4c84bbb1a296bcffda8bcf2997702fbe6c7e32b73105754871bbfa86fe0",
+    "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "91141670a2a7b371c2c121c1481781b0e585ac223b461793f6bc5cf10a037e16",
     "mechanical/assembly-spec.json": "70ffe081e664c3868febb0f4549ebc9c10e43a25ee4164893628805d693e6a81",
     "mechanical/e73-fit-spec.json": "10a3810181938c59512117b1f137a75ff824b4f14d0634e2aa9d6caec29451a8",
     "mechanical/pcb-fabrication-spec.json": "3275b155538b27e78c24cbb83a3d41bb787bbfdadb6c6ef0282db8295d2d3fed",
     "hardware/e73-usb-repair/mechanical/yeti60-e73-usb-battery-bottom-m03.step": "fd423a17c6a726e6bd89e5840840db6ee6a44b33d8f338ae88d006134f92e608",
     "mechanical/generated/yeti60-top.step": "cbd59c41a843802d56e9e1a831e120d5d571e92bb03f21e071c8c2dd6db2947b",
-    "hardware/e73-hhkb-corner/audit/local-models.json": "abea02091f74cf610188499939fc0689d8b8470fbb93a97722f924a1ad2c45f0",
+    "hardware/e73-hhkb-corner/audit/local-models.json": "a85be311c5546c6c89463cf05e38a09819bf79d78b105f04a73c6d3c905926ef",
     "scripts/check_e73_usb_local_models.py": "24aa856812af8d9ebfa0f563a5851b3a74f311b7e1c59991032105617ecd2986",
     "mechanical/e73-fit/yeti60-e73-niz-m01.dxf": "326d026a4782334666b7d8a5eeb6c88f8db2c1f85faa9626c8104d783d58d452",
     "scripts/check_e73_corner_fit.py": "2361343e046dc16875e95d64859e76c674980999bf0244e928ccae4ba2ad1683",

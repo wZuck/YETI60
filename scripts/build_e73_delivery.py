@@ -4,7 +4,7 @@
 No order authorization is issued. Re-run after all current source checks and
 firmware publication. The web index works offline, without a build server.
 """
-import argparse,hashlib,json,shutil,subprocess,zipfile,re,html,csv,tempfile
+import argparse,hashlib,json,os,shutil,subprocess,zipfile,re,html,csv,tempfile
 from pathlib import Path
 from posixpath import relpath
 from check_e73_delivery import (
@@ -13,8 +13,9 @@ from check_e73_delivery import (
 )
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'hardware/e73-hhkb-corner'
-CLI='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
-KICAD_PYTHON='/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3'
+CLI=os.environ.get('KICAD_CLI','/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli')
+KICAD_PYTHON=os.environ.get('KICAD_PYTHON','/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3')
+AUDIT_PYTHON=os.environ.get('AUDIT_PYTHON','3.14.7')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -168,24 +169,24 @@ def main():
  for rel in harness_models:copy(rel,'02-mechanical/service-case-m05/harness/'+Path(rel).name)
  for rel in tool_models:copy(rel,'02-mechanical/service-case-m05/tool/'+Path(rel).name)
  for rel in parking_models:copy(rel,'02-mechanical/service-case-m05/parking-support/'+Path(rel).name)
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/export_e73_delivery_top.py'),'--output',str(out/'02-mechanical/top.stl')],check=True)
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/export_e73_delivery_top.py'),'--output',str(out/'02-mechanical/top.stl')],check=True)
  inputs['scripts/export_e73_delivery_top.py']=sha(ROOT/'scripts/export_e73_delivery_top.py')
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',
                  str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/check_e73_print_fit.py'),
                  '--bundle',str(out)],check=True)
  print_fit=json.loads((out/'06-validation/m05-print-fit.json').read_text())
  inputs.update(print_fit['source_sha256'])
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',
                  str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/build_e73_plate_coupon.py'),
                  '--output',str(out)],check=True)
  coupon=json.loads((out/'06-validation/plate-fit-coupon.json').read_text())
  inputs.update(coupon['source_sha256'])
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',
                  str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/build_e73_antenna_plate_trial.py'),
                  '--output',str(out)],check=True)
  antenna_trial=json.loads((out/'06-validation/antenna-window-trial.json').read_text())
  inputs.update(antenna_trial['source_sha256'])
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',
                  str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/build_e73_pack_gauge.py'),
                  '--output',str(out)],check=True)
  gauge=json.loads((out/'06-validation/m05-pack-gauge.json').read_text())
@@ -251,7 +252,7 @@ def main():
  copy('hardware/e73-corner-retention-spec.json','02-mechanical/retention-spec.json')
  process = retainer_process_screen(out, retainers)
  (out/RETAINER_SCREEN).write_text(json.dumps(process, indent=2)+'\n')
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',
                  str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/build_e73_retained_guide_blanks.py'),
                  '--output',str(out)],check=True)
  retained_blanks = '06-validation/m05-retained-guide-blanks.json'
@@ -260,12 +261,12 @@ def main():
  for path in [*blank_report['files_sha256'],retained_blanks]:
   mapping['delivery/YETI60-E73/'+path] = path
  recess_report = '06-validation/m05-usb-retainer-recess.json'
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',
                  str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/check_e73_retainer_recess.py'),
                  '--output',str(out/recess_report)],check=True)
  inputs.update(json.loads((out/recess_report).read_text())['source_sha256'])
  mapping['delivery/YETI60-E73/'+recess_report] = recess_report
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',
                  str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/build_e73_retainer_coupon.py'),
                  '--output',str(out)],check=True)
  retainer_coupon = '06-validation/m05-usb-retainer-coupon.json'
@@ -273,7 +274,7 @@ def main():
  inputs.update(coupon_report['source_sha256'])
  for path in [*coupon_report['files_sha256'],retainer_coupon]:
   mapping['delivery/YETI60-E73/'+path] = path
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with-requirements',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with-requirements',
                  str(ROOT/'requirements-audit.txt'),'python',str(ROOT/'scripts/build_e73_relieved_bottom.py'),
                  '--output',str(out)],check=True)
  relieved_bottom = '06-validation/m05-relieved-bottom.json'
@@ -352,7 +353,7 @@ def main():
  write_flat_zip(archive, [p for p in cam.iterdir() if p.name!='.DS_Store'])
  subprocess.run([KICAD_PYTHON,str(ROOT/'scripts/check_e73_cam.py'),'--archive',str(archive),
                  '--output',str(out/'06-validation/cam-ordinary.json')],check=True)
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with','gerbonara==1.6.3','--with','shapely==2.1.2',
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with','gerbonara==1.6.3','--with','shapely==2.1.2',
                  'python',str(ROOT/'scripts/check_e73_apertures.py'),'--archive',str(archive),
                  '--stencil-archive',str(out/'01-pcb/YETI60-E73-stencils-REVIEW.zip'),
                  '--output',str(out/'06-validation/cam-apertures.json')],check=True)
@@ -398,7 +399,7 @@ def main():
   cards=''.join('<section><span>'+n+'</span><h2>'+html.escape(label)+'</h2><a href="'+url+'">'+html.escape(link)+' ↗</a></section>'for n,label,url,link in sections)
   page=f'''<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>:root{{--paper:#edece5;--ink:#1e2c26;--line:#bbc3b9;--accent:#b84a24}}*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Georgia,"Noto Serif CJK SC",serif}}main{{max-width:1120px;margin:auto;padding:48px 28px}}header{{border-top:8px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between}}h1{{font-size:clamp(42px,7vw,88px);line-height:1.05;letter-spacing:-.045em;margin:40px 0 25px}}.status{{font:12px/1.5 monospace;letter-spacing:.12em;color:var(--accent)}}.grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:36px 0;border-top:1px solid var(--line)}}section{{padding:26px 20px;border-bottom:1px solid var(--line)}}section span{{font:13px monospace;color:var(--accent)}}h2{{font-size:23px;font-weight:400}}a{{color:inherit;text-underline-offset:5px}}a:hover{{color:var(--accent)}}.note{{border-left:4px solid var(--accent);padding:12px 22px;background:#e3e2d8}}img{{width:100%;display:block;margin:36px 0}}footer{{border-top:1px solid var(--ink);padding:20px 0;font:12px monospace}}@media(max-width:700px){{.grid{{grid-template-columns:1fr}}main{{padding:25px 18px}}}}@media print{{a{{color:black}}}}</style><main><header><strong>{'YETI60 / 制作手册'if zh else 'YETI60 / FIELD MANUAL'}</strong><a href="index{''if zh else '.zh-CN'}.html">{'English'if zh else '中文'}</a></header><h1>{title}</h1><p class="status">{status}</p><p>{notes}</p><div class="grid">{cards}</div><aside class="note">{pending}</aside><a href="04-assembly/assembly-views{suffix}.html"><img src="04-assembly/images/assembled.png" alt="{'装配后的 YETI60'if zh else 'Assembled YETI60'}"></a><p>{quick_html} · <a href="README{suffix}.md">Markdown</a></p><footer>YETI60 · E73-2G4M08S1C · {revision_label} · M05</footer></main></html>'''
   (out/('index'+suffix+'.html')).write_text(page)
- subprocess.run(['uv','run','--offline','--python','3.14.7','--with','markdown-it-py==4.0.0','python',str(ROOT/'scripts/render_e73_delivery_docs.py'),'--base',str(out)],check=True)
+ subprocess.run(['uv','run','--offline','--python',AUDIT_PYTHON,'--with','markdown-it-py==4.0.0','python',str(ROOT/'scripts/render_e73_delivery_docs.py'),'--base',str(out)],check=True)
  inputs['scripts/render_e73_delivery_docs.py']=sha(ROOT/'scripts/render_e73_delivery_docs.py')
  manifest=dict(revision=revision,status='draft-delivery-engineering-review-not-order-release',production_approved=False,physical_verification=False,source_PCB_sha256=sha(board),source_sha256=inputs,source_mapping=mapping,mechanical_first_article=prototype,ordinary_SLA_relieved_trial=ordinary_sla_trial(prototype),pending=['Retainer manufacturing process, physical routing and service','Closed-case insertion and withdrawal qualification','Charging and pack first-article acceptance and factory CAM review','Whole-device USB port current and hot-plug inrush','Physical acceptance'],files_sha256={str(p.relative_to(out)):sha(p)for p in sorted(out.rglob('*'))if p.is_file()and p!=out/'manifest.json'and p.name!='.DS_Store'})
  (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print('Delivery review assets assembled:',out)

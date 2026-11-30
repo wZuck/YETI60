@@ -26,7 +26,7 @@
     "Real Zephyr workqueue timing, USB or BLE packet delivery, host interpretation and transport switching",
     "Tap-dance timing and actual BT profile/bond operations are covered separately; BLE operations are mocks and the dance router only records invocations"
   ],
-  "target_build_manifest_sha256": "52a2765699da0b4e4b309f1c3871e5774c54f02386920e4b094f3473441149d0",
+  "target_build_manifest_sha256": "61b9f33b08c6459ef38a96d2651df2a31d676c9e4f422e7990524c0814a37bc3",
   "compiled_maps": {
     "normal": [
       0,
@@ -1065,11 +1065,11 @@
   },
   "compiled_variants": {
     "normal": {
-      "configuration_sha256": "f77e2739958b227b96066459ed298b6ab305c6dc7579df19309381a06711b877",
+      "configuration_sha256": "c9d7f99ac78ed6418ee424d65b7c506cbe00e4f82e8773041ab37e6c1c2b64cc",
       "devicetree_sha256": "2db90ba623a4039eb42c5e50106b0c0a42fd76051aafbffde75f18b5645c53c8"
     },
     "calibrator": {
-      "configuration_sha256": "6b190ab3084c34c0a93469f4ae8d2a1a372f58c5dd6e582eaa80c2c6e54bc6c1",
+      "configuration_sha256": "9a27a39a9d89f5a0443ea4d738ddb938e7d1e31ebbb9209a9f42cbc93f66a972",
       "devicetree_sha256": "63a16eaf5b777a03c33330f12968d83f311fd9e88c2c58da73f5e3415bb22e33"
     }
   },
@@ -1137,22 +1137,22 @@
     {
       "case": "wrong-transform",
       "exit_code": -6,
-      "assertion": "Assertion failed: (zmk_matrix_transform_row_column_to_position(&matrix,matrix_cells[i]>>8,matrix_cells[i]&255)==(int)i), function main, file key_pipeline.c, line 172."
+      "assertion": "wrong-transform: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/key_pipeline.c:172: int main(int, char **): Assertion `zmk_matrix_transform_row_column_to_position(&matrix,matrix_cells[i]>>8,matrix_cells[i]&255)==(int)i' failed."
     },
     {
       "case": "drop-layer-snapshot",
       "exit_code": -6,
-      "assertion": "Assertion failed: (zmk_hid_is_pressed(encoded)==down), function assert_usage, file key_pipeline.c, line 157."
+      "assertion": "drop-layer-snapshot: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/key_pipeline.c:157: void assert_usage(uint32_t, _Bool): Assertion `zmk_hid_is_pressed(encoded)==down' failed."
     },
     {
       "case": "release-on-current-layer",
       "exit_code": -6,
-      "assertion": "Assertion failed: (zero_report()), function main, file key_pipeline.c, line 194."
+      "assertion": "release-on-current-layer: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/key_pipeline.c:194: int main(int, char **): Assertion `zero_report()' failed."
     },
     {
       "case": "omit-HID-release",
       "exit_code": -6,
-      "assertion": "Assertion failed: (zero_report() && !_zmk_keymap_layer_state), function main, file key_pipeline.c, line 176."
+      "assertion": "omit-HID-release: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/key_pipeline.c:176: int main(int, char **): Assertion `zero_report() && !_zmk_keymap_layer_state' failed."
     }
   ],
   "source_sha256": {

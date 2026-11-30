@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Export the pinned daughterboard contract and a resolved render-only STEP."""
-import hashlib,json,subprocess,tempfile,sys,re
+import hashlib,json,os,subprocess,tempfile,sys,re
 from pathlib import Path
 import pcbnew as pcb
 from kicad_sexpr import loads,dumps,children,child,Atom
 ROOT=Path(__file__).resolve().parents[1];UP=ROOT/'hardware/usb-daughterboard/upstream';WORK=ROOT/'.assembly-work/daughterboard';WORK.mkdir(parents=True,exist_ok=True)
-CLI='/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli';MODELS=Path('/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels')
+CLI=os.environ.get('KICAD_CLI','/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli');MODELS=Path(os.environ.get('KICAD10_3DMODEL_DIR','/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels'))
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def normalize_step(path):
     # KiCad/OpenCascade emits presentation styles in a nondeterministic order.

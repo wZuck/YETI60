@@ -541,7 +541,7 @@ def main():
  assert all(row['via_lands'] == cam['through_via_count'] for row in copper.values())
  assert all(0 <= row['maximum_arc_endpoint_delta_mm'] <= .0001 for row in copper.values())
  assert sum(lands.values()) == cam['copper_lands']['land_flashes_checked'] == 584
- assert sum(row['straight_traces'] + row['arc_traces'] for row in copper.values()) == 4722
+ assert sum(row['straight_traces'] + row['arc_traces'] for row in copper.values()) == 4718
  ipc = cam['electrical_test_netlist']
  assert ipc['format'] == 'IPC-D-356A' and ipc['physical_verification'] is False
  assert ipc['file'] == 'EC60-nRF52840.d356' and ipc['through_vias_checked'] == cam['through_via_count']

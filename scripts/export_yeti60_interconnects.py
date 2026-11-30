@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Verify exact retained header lands and export aligned main SH CAD only."""
-import hashlib,json,subprocess,re
+import hashlib,json,os,subprocess,re
 from pathlib import Path
 from kicad_sexpr import loads,dumps,children,child,Atom
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'hardware/ec60-nrf52840';WORK=ROOT/'.assembly-work/interconnect';WORK.mkdir(parents=True,exist_ok=True)
-KICAD=Path('/Applications/KiCad/KiCad.app/Contents');FOOT=KICAD/'SharedSupport/footprints/Connector_JST.pretty';MODEL=KICAD/'SharedSupport/3dmodels/Connector_JST.3dshapes';CLI=str(KICAD/'MacOS/kicad-cli')
+KICAD=Path('/Applications/KiCad/KiCad.app/Contents');FOOT=Path(os.environ.get('KICAD_FOOTPRINT_DIR',str(KICAD/'SharedSupport/footprints')))/'Connector_JST.pretty';MODEL=Path(os.environ.get('KICAD10_3DMODEL_DIR',str(KICAD/'SharedSupport/3dmodels')))/'Connector_JST.3dshapes';CLI=os.environ.get('KICAD_CLI',str(KICAD/'MacOS/kicad-cli'))
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def properties(n):return {str(v[1]):str(v[2]) for v in children(n,'property')}
 def pads(n):return {str(p[1]):p for p in children(n,'pad') if str(p[1]) in ['1','2','3','4']}

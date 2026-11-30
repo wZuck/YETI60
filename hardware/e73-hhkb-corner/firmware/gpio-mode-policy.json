@@ -29,22 +29,22 @@
     {
       "case": "digital-input-buffer",
       "exit_code": -6,
-      "output": "Assertion failed: (!states[pin].output && !states[pin].input && !states[pin].pull), function disconnected, file gpio_modes.c, line 30."
+      "output": "digital-input-buffer: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/gpio_modes.c:30: void disconnected(unsigned int): Assertion `!states[pin].output && !states[pin].input && !states[pin].pull' failed."
     },
     {
       "case": "pull-up-on-float",
       "exit_code": -6,
-      "output": "Assertion failed: (!states[pin].output && !states[pin].input && !states[pin].pull), function disconnected, file gpio_modes.c, line 30."
+      "output": "pull-up-on-float: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/gpio_modes.c:30: void disconnected(unsigned int): Assertion `!states[pin].output && !states[pin].input && !states[pin].pull' failed."
     },
     {
       "case": "actively-drive-release",
       "exit_code": -6,
-      "output": "Assertion failed: (!states[pin].output && !states[pin].input && !states[pin].pull), function disconnected, file gpio_modes.c, line 30."
+      "output": "actively-drive-release: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/gpio_modes.c:30: void disconnected(unsigned int): Assertion `!states[pin].output && !states[pin].input && !states[pin].pull' failed."
     },
     {
       "case": "skip-startup-shutdown",
       "exit_code": -6,
-      "output": "Assertion failed: (!scan_device && !core.powered), function main, file gpio_modes.c, line 83."
+      "output": "skip-startup-shutdown: /home/wzuck/workspace/YETI60/.assembly-work/e73-corner/firmware-build/tests/yeti60/gpio_modes.c:83: int main(int, char **): Assertion `!scan_device && !core.powered' failed."
     }
   ],
   "upstream_revision": "10ba6d0cb38bc3d258775d27982f707599320085",
@@ -63,7 +63,7 @@
   ],
   "source_sha256": {
     "scripts/test_yeti60_gpio_modes.py": "8532ae4e5aed4edb366f71190e3b3200ad0ad4d1ffb669d3bfd007a8897415f2",
-    "firmware/target/src/scanner.c": "97ce44e37c169145e2fcfc54e3612fcef8e9dbe68f1c2390a29e6c8995842f40",
+    "firmware/target/src/scanner.c": "49fb9d18c5ed8672d76bdfd1db256d091ed1ccefeb5653d9ae44111110389151",
     "firmware/target/src/gpio_modes.h": "3fae72b5f56a0ecddcb21cd68c103612aa2ab219363373b4275381e203796a8b",
     "scripts/yeti60_host_atomics.py": "64b6aa5c927b47b64814901dbf5f39a048b36c1449015856f454abb7ca78e65f",
     "firmware/target/src/scanner_control.c": "7214d930f8c4d6144a7d74657e79b14380a336356f508edf59f0fc1ddcf5006a",

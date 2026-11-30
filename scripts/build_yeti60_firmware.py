@@ -4,7 +4,16 @@ import argparse, hashlib, json, subprocess, re, sys
 from yeti60_calibration_contract import configuration, version
 from yeti60_recovery_contract import check_recovery_dts
 from pathlib import Path
-from yeti60_build_environment import IMAGE, add_mounts, docker_base, require_workspace, workspace_path
+from yeti60_build_environment import (
+    IMAGE,
+    add_mounts,
+    docker_base,
+    native_env,
+    native_sdk_dir,
+    require_workspace,
+    use_native_toolchain,
+    workspace_path,
+)
 ROOT = Path(__file__).resolve().parents[1]
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def record(address, kind, data):
@@ -25,9 +34,19 @@ def main():
     require_workspace(workspace, ROOT/'firmware/target/config/west.yml')
     sys.path.insert(0,str(workspace/'zephyr/scripts/dts/python-devicetree/src'))
     from devicetree import dtlib
-    base = docker_base(workspace)
-    add_mounts(base, ['-v', f'{ROOT}:/yeti'])
-    projects = subprocess.check_output(base+['west','list','-f','{path}|{revision}'],text=True).splitlines()
+    native = use_native_toolchain()
+    run_env = native_env() if native else None
+    run_cwd = str(workspace) if native else None
+    if native:
+        sdk = native_sdk_dir()
+        assert sdk is not None, 'ZEPHYR_SDK_INSTALL_DIR not found for native firmware build'
+        container_id = f'native-zephyr-sdk:{sdk.name}'
+        projects = subprocess.check_output(['west', 'list', '-f', '{path}|{revision}'], cwd=run_cwd, env=run_env, text=True).splitlines()
+    else:
+        container_id = IMAGE
+        base = docker_base(workspace)
+        add_mounts(base, ['-v', f'{ROOT}:/yeti'])
+        projects = subprocess.check_output(base+['west','list','-f','{path}|{revision}'],text=True).splitlines()
     revisions = {}
     for project in projects:
         name, locked = project.split('|')
@@ -39,11 +58,17 @@ def main():
     assert revisions['zmk']=='0862fc0f8c864834007986efcaf52f292ea6d37d'
     records = {}
     for variant in ['normal','calibrator']:
-        command = base+['west','build','-p','always','-s','zmk/app','-d',f'/yeti/.firmware-work/{variant}','-b','yeti60','--','-DZephyr_DIR=/work/zephyr/share/zephyr-package/cmake','-DZMK_CONFIG=/yeti/firmware/target/config','-DZMK_EXTRA_MODULES=/yeti/firmware/target','-DBOARD_ROOT=/yeti/firmware/target']
-        if variant=='calibrator': command += ['-DEXTRA_CONF_FILE=/yeti/firmware/target/config/calibrator.conf','-DEXTRA_DTC_OVERLAY_FILE=/yeti/firmware/target/config/calibrator.overlay']
+        if native:
+            yeti_root = str(ROOT)
+            zephyr_dir = str(workspace/'zephyr/share/zephyr-package/cmake')
+            command = ['west','build','-p','always','-s','zmk/app','-d',f'{yeti_root}/.firmware-work/{variant}','-b','yeti60','--',f'-DZephyr_DIR={zephyr_dir}',f'-DZMK_CONFIG={yeti_root}/firmware/target/config',f'-DZMK_EXTRA_MODULES={yeti_root}/firmware/target',f'-DBOARD_ROOT={yeti_root}/firmware/target']
+            if variant=='calibrator': command += [f'-DEXTRA_CONF_FILE={yeti_root}/firmware/target/config/calibrator.conf',f'-DEXTRA_DTC_OVERLAY_FILE={yeti_root}/firmware/target/config/calibrator.overlay']
+        else:
+            command = base+['west','build','-p','always','-s','zmk/app','-d',f'/yeti/.firmware-work/{variant}','-b','yeti60','--','-DZephyr_DIR=/work/zephyr/share/zephyr-package/cmake','-DZMK_CONFIG=/yeti/firmware/target/config','-DZMK_EXTRA_MODULES=/yeti/firmware/target','-DBOARD_ROOT=/yeti/firmware/target']
+            if variant=='calibrator': command += ['-DEXTRA_CONF_FILE=/yeti/firmware/target/config/calibrator.conf','-DEXTRA_DTC_OVERLAY_FILE=/yeti/firmware/target/config/calibrator.overlay']
         work=ROOT/'.firmware-work';work.mkdir(exist_ok=True)
         with (work/(variant+'.log')).open('w') as log:
-            subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
+            subprocess.run(command,cwd=run_cwd,env=run_env,stdout=log,stderr=subprocess.STDOUT,check=True)
         built=work/variant/'zephyr'; destination=ROOT/'firmware/releases'/variant;destination.mkdir(parents=True,exist_ok=True)
         for extension in ['hex','bin','elf']:
             payload = (built/('zmk.'+extension)).read_bytes()
@@ -75,7 +100,7 @@ def main():
     assert records['normal']['calibration_version']==records['calibrator']['calibration_version'],'Normal and calibrator thresholds would be incompatible'
     sources=[*sorted((ROOT/'firmware/target').rglob('*')),*sorted((ROOT/'firmware/yeti60').glob('*.[ch]')),Path(__file__).resolve(),ROOT/'hardware/ec60-nrf52840/EC60-nRF52840.kicad_pcb',ROOT/'mechanical/e73-fit-spec.json',ROOT/'mechanical/yeti60-key-mechanism.e73.json',ROOT/'mechanical/assembly-spec.json',ROOT/'mechanical/e73-fit/yeti60-e73-niz-m01.dxf']
     sources += [ROOT/'scripts/yeti60_calibration_contract.py',ROOT/'scripts/yeti60_recovery_contract.py', ROOT/'scripts/yeti60_build_environment.py']
-    report={'status':'built','board':'yeti60','framework':'ZMK/Zephyr','container':IMAGE,'dependencies':revisions,'source_sha256':{str(p.relative_to(ROOT)):sha(p) for p in sources if p.is_file() and p.suffix != '.md'},'variants':records,'physical_verification':False,'calibration_required':True,'flash_method':'SWD, application at 0x0; no UF2 bootloader assumed'}
+    report={'status':'built','board':'yeti60','framework':'ZMK/Zephyr','container':container_id,'dependencies':revisions,'source_sha256':{str(p.relative_to(ROOT)):sha(p) for p in sources if p.is_file() and p.suffix != '.md'},'variants':records,'physical_verification':False,'calibration_required':True,'flash_method':'SWD, application at 0x0; no UF2 bootloader assumed'}
     (ROOT/'docs/audit/yeti60-target-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print('Both YETI60 target variants built; physical validation remains pending')
 if __name__=='__main__':main()

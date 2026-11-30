@@ -124,10 +124,21 @@ static void wait_us(void *ctx, uint32_t us) {
   ARG_UNUSED(ctx);
   k_busy_wait(us);
 }
+/* nRF52840 single-ended 12-bit SAADC outputs signed two's-complement counts and
+ * can legitimately return small negative values near 0 V (unused matrix slots or
+ * unpressed pads) due to offset/noise. Clamp bounded floor noise to 0 while still
+ * rejecting large negative or overrange values as ADC faults. */
+#define YETI_SAADC_NEG_NOISE_FLOOR (-64)
+static int yeti_saadc_normalize(int16_t raw_sample) {
+  if (raw_sample < YETI_SAADC_NEG_NOISE_FLOOR || raw_sample > 4095)
+    return -ERANGE;
+  return raw_sample < 0 ? 0 : (int)raw_sample;
+}
 static int sample(void *ctx, uint8_t ain, uint32_t acquisition) {
   ARG_UNUSED(ctx);
   if (io_fault)
     return -EIO;
+  static bool saadc_calibrated;
   struct adc_channel_cfg channel = {
       .gain = ADC_GAIN_1_6,
       .reference = ADC_REF_INTERNAL,
@@ -136,26 +147,33 @@ static int sample(void *ctx, uint8_t ain, uint32_t acquisition) {
       .input_positive = ain + 1,
   };
   int err = adc_channel_setup(saadc, &channel);
-  int16_t value;
+  int16_t value = 0;
   struct adc_sequence seq = {.channels = BIT(0),
                              .buffer = &value,
                              .buffer_size = sizeof(value),
-                             .resolution = 12};
+                             .resolution = 12,
+                             .calibrate = !saadc_calibrated};
   if (err)
     return err;
   err = adc_read(saadc, &seq);
-  if (!err && ain == YETI_ADC_AIN && pulse_active) {
+  if (err)
+    return err;
+  saadc_calibrated = true;
+  int normalized = yeti_saadc_normalize(value);
+  if (normalized < 0)
+    return normalized;
+  if (ain == YETI_ADC_AIN && pulse_active) {
     uint32_t elapsed = k_cycle_get_32() - pulse_started;
     timing_min = MIN(timing_min, elapsed);
     timing_max = MAX(timing_max, elapsed);
     if (timing_count < UINT32_MAX)
       timing_count++;
   }
-  if (!err && ain == YETI_ADC_AIN && cursor < 75) {
-    raw[cursor % 5][cursor / 5] = value;
+  if (ain == YETI_ADC_AIN && cursor < 75) {
+    raw[cursor % 5][cursor / 5] = (uint16_t)normalized;
     cursor++;
   }
-  return err ? err : value;
+  return normalized;
 }
 static bool unused_report(void *ctx, enum yeti_link link,
                           const uint8_t report[8]) {

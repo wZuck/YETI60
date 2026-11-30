@@ -540,7 +540,7 @@
           "bounds_case_mm": [
             211.612702,
             -154.0,
-            -4.3500000000000005,
+            -4.350000000000986,
             217.012702,
             -152.0,
             -2.9900000000000007
@@ -588,7 +588,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -600,7 +600,7 @@
             },
             {
               "pin": "3",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -667,7 +667,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -679,7 +679,7 @@
             },
             {
               "pin": "3",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -732,12 +732,12 @@
             {
               "family": "power",
               "pin": "1",
-              "residual_mm": 1.492670175446726
+              "residual_mm": 1.4926701754467264
             },
             {
               "family": "power",
               "pin": "2",
-              "residual_mm": 1.097473200956633
+              "residual_mm": 1.0974732009566315
             }
           ],
           "film": false
@@ -746,13 +746,13 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093106,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 1.134900346109311,
+              "wire_volume_in_station_mm3": 1.1349003461093106,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -811,7 +811,7 @@
             {
               "family": "battery",
               "pin": "2",
-              "residual_mm": 1.0895051700508824
+              "residual_mm": 1.0895051700508807
             },
             {
               "family": "battery",
@@ -825,13 +825,13 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093106,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 1.134900346109311,
+              "wire_volume_in_station_mm3": 1.1349003461093106,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -904,7 +904,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093106,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -934,9 +934,9 @@
               "residual_mm": 2.823486713773157
             },
             "top": {
-              "nominal_gap_mm": 8.334939792325674,
+              "nominal_gap_mm": 8.334939792325676,
               "extra_error_mm": 0.3618076211353316,
-              "residual_mm": 7.9731321711903425
+              "residual_mm": 7.973132171190344
             },
             "PCB": {
               "nominal_gap_mm": 0.6499999999999999,
@@ -969,7 +969,7 @@
             {
               "family": "usb",
               "pin": "1",
-              "residual_mm": 3.659775923921875
+              "residual_mm": 3.6597759239218743
             },
             {
               "family": "usb",
@@ -1008,7 +1008,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093106,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -1097,7 +1097,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093106,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -1127,9 +1127,9 @@
               "residual_mm": 3.605067723515668
             },
             "top": {
-              "nominal_gap_mm": 9.699449200828788,
+              "nominal_gap_mm": 9.699449200828786,
               "extra_error_mm": 0.3618076211353316,
-              "residual_mm": 9.337641579693456
+              "residual_mm": 9.337641579693454
             },
             "PCB": {
               "nominal_gap_mm": 0.6499999999999999,
@@ -1186,7 +1186,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.353529963238958,
+              "wire_volume_in_station_mm3": 1.3535299632389608,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -1243,7 +1243,7 @@
           "channel_capture": [
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 1.3535298949212875,
+              "wire_volume_in_station_mm3": 1.3535298949213193,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -1946,7 +1946,7 @@
             {
               "family": "battery",
               "pin": "2",
-              "residual_mm": 0.6101826461131851
+              "residual_mm": 0.6101826461131842
             },
             {
               "family": "battery",
@@ -2124,7 +2124,7 @@
             {
               "family": "battery",
               "pin": "1",
-              "residual_mm": 5.634288784569027
+              "residual_mm": 5.634288784569026
             },
             {
               "family": "battery",
@@ -2741,7 +2741,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.13490034610931,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -2759,7 +2759,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.13490034610931,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -2829,7 +2829,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.13490034610931,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -2847,7 +2847,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.13490034610931,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -2917,7 +2917,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.13490034610931,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -2935,7 +2935,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.13490034610931,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -3005,7 +3005,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093148,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3023,7 +3023,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.1349003461093148,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -3083,7 +3083,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093148,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3101,7 +3101,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.1349003461093148,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -3161,7 +3161,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093148,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3179,7 +3179,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.1349003461093148,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -3239,7 +3239,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093148,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3257,7 +3257,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.1349003461093148,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -3269,7 +3269,7 @@
           "bounds_case_mm": [
             211.612702,
             -154.0,
-            -4.3500000000000005,
+            -4.350000000000986,
             217.012702,
             -152.0,
             -2.9900000000000007
@@ -3317,7 +3317,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3329,7 +3329,7 @@
             },
             {
               "pin": "3",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -3396,7 +3396,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3408,7 +3408,7 @@
             },
             {
               "pin": "3",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -3466,7 +3466,7 @@
             {
               "family": "power",
               "pin": "2",
-              "residual_mm": 1.2575641729015217
+              "residual_mm": 1.2575641729015214
             }
           ],
           "film": false
@@ -3475,7 +3475,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3540,7 +3540,7 @@
             {
               "family": "battery",
               "pin": "2",
-              "residual_mm": 1.2544561241801537
+              "residual_mm": 1.2544561241801513
             },
             {
               "family": "battery",
@@ -3554,7 +3554,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3624,7 +3624,7 @@
             {
               "family": "battery",
               "pin": "3",
-              "residual_mm": 1.24380755679145
+              "residual_mm": 1.243807556791449
             }
           ],
           "film": false
@@ -3633,7 +3633,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093106,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3698,7 +3698,7 @@
             {
               "family": "usb",
               "pin": "1",
-              "residual_mm": 3.683326197806906
+              "residual_mm": 3.6833261978069065
             },
             {
               "family": "usb",
@@ -3737,7 +3737,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093106,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3762,9 +3762,9 @@
           ],
           "clearances": {
             "case": {
-              "nominal_gap_mm": 4.086290058231302,
+              "nominal_gap_mm": 4.086290058231303,
               "extra_error_mm": 0.3618076211353316,
-              "residual_mm": 3.724482437095971
+              "residual_mm": 3.724482437095972
             },
             "top": {
               "nominal_gap_mm": 8.198088874005963,
@@ -3826,7 +3826,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093106,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -3851,9 +3851,9 @@
           ],
           "clearances": {
             "case": {
-              "nominal_gap_mm": 4.086290058231302,
+              "nominal_gap_mm": 4.086290058231303,
               "extra_error_mm": 0.3618076211353316,
-              "residual_mm": 3.724482437095971
+              "residual_mm": 3.724482437095972
             },
             "top": {
               "nominal_gap_mm": 9.55431113369552,
@@ -3915,7 +3915,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.353529963238969,
+              "wire_volume_in_station_mm3": 1.35352996323897,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -3972,7 +3972,7 @@
           "channel_capture": [
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 1.3535298949213002,
+              "wire_volume_in_station_mm3": 1.3535298949213097,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -4675,7 +4675,7 @@
             {
               "family": "battery",
               "pin": "2",
-              "residual_mm": 0.7752161472933915
+              "residual_mm": 0.7752161472933902
             },
             {
               "family": "battery",
@@ -4793,7 +4793,7 @@
           ],
           "clearances": {
             "case": {
-              "nominal_gap_mm": 2.9165050042816825,
+              "nominal_gap_mm": 2.916505004281683,
               "extra_error_mm": 0.3618076211353316,
               "residual_mm": 2.554697383146351
             },
@@ -5476,13 +5476,13 @@
             },
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 5.434326972179625,
+              "wire_volume_in_station_mm3": 5.434326972179626,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
             {
               "pin": "3",
-              "wire_volume_in_station_mm3": 5.434326972179625,
+              "wire_volume_in_station_mm3": 5.434326972179626,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -5564,13 +5564,13 @@
             },
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 5.434326972179625,
+              "wire_volume_in_station_mm3": 5.434326972179626,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
             {
               "pin": "3",
-              "wire_volume_in_station_mm3": 5.434326972179625,
+              "wire_volume_in_station_mm3": 5.434326972179626,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -5652,13 +5652,13 @@
             },
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 5.434326972179625,
+              "wire_volume_in_station_mm3": 5.434326972179626,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
             {
               "pin": "3",
-              "wire_volume_in_station_mm3": 5.434326972179625,
+              "wire_volume_in_station_mm3": 5.434326972179626,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -5734,7 +5734,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.134900346109315,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -5752,7 +5752,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.134900346109315,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -5812,7 +5812,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.134900346109315,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -5830,7 +5830,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.134900346109315,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -5890,7 +5890,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.134900346109315,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -5908,7 +5908,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.134900346109315,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -5968,7 +5968,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.134900346109315,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -5986,7 +5986,7 @@
             },
             {
               "pin": "4",
-              "wire_volume_in_station_mm3": 1.134900346109315,
+              "wire_volume_in_station_mm3": 1.1349003461093154,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -5998,7 +5998,7 @@
           "bounds_case_mm": [
             211.612702,
             -154.0,
-            -4.3500000000000005,
+            -4.350000000000986,
             217.012702,
             -152.0,
             -2.9900000000000007
@@ -6195,7 +6195,7 @@
             {
               "family": "power",
               "pin": "2",
-              "residual_mm": 0.9500111881269488
+              "residual_mm": 0.9500111881269493
             }
           ],
           "film": false
@@ -6204,13 +6204,13 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 1.1349003461093106,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -6269,7 +6269,7 @@
             {
               "family": "battery",
               "pin": "2",
-              "residual_mm": 0.937089617588394
+              "residual_mm": 0.9370896175883923
             },
             {
               "family": "battery",
@@ -6283,13 +6283,13 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093103,
+              "wire_volume_in_station_mm3": 1.1349003461093101,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 1.1349003461093106,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -6362,7 +6362,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -6466,7 +6466,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -6555,7 +6555,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.1349003461093101,
+              "wire_volume_in_station_mm3": 1.1349003461093103,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             },
@@ -6644,7 +6644,7 @@
           "channel_capture": [
             {
               "pin": "1",
-              "wire_volume_in_station_mm3": 1.3535299632389552,
+              "wire_volume_in_station_mm3": 1.3535299632389404,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -6701,7 +6701,7 @@
           "channel_capture": [
             {
               "pin": "2",
-              "wire_volume_in_station_mm3": 1.3535298949213106,
+              "wire_volume_in_station_mm3": 1.3535298949212993,
               "outside_shrunk_channel_mm3": 0.0,
               "captured": true
             }
@@ -7257,7 +7257,7 @@
             {
               "family": "power",
               "pin": "1",
-              "residual_mm": 0.5240473051552192
+              "residual_mm": 0.5240473051552197
             },
             {
               "family": "power",
@@ -7369,9 +7369,9 @@
               "residual_mm": 1.819392378864688
             },
             "top": {
-              "nominal_gap_mm": 8.673667304233085,
+              "nominal_gap_mm": 8.673667304233083,
               "extra_error_mm": 0.3618076211353316,
-              "residual_mm": 8.311859683097753
+              "residual_mm": 8.311859683097751
             },
             "PCB": {
               "nominal_gap_mm": 0.6499999999999999,
@@ -7404,7 +7404,7 @@
             {
               "family": "battery",
               "pin": "2",
-              "residual_mm": 0.45776602785857107
+              "residual_mm": 0.4577660278585702
             },
             {
               "family": "battery",
@@ -7582,7 +7582,7 @@
             {
               "family": "battery",
               "pin": "1",
-              "residual_mm": 5.605015080164081
+              "residual_mm": 5.605015080164083
             },
             {
               "family": "battery",
@@ -7592,7 +7592,7 @@
             {
               "family": "battery",
               "pin": "3",
-              "residual_mm": 9.565680341957744
+              "residual_mm": 9.565680341957746
             }
           ],
           "film": true
@@ -8195,12 +8195,12 @@
   ],
   "failures": [],
   "source_sha256": {
-    "hardware/e73-hhkb-corner/audit/harness-study.json": "9d6a896fe599873ac8bcaac12e260570739bc143f59fbf4fbc285656d6ae2138",
-    "hardware/e73-hhkb-corner/audit/harness-native.json": "99b5692eb2929f82c4e749c8c7fe3bb777cab7289ec502e1ca6193cc749c777a",
+    "hardware/e73-hhkb-corner/audit/harness-study.json": "1d607417fc3b8c7cbc05aac31054d06d8cf7622fff75d9f193f4d888cb0b46f4",
+    "hardware/e73-hhkb-corner/audit/harness-native.json": "845eb9ee362047a6e96a302309ea58aef73cbe6cac4769a533d336e54bd7c12a",
     "hardware/e73-corner-retention-spec.json": "45fbaa8132a87181daf1d9139ecb7b2ccb5db6e6dda8ea1d43db69d0c0c081b1",
     "hardware/e73-corner-harness-spec.json": "015f0904c0868a9563cf9e797a1e858f4b8eb31116829e525f27e6bcf57b930c",
     "mechanical/assembly-spec.json": "70ffe081e664c3868febb0f4549ebc9c10e43a25ee4164893628805d693e6a81",
-    "hardware/e73-hhkb-corner/mechanical/yeti60-e73-corner-bottom-m04.step": "05df1190f4a9a418e9861851fa32bb15da3e71a9545af5b2126141a647411428",
+    "hardware/e73-hhkb-corner/mechanical/yeti60-e73-corner-bottom-m04.step": "c612f5ae1c4370700114805932b81eb79a9467cc35bd930d9e86263f133a25f2",
     "mechanical/generated/yeti60-top.step": "cbd59c41a843802d56e9e1a831e120d5d571e92bb03f21e071c8c2dd6db2947b",
     "scripts/e73_corner_retention.py": "225a62f28ebf9f2861ed903ba005c265b306c5265b11dbb77b66fdc9a5e66dbc",
     "scripts/e73_retention_channels.py": "fd7d56c149a25bd4b50eb8a3e59986d473308ab4559e2529697d39cdfa2de819",

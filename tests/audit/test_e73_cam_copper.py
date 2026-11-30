@@ -75,7 +75,7 @@ class E73CamCopper(unittest.TestCase):
             check_copper_lands(self.board, artwork)
 
     def test_delivery_routing_matches_native_board(self):
-        counts = [(1041, 11), (958, 94), (790, 139), (1583, 106)]
+        counts = [(1041, 11), (958, 94), (790, 139), (1579, 106)]
         for (layer, artwork), (straight, arcs) in zip(self.artwork.items(), counts):
             with self.subTest(layer=self.board.GetLayerName(layer)):
                 report = copper_routing(artwork, self.board, layer, self.vias)

@@ -2,7 +2,7 @@
 """Exercise the actual CMake fingerprint and pinned ZMK gesture implementation."""
 import hashlib,json,re,shutil,subprocess,sys,tempfile
 from pathlib import Path
-from yeti60_build_environment import workspace_path
+from yeti60_build_environment import use_native_toolchain, workspace_path
 from yeti60_calibration_contract import INPUTS,OPTIONS,version
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -35,6 +35,8 @@ def main():
                    ('keymap-only','firmware/target/config/yeti60.keymap',None),
                    ('effective-idle',None,None),('effective-gating',None,None)]
         base_version=version(baseline,options)
+        native = use_native_toolchain()
+        contract_root = str(temp) if native else '/contract'
         for name,rel,needle in mutations:
             dest=temp/name;shutil.copytree(baseline,dest);opts=dict(options)
             if rel:
@@ -47,17 +49,21 @@ def main():
             if name=='effective-gating':opts[OPTIONS[3]]='n'
             wanted=version(dest,opts)
             assert (wanted==base_version)==(name in ['same','keymap-only'])
-            cmake='include("/contract/baseline/firmware/target/calibration-contract.cmake")\n'
+            cmake=f'include("{contract_root}/baseline/firmware/target/calibration-contract.cmake")\n'
             cmake+='\n'.join('set('+key+' '+value+')' for key,value in opts.items())+'\n'
-            cmake+='yeti60_calibration_contract("/contract/'+name+'" got)\n'
+            cmake+=f'yeti60_calibration_contract("{contract_root}/{name}" got)\n'
             cmake+='if(NOT got STREQUAL "'+wanted+'")\nmessage(FATAL_ERROR "Fingerprint mismatch: ${got}")\nendif()\n'
             (temp/(name+'.cmake')).write_text(cmake)
             cases.append((name,wanted))
-        # One pinned container; no dependency checkout or source mutation.
-        runner='import subprocess\n'
-        runner+='\n'.join("subprocess.run(['cmake','-P','/contract/"+name+".cmake'],check=True)" for name,_ in cases)
-        (temp/'run.py').write_text(runner)
-        subprocess.run(['docker','run','--rm','--network','none','-v',str(temp)+':/contract:ro',IMAGE,'python3','/contract/run.py'],check=True)
+        if native:
+            for name,_ in cases:
+                subprocess.run(['cmake','-P',str(temp/(name+'.cmake'))],check=True)
+        else:
+            # One pinned container; no dependency checkout or source mutation.
+            runner='import subprocess\n'
+            runner+='\n'.join("subprocess.run(['cmake','-P','/contract/"+name+".cmake'],check=True)" for name,_ in cases)
+            (temp/'run.py').write_text(runner)
+            subprocess.run(['docker','run','--rm','--network','none','-v',str(temp)+':/contract:ro',IMAGE,'python3','/contract/run.py'],check=True)
         vendor=temp/'tapdance.c';vendor.write_text(upstream)
         for name in re.findall(r'^#include <([^>]+)>',upstream,re.M):
             header=temp/'includes'/name;header.parent.mkdir(parents=True,exist_ok=True);header.write_text('/* Host test shim supplies these interfaces. */\n')

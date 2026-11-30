@@ -10,6 +10,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -22,7 +23,7 @@ from kicad_sexpr import child, children, loads
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / 'hardware/e73-corner-spec.json'
-CLI = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
+CLI = os.environ.get('KICAD_CLI', '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli')
 NAME = 'EC60-nRF52840'
 
 
@@ -255,6 +256,22 @@ def main():
         assert trace.GetNetname() == 'GND'
     if connector_patch:
         assert not ({row['uuid'] for row in connector_patch['retired']} - charge_retired).intersection(actual_tracks), 'Retired J5 copper survives'
+    decoupling_patch = None
+    decoupling_retired = set()
+    if s.get('post_route_decoupling_repair'):
+        from e73_corner_c30_repair import validate_patch as validate_decoupling_patch
+        from e73_corner_charge_repair import copper as copper_map
+
+        decoupling_patch = validate_decoupling_patch(json.loads((ROOT / s['post_route_decoupling_repair']).read_text()))
+        assert s['other_placements_PCB_mm'][decoupling_patch['part']] == decoupling_patch['final_pose']
+        decoupling_retired = {row['uuid'] for row in decoupling_patch['retired']}
+        assert not decoupling_retired.intersection(actual_tracks), 'Retired C30 copper survives'
+        assert decoupling_retired <= retired, 'C30 copper is missing from rebuild provenance'
+        native_copper = copper_map(native_tree)
+        for text in decoupling_patch['added']:
+            q = loads(text)
+            uid = str(child(q, 'uuid')[1])
+            assert native_copper.get(uid) == q, 'Changed C30 decoupling repair copper'
     if charge_patch:
         from e73_corner_charge_repair import copper
 
@@ -276,7 +293,7 @@ def main():
         if connector_patch:
             retired_ids={q['uuid']for q in connector_patch['retired']}
             texts=[text for text in texts if str(child(loads(text),'uuid')[1])not in retired_ids]+connector_patch['added']
-        texts = [text for text in texts if child(loads(text), 'uuid')[1] not in charge_retired | aperture_retired]
+        texts = [text for text in texts if child(loads(text), 'uuid')[1] not in charge_retired | aperture_retired | decoupling_retired]
         for text in texts:
             q=loads(text);identifier=str(child(q,'uuid')[1]);actual=actual_tracks[identifier]
             assert actual.GetNetname()==child(q,'net')[1], ('Changed routed net',identifier)
@@ -376,7 +393,7 @@ def main():
                 if p.IsOnLayer(pcb.F_Cu):
                     polygons.extend(rings(p.GetEffectivePolygon(pcb.F_Cu)))
             drawing['electrodes'].append(dict(ref=ref, active=ref in active_refs, polygons=polygons))
-        elif ref in ['J4', 'J5', 'C31', 'C32', 'R24', 'R25'] or ref.startswith('H'):
+        elif ref in ['J4', 'J5', 'C30', 'C31', 'C32', 'R24', 'R25'] or ref.startswith('H'):
             bb = f.GetBoundingBox(False, False)
             drawing['parts'].append(dict(ref=ref, xy=list(pcb.ToMM(f.GetPosition())), bbox=[pcb.ToMM(v) for v in [bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom()]]))
     (work / 'native-layout.json').write_text(json.dumps(drawing) + '\n')

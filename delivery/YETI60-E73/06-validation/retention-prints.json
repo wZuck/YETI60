@@ -161,7 +161,7 @@
         1.3600000143051147
       ],
       "mesh_volume_mm3": 10.315627388297687,
-      "STEP_volume_mm3": 10.314475725193171
+      "STEP_volume_mm3": 10.314475725193173
     },
     {
       "name": "USB-F2-base",
@@ -480,7 +480,7 @@
         5.0,
         1.0000001192092896
       ],
-      "mesh_volume_mm3": 9.06381448800853,
+      "mesh_volume_mm3": 9.063814487692008,
       "STEP_volume_mm3": 9.06347044507436
     },
     {
@@ -512,7 +512,7 @@
         5.0,
         1.6100000143051147
       ],
-      "mesh_volume_mm3": 11.203807486576059,
+      "mesh_volume_mm3": 11.203807486595627,
       "STEP_volume_mm3": 11.203470476439621
     }
   ],
@@ -808,8 +808,8 @@
     }
   ],
   "source_sha256": {
-    "hardware/e73-hhkb-corner/audit/retention-study.json": "a35cf7d8c2ee3daa95d65e89aa8ab439c12659cd0039b6b2ace6d22bfeb32c34",
-    "hardware/e73-hhkb-corner/audit/harness-study.json": "9d6a896fe599873ac8bcaac12e260570739bc143f59fbf4fbc285656d6ae2138",
+    "hardware/e73-hhkb-corner/audit/retention-study.json": "eaab93bffae701dc6c5a5af408256a123f4ba9605a83279e72ebe96bc2f10251",
+    "hardware/e73-hhkb-corner/audit/harness-study.json": "1d607417fc3b8c7cbc05aac31054d06d8cf7622fff75d9f193f4d888cb0b46f4",
     "hardware/e73-corner-retention-spec.json": "45fbaa8132a87181daf1d9139ecb7b2ccb5db6e6dda8ea1d43db69d0c0c081b1",
     "scripts/e73_corner_retention.py": "225a62f28ebf9f2861ed903ba005c265b306c5265b11dbb77b66fdc9a5e66dbc",
     "scripts/export_e73_retention_prints.py": "a9e3e667dacbf5b901e8e05144b9c04ec021882b01fd6fd282007e7c6783d86d"
@@ -852,24 +852,24 @@
     "hardware/e73-hhkb-corner/mechanical/retention/film-blanks.zh-CN.svg": "1251d4e66fe80e4b205d0e1da8e3eaca6600b54da638dc019f0c390897ac9323",
     "hardware/e73-hhkb-corner/mechanical/retention/parts.csv": "69b128b870ce3212bf6703f73cc55df9620962f032c1da407c55df46e4e5cffb",
     "hardware/e73-hhkb-corner/mechanical/retention/parts.zh-CN.csv": "8a204250d43350b39b6dfbe4f4a576c09498e2909313e8fe9b314b9e9a9987ce",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/ALL-16-GUIDES-ONE-EACH.step": "eddb9dc34f42bf7a7489bc18d7689eb838a6f046f2a695556ef780d228170970",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/ALL-16-GUIDES-ONE-EACH.stl": "3005f9df3bd11cbb63d112d97518b4ca15b55ae11b0fd0587b96019d92511f81",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/BAT-R1.stl": "ece157cd1fe5460a374b1f24b16341b80681d21ac51d008488f9cddd99b80a3f",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/BAT-R2.stl": "ece157cd1fe5460a374b1f24b16341b80681d21ac51d008488f9cddd99b80a3f",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-F-lower.stl": "e40c1edb52c53710c3100a456f1589b2015c7e8e26c367dff293f65098770d14",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-F-upper.stl": "3c6dba8b9f6d2b3dd10b75b598caa8554b37cf440582157eafa26105a633ec06",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R1.stl": "3bc6bbf4df89474d100a708d37ba451d3d4ede08f5659c7b2aa0ae8cd43d547d",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R2.stl": "3bc6bbf4df89474d100a708d37ba451d3d4ede08f5659c7b2aa0ae8cd43d547d",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R3.stl": "3bc6bbf4df89474d100a708d37ba451d3d4ede08f5659c7b2aa0ae8cd43d547d",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R4.stl": "3bc6bbf4df89474d100a708d37ba451d3d4ede08f5659c7b2aa0ae8cd43d547d",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R5.stl": "3bc6bbf4df89474d100a708d37ba451d3d4ede08f5659c7b2aa0ae8cd43d547d",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-F1-base.stl": "dc06f0a662e0a77a1961748ae249a2ee6c8e3b0d7b6ed7686545349ba29af58a",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-F1-lid.stl": "86a8e4a057948ce30d0c294aff51558d785f32d0d41e63f99a3895f17c20aca3",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-F2-base.stl": "dc06f0a662e0a77a1961748ae249a2ee6c8e3b0d7b6ed7686545349ba29af58a",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-F2-lid.stl": "150d5db37fea91d58ffd40d0fa825203a114353b5084db2369ba7bc5c7e0388c",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-R1.stl": "677cac278d447409e86e363a0853deb3e0630278b2f2bccb6828c6e0468afe37",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-R2.stl": "677cac278d447409e86e363a0853deb3e0630278b2f2bccb6828c6e0468afe37",
-    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-R3.stl": "677cac278d447409e86e363a0853deb3e0630278b2f2bccb6828c6e0468afe37"
+    "hardware/e73-hhkb-corner/mechanical/retention/print/ALL-16-GUIDES-ONE-EACH.step": "cf2ac2c604b50039b0ce082304939aab9ba0671ef57754ec9864b0e917a99276",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/ALL-16-GUIDES-ONE-EACH.stl": "48ea2c157af3d3ff31d85404d4eac05bdb037855b7839c2792d2b56e98a16b1f",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/BAT-R1.stl": "701552f7262bf92670d26e49f620daad47065b3cf36d6e17e17ef092f4039a01",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/BAT-R2.stl": "701552f7262bf92670d26e49f620daad47065b3cf36d6e17e17ef092f4039a01",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-F-lower.stl": "99e7aeb7c7064ef62f84e8003fb029856f99e616e97628ab8a304d10a7ddab07",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-F-upper.stl": "6064f94b660790faa30a0232852bd9f5e473b343184bf701b6c97c2e297529d7",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R1.stl": "2b949112769c6b95a8d6161cd078762d548c21983b8652b99a33a69cd1528c48",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R2.stl": "2b949112769c6b95a8d6161cd078762d548c21983b8652b99a33a69cd1528c48",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R3.stl": "2b949112769c6b95a8d6161cd078762d548c21983b8652b99a33a69cd1528c48",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R4.stl": "2b949112769c6b95a8d6161cd078762d548c21983b8652b99a33a69cd1528c48",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/PWR-R5.stl": "2b949112769c6b95a8d6161cd078762d548c21983b8652b99a33a69cd1528c48",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-F1-base.stl": "9004b099d9eaf1e5c4dcf97c9056a5e92968fc2a82c29274d0b16d7d20229753",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-F1-lid.stl": "ff4705973ae8f804de6953eaa9a639329a5b16a9112c97c7a001b140916841f0",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-F2-base.stl": "9004b099d9eaf1e5c4dcf97c9056a5e92968fc2a82c29274d0b16d7d20229753",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-F2-lid.stl": "f063e28eec2c84bb869691162c4febf7a86af6579bc503c28f592e9da9630e99",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-R1.stl": "9c38474956e46949ad389a102a572df318f0de76bf3e9350a56cde88e97b27a8",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-R2.stl": "9c38474956e46949ad389a102a572df318f0de76bf3e9350a56cde88e97b27a8",
+    "hardware/e73-hhkb-corner/mechanical/retention/print/USB-R3.stl": "9c38474956e46949ad389a102a572df318f0de76bf3e9350a56cde88e97b27a8"
   },
   "limits": [
     "STL origin/orientation changed by rigid transforms only; assembly STEP retains case coordinates",

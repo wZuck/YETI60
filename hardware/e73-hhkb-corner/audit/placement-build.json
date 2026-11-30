@@ -6943,6 +6943,31 @@
     {
       "uuid": "4631e8d9-6ecf-41ff-af6a-6b7201efc21b",
       "net": "GND"
+    },
+    {
+      "uuid": "31898188-14a0-485d-a729-606b861ee37d",
+      "net": "+3.3V",
+      "sha256": "bc7d2d7329965f96fd17ceeb06a93818df1619540b18c991ee11b81d0a92bc64"
+    },
+    {
+      "uuid": "d08c7bfb-e352-47ce-a6f6-67e0a43f5807",
+      "net": "+3.3V",
+      "sha256": "c22666db03cc0d1d25dfb1577aedc01171fb29851bd325e9a6fd33290a233362"
+    },
+    {
+      "uuid": "2c10e1f9-0741-55b7-a553-23b680380215",
+      "net": "+3.3V",
+      "sha256": "10e72dd81d258c6fa9f2684ac13671f38384acadb2e9490db6e3b7a8979c98e7"
+    },
+    {
+      "uuid": "0d327194-9381-5e78-9746-235ffb5fd930",
+      "net": "+3.3V",
+      "sha256": "8d9b308b8fab3eea88f3daff2aa59e1ce0a50181486468bd7530733a369baa66"
+    },
+    {
+      "uuid": "0c3c3e39-0b8b-56c9-b125-6b257bc1f81c",
+      "net": "+3.3V",
+      "sha256": "d37958abbdb12184babd55d6898e6a77b385730c840dc731b34aa0d00b656e73"
     }
   ],
   "relocated_cluster": [
@@ -6954,8 +6979,8 @@
   ],
   "module_rotation_deg": 0,
   "source_sha256": {
-    "hardware/e73-corner-spec.json": "ef6be31e0064764e622404fab90be05624166b41900120c9a50a2d4dc69126bf",
-    "scripts/build_e73_corner.py": "1a15a1bc0fa1345b38af6c6f4d527492fef1549be26443a13c1e4bfe0fd8381e",
+    "hardware/e73-corner-spec.json": "96a845ae9421b2b1e38ecc8aca5baacaed0d759f34f6b1c8d65cbdc0347b12a5",
+    "scripts/build_e73_corner.py": "01c2875fc6ab7413e4dce633cd9359262f8ed6d2ae6f355e2c7da391486062c5",
     "scripts/kicad_sexpr.py": "f23960516af458b03b534772a4e90a4ad0c1eee69769e3bd53f1dc8aa031b13a",
     "scripts/check_schematic_current.py": "908fc7181c616685f2afcc2fa93223518ea83be03ed1a401c7dac8c0dfda33aa",
     "scripts/screen_yeti60_interference.py": "fb3bc69b0a34f40536fb759c07a3448455326829ad26d1aef31959871ccc2ee5",
@@ -7161,9 +7186,11 @@
     "scripts/e73_corner_charge_repair.py": "b6df37743c7d6e9e490626290ed1b71cd8ff24dd4ef3cce2495864d6f475f738",
     "hardware/e73-corner-sw1-repair.json": "9da76b459d21424f8d2c92ad25f643d7ab776dc14e42558f5aee7234dd77c7ae",
     "scripts/e73_corner_switch_repair.py": "6cfe96eb61598c3ce7c65e3a51f195c6cb86501e9085fdd501f9d1ff0c47cadb",
-    "scripts/study_e73_aperture_repair.py": "fc258e35ab95069691a4cf34750f46ac8425a77cc43a755c7f5f0b4516647983"
+    "scripts/study_e73_aperture_repair.py": "fc258e35ab95069691a4cf34750f46ac8425a77cc43a755c7f5f0b4516647983",
+    "hardware/e73-corner-c30-repair.json": "4a70292e85047e085f5addea6e859ca74b3d7a5d7a42f6aa2648a108eba5086d",
+    "scripts/e73_corner_c30_repair.py": "9f0cd21fda5b5ff89aaed8fdc6ba2e387276d0b87f4621a4019e097fbd1fb25f"
   },
-  "pcb_sha256": "b648911a5f099118ff034f7e53112beef2d1d6a609550604f88e4c478d20b08e",
+  "pcb_sha256": "91141670a2a7b371c2c121c1481781b0e585ac223b461793f6bc5cf10a037e16",
   "open_gates": [
     "Native electrical routing and DRC/parity",
     "USB reference-ground closure and new C5 harness",

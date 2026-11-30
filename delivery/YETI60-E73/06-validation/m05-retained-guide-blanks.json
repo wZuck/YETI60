@@ -553,16 +553,16 @@
     }
   },
   "files_sha256": {
-    "02-mechanical/retained-guide-blanks/M05-case-guides-SLA-BLANKS.stl": "0353755c6be953e46dad754bdf490ca5c46c56b49b0949ab81d0831c7197a244",
-    "02-mechanical/retained-guide-blanks/M05-power-guides-SLA-BLANKS.stl": "69405dc12e2e3ae969530c5ed25e5b99db38ffc45d0a78f111405f221dbf5c4e",
+    "02-mechanical/retained-guide-blanks/M05-case-guides-SLA-BLANKS.stl": "e7a20a912186c645d26f9800a6e6ca87c81e135ab4c2df507db17821d1cb3476",
+    "02-mechanical/retained-guide-blanks/M05-power-guides-SLA-BLANKS.stl": "cea993a6edec4db08315dff6f72078af81facfa85b94585c773b6e7a05867b35",
     "02-mechanical/retained-guide-blanks/cut-map.svg": "0139ae746dc99c0a39873504d33e4f365838420bab1046a0b9a1cfab0b02d67a",
     "02-mechanical/retained-guide-blanks/finishing.csv": "8eac52723498e5a281f0b7c06bc5e9b757d09fb1c15fe2f21405abaa96df9235",
     "02-mechanical/retained-guide-blanks/finishing.zh-CN.csv": "bffd6edcab491bb116e04d80b77a82c364d7fbc68fc78c9feebe4e47a61f81fd"
   },
   "source_sha256": {
     "hardware/e73-corner-retention-spec.json": "45fbaa8132a87181daf1d9139ecb7b2ccb5db6e6dda8ea1d43db69d0c0c081b1",
-    "hardware/e73-hhkb-corner/audit/m05-harness.json": "076e45f9da7e8e68318972a693443be077c879167ed603d79b47729e5809ce14",
-    "hardware/e73-hhkb-corner/audit/retention-prints.json": "f3f8e3201518f92c813ff2f0cb7473b6525c95e595a041101b6f16754f73dd2a",
+    "hardware/e73-hhkb-corner/audit/m05-harness.json": "5b265d55b7ba9959574f9b87df53e3deedfed3aed6215f964cee13dd6e259312",
+    "hardware/e73-hhkb-corner/audit/retention-prints.json": "9f4cb54729edd810024c6e7a85cecd654066e81e870f95a95569441ea964f3f5",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/PWR-F-lower.step": "cbe4daa06b4b79b0da90d8c6a8e54ef7848b33751939fe62b0839b61ca15dbb7",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/PWR-F-upper.step": "dcffdd7fbfaf4b01e5fa7a1f6284f6f461fca132e41bb6fb3f3fe4bbe5610192",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/PWR-R1.step": "579e74f220b7dd3ebdb9226942c3a616c912433c99e9daa27c8184ae1ccce2fb",
@@ -579,7 +579,7 @@
     "scripts/build_e73_retainer_coupon.py": "85a352279205d5fa871fb50e10b0e2f01409c3f936b1aff67c9181b34be8d9b3",
     "scripts/cad_geometry.py": "4199d5ac7069ffe290e42e391eb175b504c140c5a75cbb2ace292846fd64c90b",
     "scripts/check_e73_corner_harness.py": "f2692a9d6944b3373fa48c9b771dd06cb4425b892b775b9fd9dc69fb9c26ff1e",
-    "scripts/check_e73_delivery.py": "f8a2cefaf99387fa8c21423e12a25d70dddad486b06d88e7680799e77abd524e",
+    "scripts/check_e73_delivery.py": "f38b197e6c94a7abea5c647943d7e55953e4188e522cda4292d994b0f77cfdc1",
     "scripts/e73_corner_retention.py": "225a62f28ebf9f2861ed903ba005c265b306c5265b11dbb77b66fdc9a5e66dbc",
     "scripts/export_e73_retention_prints.py": "a9e3e667dacbf5b901e8e05144b9c04ec021882b01fd6fd282007e7c6783d86d"
   },

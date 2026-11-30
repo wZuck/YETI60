@@ -2,8 +2,8 @@
   "status": "local-native-model-and-landing-passed",
   "parts": {
     "J4": {
-      "path": ".assembly-work/e73-corner/models/J4.step",
-      "sha256": "3b0ac653291c3b0e5877863de4383d925b4a720ae73f27e432f64f808ff3385e",
+      "path": ".assembly-work/e73-usb-local-models/J4.step",
+      "sha256": "1341b1baff10bbec26d5acffa794c4fd684da373ac4e5112bc520367ecdd76b1",
       "bounds_native_mm": [
         343.625,
         -113.7,
@@ -105,13 +105,13 @@
         "modeled_seating_plane_native_Z_mm": -0.08499999999999969
       },
       "model_source": {
-        "path": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Connector_JST.3dshapes/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.step",
+        "path": "/home/wzuck/.cache/yeti60-tools/kicad-3dmodels/Connector_JST.3dshapes/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.step",
         "sha256": "4b0f89a75d3758add0041ca9e5ded3a780c23ef4e3e99bcc398b41177dff5d0f"
       }
     },
     "J5": {
-      "path": ".assembly-work/e73-corner/models/J5.step",
-      "sha256": "4ece7f07b599934ab932ed7b5d251612eb44a79be5e8a70e245e8eec0d777c90",
+      "path": ".assembly-work/e73-usb-local-models/J5.step",
+      "sha256": "c080260cc38821277d4f092a9d73c42a3e1b29bb89824ad08d841a8abde0059f",
       "bounds_native_mm": [
         333.5,
         -119.975,
@@ -189,13 +189,13 @@
         "modeled_seating_plane_native_Z_mm": -0.08499999999999969
       },
       "model_source": {
-        "path": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Connector_JST.3dshapes/JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal.step",
+        "path": "/home/wzuck/.cache/yeti60-tools/kicad-3dmodels/Connector_JST.3dshapes/JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal.step",
         "sha256": "c7580ba6320b5978fc3e659ad51a0c3ae8aba7e2d06dfd92fed391446fa3c525"
       }
     },
     "C32": {
-      "path": ".assembly-work/e73-corner/models/C32.step",
-      "sha256": "22b826a83c8b0226f907e81121cd3511cb55a32df92091faea7113c7a443bccd",
+      "path": ".assembly-work/e73-usb-local-models/C32.step",
+      "sha256": "286740aa466b158637e02ed93cd2f546d37f364fba1be3755a0b568023acb572",
       "bounds_native_mm": [
         335.7,
         -194.4,
@@ -249,7 +249,7 @@
         "modeled_seating_plane_native_Z_mm": -0.08499999999999996
       },
       "model_source": {
-        "path": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+        "path": "/home/wzuck/.cache/yeti60-tools/kicad-3dmodels/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
         "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1"
       }
     }
@@ -258,10 +258,10 @@
   "physical_verification": false,
   "complete_model_closure": false,
   "shifted_header_foot_fault_detected": true,
-  "kicad_version": "10.0.7",
+  "kicad_version": "10.0.8",
   "source_sha256": {
     "scripts/check_e73_usb_local_models.py": "24aa856812af8d9ebfa0f563a5851b3a74f311b7e1c59991032105617ecd2986",
-    "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "b648911a5f099118ff034f7e53112beef2d1d6a609550604f88e4c478d20b08e",
+    "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "91141670a2a7b371c2c121c1481781b0e585ac223b461793f6bc5cf10a037e16",
     "scripts/export_e73_usb_ground.py": "e4ea61fb15f833db6458a545d5e98955c39f4902fcfba10590a708caf89aef30",
     "scripts/cad_geometry.py": "4199d5ac7069ffe290e42e391eb175b504c140c5a75cbb2ace292846fd64c90b",
     "scripts/check_yeti60_assembly.py": "551c68ce01afeaf27ad7de002bc6a2cea0939d615ad261e68f336e0210a862d1",

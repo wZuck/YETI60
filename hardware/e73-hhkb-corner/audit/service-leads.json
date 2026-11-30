@@ -4,14 +4,14 @@
   "physical_verification": false,
   "manufacturing_released": false,
   "source_sha256": {
-    "hardware/e73-hhkb-corner/audit/harness-study.json": "9d6a896fe599873ac8bcaac12e260570739bc143f59fbf4fbc285656d6ae2138",
-    "hardware/e73-hhkb-corner/audit/retention-study.json": "a35cf7d8c2ee3daa95d65e89aa8ab439c12659cd0039b6b2ace6d22bfeb32c34",
-    "hardware/e73-hhkb-corner/audit/harness-native.json": "99b5692eb2929f82c4e749c8c7fe3bb777cab7289ec502e1ca6193cc749c777a",
-    "hardware/e73-hhkb-corner/audit/local-models.json": "abea02091f74cf610188499939fc0689d8b8470fbb93a97722f924a1ad2c45f0",
-    "hardware/e73-hhkb-corner/audit/retention-prints.json": "f3f8e3201518f92c813ff2f0cb7473b6525c95e595a041101b6f16754f73dd2a",
+    "hardware/e73-hhkb-corner/audit/harness-study.json": "1d607417fc3b8c7cbc05aac31054d06d8cf7622fff75d9f193f4d888cb0b46f4",
+    "hardware/e73-hhkb-corner/audit/retention-study.json": "eaab93bffae701dc6c5a5af408256a123f4ba9605a83279e72ebe96bc2f10251",
+    "hardware/e73-hhkb-corner/audit/harness-native.json": "845eb9ee362047a6e96a302309ea58aef73cbe6cac4769a533d336e54bd7c12a",
+    "hardware/e73-hhkb-corner/audit/local-models.json": "a85be311c5546c6c89463cf05e38a09819bf79d78b105f04a73c6d3c905926ef",
+    "hardware/e73-hhkb-corner/audit/retention-prints.json": "9f4cb54729edd810024c6e7a85cecd654066e81e870f95a95569441ea964f3f5",
     "hardware/e73-corner-harness-spec.json": "015f0904c0868a9563cf9e797a1e858f4b8eb31116829e525f27e6bcf57b930c",
     "mechanical/assembly-spec.json": "70ffe081e664c3868febb0f4549ebc9c10e43a25ee4164893628805d693e6a81",
-    "docs/audit/yeti60-daughterboard.json": "9af13e681ffd0f32fb42a2049a0c007abd4580e320112fb41dcc85215a7bfc58",
+    "docs/audit/yeti60-daughterboard.json": "2f19357779ce438aa28bb8444584940a6bc0c9649c5709aab9d2dccc396ddab5",
     "scripts/check_e73_corner_harness.py": "f2692a9d6944b3373fa48c9b771dd06cb4425b892b775b9fd9dc69fb9c26ff1e",
     "scripts/e73_corner_harness_paths.py": "d8d9e29d0d3654526705790a46d43d37531a6a975e12cd6f4ff70c30dbf5c464",
     "scripts/interconnect_geometry.py": "a3ea2cd5cbe15cfa5aebaf89d961e3387e9c183e147564f27fa4d5aa9477c5c2",
@@ -20,8 +20,8 @@
     "scripts/check_yeti60_interconnects.py": "9365de90575ef18e053954a4bdf1ec26d6188d3b1df9fc860cb92f7e1b356c3e",
     "scripts/e73_service_route.py": "be7e91db87e5a4d2e21f4697004adbae898d28bbb48a35341c689d52cbe4653b",
     "scripts/check_e73_corner_service.py": "b61a438a6f35e4a67a918ebc9c2eb1fa7d09be4f1aa2f8845f7868ee93213941",
-    "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "b648911a5f099118ff034f7e53112beef2d1d6a609550604f88e4c478d20b08e",
-    "hardware/e73-hhkb-corner/mechanical/yeti60-e73-corner-bottom-m04.step": "05df1190f4a9a418e9861851fa32bb15da3e71a9545af5b2126141a647411428",
+    "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "91141670a2a7b371c2c121c1481781b0e585ac223b461793f6bc5cf10a037e16",
+    "hardware/e73-hhkb-corner/mechanical/yeti60-e73-corner-bottom-m04.step": "c612f5ae1c4370700114805932b81eb79a9467cc35bd930d9e86263f133a25f2",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/USB-R1.step": "844b682a2d7c61f1a59ac5f4705cd7fa754195b463ea0e8bb3ed153f368d0709",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/USB-R2.step": "5c44ae8a2ac274eb0a48005d2c44905e74b35b0e3e5abdfde28ee83d2afeabab",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/USB-R3.step": "82530eba1de2ec6d1534fb88d0b35231681d7def132ab143c7438eaf8ebd365c",
@@ -55,7 +55,7 @@
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/PWR-F-seam-1.step": "13f86f9bb530bd58f08f93b8199210676e451d225ffa45eb0237f761c76d5f29",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/PWR-F-seam-2.step": "a4da1db40b7d9c1def15e614e2c368b4e6669f149169e079c5bb73eec5e626bb",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/PWR-F-lower-film.step": "63293a25ed0509679ad5ddeb9f115fec8fc4582823e99c974e3becfd9bc9ff34",
-    "hardware/e73-hhkb-corner/audit/service-motion.json": "8a37036e59797f11081f5a229ccec37e1cf96d8cbcbc35286c8e04c8ace97647",
+    "hardware/e73-hhkb-corner/audit/service-motion.json": "f579b99968fc2be6c5e19b56cd3146ebd919dc9a83d5210d05a3b2fe6859474a",
     "scripts/check_e73_service_leads.py": "6cd4a3a7971da2e073648ba9da217cc091ffd94e04a8eb870a21c38868f81021",
     "scripts/e73_service_leads.py": "4ce7fbde3e959b7b89c1b2d7408820da6e961bfc3fb36b9f8d56fa714af83ec5",
     "scripts/e73_corner_retention.py": "225a62f28ebf9f2861ed903ba005c265b306c5265b11dbb77b66fdc9a5e66dbc",
@@ -77,7 +77,7 @@
       "seated_free_lengths_mm": {
         "usb.1": 277.517397651658,
         "usb.2": 284.7126247721475,
-        "usb.3": 285.66194293985023,
+        "usb.3": 285.6619429398502,
         "usb.4": 291.65456459281205,
         "power.1": 263.6221482061046,
         "power.2": 262.47921367596217,
@@ -111,7 +111,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677027565
+          "USB_pair_skew_mm": 0.9493181677026996
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -138,7 +138,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677027565
+          "USB_pair_skew_mm": 0.9493181677026996
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -157,15 +157,15 @@
             "usb.4": 0.0,
             "power.1": 0.0,
             "power.2": 0.0,
-            "battery.1": 0.04214171439069503,
+            "battery.1": 0.04214171439068082,
             "battery.2": -1.2747136679536197e-11,
-            "battery.3": 0.04214171439069503
+            "battery.3": 0.04214171439068082
           },
           "guide_checks": {
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677027565
+          "USB_pair_skew_mm": 0.9493181677026996
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -192,7 +192,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677027565
+          "USB_pair_skew_mm": 0.9493181677026996
         },
         {
           "USB_front_loop_displacement_mm": 1.0,
@@ -219,7 +219,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677027565
+          "USB_pair_skew_mm": 0.9493181677026996
         },
         {
           "USB_front_loop_displacement_mm": 2.0,
@@ -233,7 +233,7 @@
           "minimum_bend_mm": 3.9999999999999827,
           "free_length_difference_mm": {
             "usb.1": 0.0,
-            "usb.2": -0.0030550505741189227,
+            "usb.2": -0.003055050574175766,
             "usb.3": -0.0030550505741189227,
             "usb.4": 0.0,
             "power.1": 0.0,
@@ -273,7 +273,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677027565
+          "USB_pair_skew_mm": 0.9493181677026996
         }
       ],
       "parked_housings": [
@@ -301,7 +301,7 @@
       "PCB_thickness_mm": 1.44,
       "seated_free_lengths_mm": {
         "usb.1": 277.6149282573969,
-        "usb.2": 284.81554343811973,
+        "usb.2": 284.8155434381198,
         "usb.3": 285.7648616058226,
         "usb.4": 291.752095198551,
         "power.1": 263.6221482061046,
@@ -336,7 +336,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677028701
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -363,7 +363,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677028701
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -390,7 +390,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677028701
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -417,7 +417,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677028701
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 1.0,
@@ -444,7 +444,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677028701
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 2.0,
@@ -458,8 +458,8 @@
           "minimum_bend_mm": 3.9999999999999827,
           "free_length_difference_mm": {
             "usb.1": 0.0,
-            "usb.2": -0.0030550505741189227,
-            "usb.3": -0.0030550505741189227,
+            "usb.2": -0.003055050574175766,
+            "usb.3": -0.003055050574175766,
             "usb.4": 0.0,
             "power.1": 0.0,
             "power.2": 0.0,
@@ -471,7 +471,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677028701
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 1.9746287260021234,
@@ -485,8 +485,8 @@
           "minimum_bend_mm": 3.9999999999999827,
           "free_length_difference_mm": {
             "usb.1": 5.684341886080802e-14,
-            "usb.2": -0.0030186772557385666,
-            "usb.3": -0.0030186772557385666,
+            "usb.2": -0.00301867725579541,
+            "usb.3": -0.00301867725579541,
             "usb.4": 0.0,
             "power.1": 0.0,
             "power.2": 0.0,
@@ -498,7 +498,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677028701
+          "USB_pair_skew_mm": 0.9493181677028133
         }
       ],
       "parked_housings": [
@@ -526,8 +526,8 @@
       "PCB_thickness_mm": 1.76,
       "seated_free_lengths_mm": {
         "usb.1": 277.44034591486036,
-        "usb.2": 284.6257069344305,
-        "usb.3": 285.57502510213345,
+        "usb.2": 284.6257069344307,
+        "usb.3": 285.5750251021335,
         "usb.4": 291.57751285601444,
         "power.1": 263.6221482061046,
         "power.2": 262.47921367596217,
@@ -561,7 +561,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.949318167702927
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -588,7 +588,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.949318167702927
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -615,7 +615,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.949318167702927
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 0.0,
@@ -642,7 +642,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.949318167702927
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 1.0,
@@ -656,7 +656,7 @@
           "minimum_bend_mm": 3.9999999999999827,
           "free_length_difference_mm": {
             "usb.1": 0.0,
-            "usb.2": -0.0015766526512948076,
+            "usb.2": -0.0015766526512379642,
             "usb.3": -0.0015766526512379642,
             "usb.4": 0.0,
             "power.1": 0.0,
@@ -669,7 +669,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677029838
+          "USB_pair_skew_mm": 0.9493181677028133
         },
         {
           "USB_front_loop_displacement_mm": 2.0,
@@ -696,7 +696,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677029838
+          "USB_pair_skew_mm": 0.9493181677028701
         },
         {
           "USB_front_loop_displacement_mm": 1.974628726002095,
@@ -710,7 +710,7 @@
           "minimum_bend_mm": 3.9999999999999827,
           "free_length_difference_mm": {
             "usb.1": 0.0,
-            "usb.2": -0.0030186772557385666,
+            "usb.2": -0.00301867725579541,
             "usb.3": -0.00301867725579541,
             "usb.4": 0.0,
             "power.1": 0.0,
@@ -723,7 +723,7 @@
             "channels_checked": 46,
             "foreign_route_gap_mm_at_least": 0.16
           },
-          "USB_pair_skew_mm": 0.9493181677028701
+          "USB_pair_skew_mm": 0.9493181677028133
         }
       ],
       "parked_housings": [

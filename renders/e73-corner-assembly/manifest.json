@@ -5,7 +5,7 @@
   "wire_free_lengths_mm": {
     "usb.1": 277.4709250414477,
     "usb.2": 285.14255827574027,
-    "usb.3": 285.14202155713957,
+    "usb.3": 285.1420215571395,
     "usb.4": 291.6080919826017,
     "power.1": 263.6221482061046,
     "power.2": 262.47921367596217,
@@ -19,16 +19,16 @@
     1
   ],
   "source_sha256": {
-    "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "b648911a5f099118ff034f7e53112beef2d1d6a609550604f88e4c478d20b08e",
-    "hardware/e73-hhkb-corner/audit/harness-native.json": "99b5692eb2929f82c4e749c8c7fe3bb777cab7289ec502e1ca6193cc749c777a",
+    "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "91141670a2a7b371c2c121c1481781b0e585ac223b461793f6bc5cf10a037e16",
+    "hardware/e73-hhkb-corner/audit/harness-native.json": "845eb9ee362047a6e96a302309ea58aef73cbe6cac4769a533d336e54bd7c12a",
     "mechanical/assembly-spec.json": "70ffe081e664c3868febb0f4549ebc9c10e43a25ee4164893628805d693e6a81",
     "mechanical/e73-fit-spec.json": "10a3810181938c59512117b1f137a75ff824b4f14d0634e2aa9d6caec29451a8",
     "mechanical/yeti60-key-mechanism.e73.json": "7ec89cc69dd1d842f7cd8ce7f0b588d08c2df00967f64bdfe706d8ff73902b39",
     "docs/audit/yeti60-key-geometry.json": "49d53c2e3a8a230fb679337535bdfde013d9ae934569220d4efe917968d92f24",
-    "hardware/e73-hhkb-corner/audit/harness-study.json": "9d6a896fe599873ac8bcaac12e260570739bc143f59fbf4fbc285656d6ae2138",
-    "hardware/e73-hhkb-corner/audit/retention-prints.json": "f3f8e3201518f92c813ff2f0cb7473b6525c95e595a041101b6f16754f73dd2a",
-    "hardware/e73-hhkb-corner/audit/retention-study.json": "a35cf7d8c2ee3daa95d65e89aa8ab439c12659cd0039b6b2ace6d22bfeb32c34",
-    "docs/audit/yeti60-daughterboard.json": "9af13e681ffd0f32fb42a2049a0c007abd4580e320112fb41dcc85215a7bfc58",
+    "hardware/e73-hhkb-corner/audit/harness-study.json": "1d607417fc3b8c7cbc05aac31054d06d8cf7622fff75d9f193f4d888cb0b46f4",
+    "hardware/e73-hhkb-corner/audit/retention-prints.json": "9f4cb54729edd810024c6e7a85cecd654066e81e870f95a95569441ea964f3f5",
+    "hardware/e73-hhkb-corner/audit/retention-study.json": "eaab93bffae701dc6c5a5af408256a123f4ba9605a83279e72ebe96bc2f10251",
+    "docs/audit/yeti60-daughterboard.json": "2f19357779ce438aa28bb8444584940a6bc0c9649c5709aab9d2dccc396ddab5",
     "scripts/export_e73_corner_assembly_scene.py": "a28626c5aceb447a81cc727b5336b9b21a7cf86d8e3a623f4735a7bfa866fb1e",
     "scripts/export_yeti60_render_meshes.py": "a8b66a6da90613ae235ed297a45360e7ec2c67da584c3e6b6bf395279a1d5949",
     "scripts/cad_geometry.py": "4199d5ac7069ffe290e42e391eb175b504c140c5a75cbb2ace292846fd64c90b",
@@ -36,19 +36,19 @@
     "scripts/e73_corner_harness_paths.py": "d8d9e29d0d3654526705790a46d43d37531a6a975e12cd6f4ff70c30dbf5c464",
     "mechanical/e73-fit/yeti60-e73-niz-m01.dxf": "326d026a4782334666b7d8a5eeb6c88f8db2c1f85faa9626c8104d783d58d452",
     "hardware/e73-corner-harness-spec.json": "015f0904c0868a9563cf9e797a1e858f4b8eb31116829e525f27e6bcf57b930c",
-    "hardware/e73-corner-spec.json": "ef6be31e0064764e622404fab90be05624166b41900120c9a50a2d4dc69126bf",
+    "hardware/e73-corner-spec.json": "96a845ae9421b2b1e38ecc8aca5baacaed0d759f34f6b1c8d65cbdc0347b12a5",
     "scripts/interconnect_geometry.py": "a3ea2cd5cbe15cfa5aebaf89d961e3387e9c183e147564f27fa4d5aa9477c5c2",
-    "hardware/e73-hhkb-corner/audit/service-case-m05.json": "4bdfc9e112fdcf3829dcc5aeb9f36ddd32006e008c526ab66a134288673bc140",
-    "hardware/e73-hhkb-corner/audit/m05-harness.json": "076e45f9da7e8e68318972a693443be077c879167ed603d79b47729e5809ce14",
+    "hardware/e73-hhkb-corner/audit/service-case-m05.json": "92e3755f1254cc86fa818798573a54cc7bca349776a93673d3b080d8f68707ae",
+    "hardware/e73-hhkb-corner/audit/m05-harness.json": "5b265d55b7ba9959574f9b87df53e3deedfed3aed6215f964cee13dd6e259312",
     "hardware/e73-corner-retention-spec.json": "45fbaa8132a87181daf1d9139ecb7b2ccb5db6e6dda8ea1d43db69d0c0c081b1",
-    "delivery/YETI60-E73/02-mechanical/front-retainer-coupon/fit-reference-DO-NOT-UPLOAD.step": "a92ddd39f295d5b6e275fac8e6b9a96ea5d9bb5287a74271159364a0aacf7a80",
+    "delivery/YETI60-E73/02-mechanical/front-retainer-coupon/fit-reference-DO-NOT-UPLOAD.step": "a69e43c84b4ec15762ed2434ba30d1bf269f73ab366a4ffcd7ec581d2daf3743",
     "scripts/e73_service_leads.py": "4ce7fbde3e959b7b89c1b2d7408820da6e961bfc3fb36b9f8d56fa714af83ec5",
     "mechanical/generated/yeti60-top.step": "cbd59c41a843802d56e9e1a831e120d5d571e92bb03f21e071c8c2dd6db2947b",
-    "delivery/YETI60-E73/02-mechanical/service-case-m05/relieved-trial/bottom-m05-relieved-REVIEW.step": "4b495a09257c4fad870cc83cfe806e8b3dde489c7a056b407f474183e6bfbdf4",
-    "hardware/e73-hhkb-corner/mechanical/service-case-m05/cover-J2-REVIEW.step": "6abd35db97361ab6b492467a912eb9680be975e93964d44cccdfecbba6af45fb",
-    "hardware/e73-hhkb-corner/mechanical/service-case-m05/cover-J4-REVIEW.step": "0b93cbec60c942be89abc7c58051409762b8f0eade6e2c43bb28355744445e71",
+    "delivery/YETI60-E73/02-mechanical/service-case-m05/relieved-trial/bottom-m05-relieved-REVIEW.step": "581e46a999af01aa6967bd2b1b2b2da9cbb9d1ea167211dbaf9172e89e97a43c",
+    "hardware/e73-hhkb-corner/mechanical/service-case-m05/cover-J2-REVIEW.step": "640c57944755e3434401212b2aa3fe95a96bdc298f9f854a3125f25697c135f9",
+    "hardware/e73-hhkb-corner/mechanical/service-case-m05/cover-J4-REVIEW.step": "cca51758d5abb4c291a07e90c9b9854c3cc9766d52f9a5ee3a20f03be6e1d1a3",
     "hardware/e73-hhkb-corner/YAECKB.pretty/JST-SR-4__J1.kicad_mod": "1e791e4505712fa9296ed34f36e25e3a0a5b0167d4691488ce0ef5326efe7a4d",
-    "docs/audit/yeti60-interconnect-connectors.json": "7ac3fa5d4a558af34cceef15510850e1d57087715fd3588ebf9292e3926b1604",
+    "docs/audit/yeti60-interconnect-connectors.json": "1c9ebf6703dde00a0ca8e6f16e983904ed8d0b91c6f4299ce384eadcf0a28252",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/USB-R1.step": "844b682a2d7c61f1a59ac5f4705cd7fa754195b463ea0e8bb3ed153f368d0709",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/USB-R2.step": "5c44ae8a2ac274eb0a48005d2c44905e74b35b0e3e5abdfde28ee83d2afeabab",
     "hardware/e73-hhkb-corner/mechanical/retention/assembly-reference/USB-R3.step": "82530eba1de2ec6d1534fb88d0b35231681d7def132ab143c7438eaf8ebd365c",
@@ -156,10 +156,10 @@
     "U1"
   ],
   "daughter_mesh_sha256": {
-    "pcb": "7f4dd72d16ce85c578c80c58ad0cc259ebccbca0f5eb568adacd5639afe91f25",
-    "usb": "186df190406546d52a152076a33db081079234ff9b4c42cb70aa60c24655a2f6",
-    "sh": "f718edf6ec9e766787091dacb3380779a22b15a58db04492d5828405ae0c5eee",
-    "components": "9de936157d56a0fabc045bad68963920094a2329f7f0f47dbed60ec1d242ae5e"
+    "pcb": "0cc461d84b5263c21daab3e4104427cf303eb86df8eeb362e35512d07046752f",
+    "usb": "3c4fe98c943de1f05aabadc342dba6c7e224bc767b6fdcf1f7922a10567a0c4c",
+    "sh": "aa4a55d8b2914dec3422866d8b6c7f879ec4ce7d99d82b726d748b5c6cc3c1bd",
+    "components": "2b86e00926b4f4bcd57bd323d0fc5abd24ac3b71dcea7d91f828e9ab0f3a2d96"
   },
   "views": {
     "assembled": {
@@ -187,8 +187,8 @@
         "top": 1,
         "wires": 9
       },
-      "minimum_image_border_fraction": 0.0535714216530323,
-      "sha256": "9ee6e039ac09041342eefe974134fced7c1ffbf07310eec08711d57251beb88a"
+      "minimum_image_border_fraction": 0.05357140302658081,
+      "sha256": "45e2f285a930fc7bb85e76853b27c3df3727b3f85903e255f461dc6a57c918e7"
     },
     "exploded": {
       "objects_by_group": {
@@ -216,8 +216,8 @@
         "top": 1,
         "wires": 9
       },
-      "minimum_image_border_fraction": 0.053571343421936035,
-      "sha256": "34df3b61dede8da59de306e6b1c7af37753ae7855b30ca813461610c7fd27b4e"
+      "minimum_image_border_fraction": 0.05357128754258156,
+      "sha256": "0f1981102ab2d021eed7c5e7710737f89b5a8ab0cd7bcb7a02eb4fa736ca0538"
     },
     "interior": {
       "objects_by_group": {
@@ -231,7 +231,7 @@
         "wires": 9
       },
       "minimum_image_border_fraction": 0.053571343421936035,
-      "sha256": "7ae293e5e313beadf99c640dce4b4f15aa3d9e3a265dbdd8cdfc50af9dab1c26"
+      "sha256": "429f4a6b27f27a7b298c3da194d7d21e70387722d1d0206a73450de3d6af0624"
     },
     "pcb-underside": {
       "objects_by_group": {
@@ -239,7 +239,7 @@
         "pcb": 9
       },
       "minimum_image_border_fraction": 0.053571343421936035,
-      "sha256": "25789000c2915c7d07c02267d55f0d89f305a2e8185cd5e4cf0d8472871c3a41"
+      "sha256": "a8ef1c8a0b5c142a905cea61796107952fdf095f6c374e2884e62257bf884230"
     },
     "case-underside": {
       "objects_by_group": {
@@ -248,15 +248,15 @@
         "covers": 2
       },
       "minimum_image_border_fraction": 0.053571105003356934,
-      "sha256": "4b0880f30131eccc0365306f919e8bb49ae606d13ba543fa293aa3f9d4b0a3b8"
+      "sha256": "5d517e58989e6edb623d73f00927b22c37bf550c07b0f4a164500cb96eb22990"
     }
   },
   "outputs": {
-    "renders/e73-corner-assembly/assembled.png": "9ee6e039ac09041342eefe974134fced7c1ffbf07310eec08711d57251beb88a",
-    "renders/e73-corner-assembly/exploded.png": "34df3b61dede8da59de306e6b1c7af37753ae7855b30ca813461610c7fd27b4e",
-    "renders/e73-corner-assembly/interior.png": "7ae293e5e313beadf99c640dce4b4f15aa3d9e3a265dbdd8cdfc50af9dab1c26",
-    "renders/e73-corner-assembly/pcb-underside.png": "25789000c2915c7d07c02267d55f0d89f305a2e8185cd5e4cf0d8472871c3a41",
-    "renders/e73-corner-assembly/case-underside.png": "4b0880f30131eccc0365306f919e8bb49ae606d13ba543fa293aa3f9d4b0a3b8"
+    "renders/e73-corner-assembly/assembled.png": "45e2f285a930fc7bb85e76853b27c3df3727b3f85903e255f461dc6a57c918e7",
+    "renders/e73-corner-assembly/exploded.png": "0f1981102ab2d021eed7c5e7710737f89b5a8ab0cd7bcb7a02eb4fa736ca0538",
+    "renders/e73-corner-assembly/interior.png": "429f4a6b27f27a7b298c3da194d7d21e70387722d1d0206a73450de3d6af0624",
+    "renders/e73-corner-assembly/pcb-underside.png": "a8ef1c8a0b5c142a905cea61796107952fdf095f6c374e2884e62257bf884230",
+    "renders/e73-corner-assembly/case-underside.png": "5d517e58989e6edb623d73f00927b22c37bf550c07b0f4a164500cb96eb22990"
   },
   "case_bounds_mm": {
     "top": [
@@ -272,7 +272,7 @@
       -206.30970210030003,
       -19.39959445791356,
       377.162712995288,
-      -91.1096578864537,
+      -91.10965778646,
       11.790000000000015
     ]
   },
