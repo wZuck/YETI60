@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 Power Budget, Charging Headroom &amp; PCB Process Review</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="power-process.zh-CN.html">Chinese</a></p>
-<h1 id="e73-power-budget-charging-headroom-pcb-process-review">E73 Power Budget, Charging Headroom &amp; PCB Process Review</h1>
+<h1 id="e73-power-budget-charging-headroom--pcb-process-review">E73 Power Budget, Charging Headroom &amp; PCB Process Review</h1>
 <p>This document consolidates the battery runtime sensitivity model, BQ24074 charging/termination/timer arithmetic, USB <code>500 mA</code> host-current budget, M05 cable voltage-drop analysis, and ordinary 4-layer PCB via clearances for <strong>E73 CORNER-07</strong>.</p>
 <ul>
 <li><strong>Bound calculations</strong>: <a href="power-process.json"><code>power-process.json</code></a> · <a href="usb-host-current.json"><code>usb-host-current.json</code></a> · <a href="bench-power-plan.json"><code>bench-power-plan.json</code></a> · <a href="https://github.com/wZuck/YETI60/blob/master/hardware/bom/power-scenarios.csv"><code>power-scenarios.csv</code></a></li>
@@ -60,7 +60,7 @@ Runtime h = 1600 mAh × 0.80 / I_battery
 </tbody>
 </table>
 <hr />
-<h2 id="2-bq24074-charging-timer-termination-arithmetic">2. BQ24074 Charging, Timer &amp; Termination Arithmetic</h2>
+<h2 id="2-bq24074-charging-timer--termination-arithmetic">2. BQ24074 Charging, Timer &amp; Termination Arithmetic</h2>
 <table>
 <thead>
 <tr>
@@ -96,18 +96,18 @@ Runtime h = 1600 mAh × 0.80 / I_battery
 <li><strong>Charger power dissipation check</strong>: At <code>VIN = 5.25 V</code>, <code>VBAT = 3.10 V</code>, <code>VOUT = 4.50 V</code> (<code>40 mA</code> load), <code>P_U5 ≈ (5.25−3.10)×0.4456 + (5.25−4.50)×0.040 ≈ 0.99 W</code> worst-case; verify closed-case temperatures on the first article.</li>
 </ul>
 <hr />
-<h2 id="3-supply-path-voltage-drop-500-ma-usb-host-current-budget">3. Supply-Path Voltage Drop &amp; <code>500 mA</code> USB Host Current Budget</h2>
-<h3 id="31-widened-corner-07-pcb-spans-m05-harness-loop-resistance">3.1 Widened CORNER-07 PCB Spans &amp; M05 Harness Loop Resistance</h3>
+<h2 id="3-supply-path-voltage-drop--500-ma-usb-host-current-budget">3. Supply-Path Voltage Drop &amp; <code>500 mA</code> USB Host Current Budget</h2>
+<h3 id="31-widened-corner-07-pcb-spans--m05-harness-loop-resistance">3.1 Widened CORNER-07 PCB Spans &amp; M05 Harness Loop Resistance</h3>
 <ul>
 <li><strong>Positive PCB supply spans (<code>20 °C</code>)</strong>: <code>J4.1 → J5.1 = 0.015 Ω</code> (was <code>0.086 Ω</code>), <code>J1.1 → F1.2 = 0.029 Ω</code> (was <code>0.057 Ω</code>), <code>F1.1 → U5 IN = 0.089 Ω</code> (was <code>0.292 Ω</code>), totaling <strong><code>0.13335 Ω</code></strong>.</li>
 <li><strong>M05 4-wire supply/return loop (<code>1.09527 m</code> total 28 AWG)</strong>: Ideal copper <code>0.23486 Ω</code> at <code>20 °C</code> → <strong><code>0.42608 Ω</code></strong> combined with PCB positive traces at <code>60 °C</code> (<code>0.213 V</code> drop at <code>500 mA</code>). Using the <code>CnC Tech</code> <code>239 Ω/km</code> datasheet ceiling gives <strong><code>0.45723 Ω</code></strong> at <code>60 °C</code> (<code>0.229 V</code> drop at <code>500 mA</code>; <a href="m05-wire-spec.json"><code>m05-wire-spec.json</code></a>).</li>
 <li>Because BQ24074's <code>VINDPM</code> input foldback threshold is <code>4.35–4.63 V</code> (and nRF52840 <code>VBUS</code> minimum is <code>4.35 V</code>), weak <code>4.75 V</code> ports can smoothly fold back charge current without dropping USB HID.</li>
 </ul>
-<h3 id="32-host-port-500-ma-budget-optional-r40-margin-adjustment">3.2 Host Port <code>500 mA</code> Budget &amp; Optional <code>R40</code> Margin Adjustment</h3>
+<h3 id="32-host-port-500-ma-budget--optional-r40-margin-adjustment">3.2 Host Port <code>500 mA</code> Budget &amp; Optional <code>R40</code> Margin Adjustment</h3>
 <p>Downstream of <code>F1</code>, both <code>U5.13</code> (<code>BQ24074 IN</code>, <code>450 / 475 / 500 mA</code> <code>USB500</code> limit) and <code>U1.27</code> (<code>nRF52840 VBUS</code>, <code>2.4 mA</code> typical) share <code>USB_5V</code>. At a planning operating point (<code>445.63 mA</code> max programmed charge + <code>40 mA</code> <code>U5 OUT</code> + <code>2 mA</code> <code>U5</code> bias + <code>10 mA</code> upstream/PHY = <strong><code>497.63 mA</code></strong>), <code>2.37 mA</code> modeled margin remains below <code>500 mA</code> (and nominal attach capacitance <code>C32 4.7 µF + C40 2.2 µF</code> gives <code>~34.5 µC</code> vs the <code>50.0 µC</code> USB-IF limit).</p>
 <p>If first-article steady port current exceeds <code>500 mA</code>, evaluate changing <code>R40</code> to <strong><code>2.49 kΩ ±1%</code> (<code>0402</code>)</strong>, which lowers maximum programmed charge current to <code>395.52 mA</code> (<code>447.52 mA</code> total, <code>52.48 mA</code> margin) while retaining <code>USB500</code> input-voltage foldback.</p>
 <hr />
-<h2 id="4-ordinary-4-layer-via-sizes-aperture-clearances">4. Ordinary 4-Layer Via Sizes &amp; Aperture Clearances</h2>
+<h2 id="4-ordinary-4-layer-via-sizes--aperture-clearances">4. Ordinary 4-Layer Via Sizes &amp; Aperture Clearances</h2>
 <p>All <strong>852</strong> vias are mechanically drilled through-holes (<code>203 × 0.30/0.50 mm</code>, <code>65 × 0.30/0.60 mm</code>, <code>584 × 0.40/0.80 mm</code>), tented on both sides, with <code>0.127 mm</code> minimum trace width. Relocated ground vias (<code>C42.2</code>, <code>C48.2</code>, <code>SW1.2</code>, <code>D2.1</code>) and revised <code>U5.17</code>/<code>U6.11</code> mask islands guarantee <strong><code>≥ 0.230 mm</code></strong> nominal drill-to-opening spacing (<code>≈ 0.059 mm</code> residual after conservative <code>√2 × 0.075 mm</code> positional + <code>+0.065 mm</code> radial drill tolerances; <a href="aperture-review.html">Aperture Review</a>).</p>
 <p>Reproduce with <code>&quot;${KICAD_PYTHON:-python3}&quot; scripts/check_e73_corner_power.py</code>.</p>
 </main></html>

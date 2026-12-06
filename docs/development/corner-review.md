@@ -58,7 +58,7 @@ Run from the repository root using your configured `KICAD_PYTHON` (KiCad 10 `pcb
 "${KICAD_PYTHON:-python3}" scripts/test_e73_corner.py
 "${KICAD_PYTHON:-python3}" scripts/export_e73_corner_geometry.py
 uv run --python "${AUDIT_PYTHON:-3.12}" --with-requirements requirements-audit.txt python scripts/check_e73_corner_usb.py --require-pass
-uv run --python "${AUDIT_PYTHON:-3.12}" --with-requirements requirements-audit.txt python scripts/check_e73_usb_local_models.py --base hardware/e73-hhkb-corner --work .assembly-work/e73-corner/models
+uv run --python "${AUDIT_PYTHON:-3.12}" --with-requirements requirements-audit.txt python scripts/check_e73_usb_local_models.py --base hardware/e73-hhkb-corner --work .assembly-work/e73-corner/models --kicad-python "${KICAD_PYTHON:-python3}"
 uv run --python "${AUDIT_PYTHON:-3.12}" --with-requirements requirements-audit.txt python scripts/check_e73_corner_fit.py
 uv run --python "${AUDIT_PYTHON:-3.12}" --with-requirements requirements-audit.txt python scripts/draw_e73_corner.py
 ```

@@ -7,7 +7,6 @@
   "stage_references": {
     "01": [],
     "02": [
-      "C30",
       "C40",
       "C41",
       "C42",
@@ -82,6 +81,7 @@
       "SW1"
     ],
     "06": [
+      "C30",
       "C31",
       "C32"
     ],
@@ -102,18 +102,17 @@
   },
   "source_sha256": {
     ".assembly-work/e73-corner/solder-map.json": "4764301e45033804b707eab8cb5749bc4b18fc5605143e37b7093e9193a1bba9",
-    "docs/assembly/e73-corner/steps.json": "915052b04a8f455c15f0d6d249ecef53e0378d597591e7f0c63e2775d8bb7f55",
+    "docs/assembly/e73-corner/steps.json": "b628a1b81d164e953dada0a1e62f2e1925f15677487c0378fe08a187a3623a6b",
     "docs/audit/yeti60-key-geometry.json": "49d53c2e3a8a230fb679337535bdfde013d9ae934569220d4efe917968d92f24",
     "tests/audit/test_e73_solder_guide.py": "7176e80c2ad1dbbbfe73fbf78441df9a645565fdea2a686e076da4d63d38dbd1",
     "hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb": "91141670a2a7b371c2c121c1481781b0e585ac223b461793f6bc5cf10a037e16",
     "hardware/e73-hhkb-corner/mainboard-purchase.csv": "57652fe1efdbed769da1e48b968a6e424df8cb3f7a2131e65ce7af1ea4020c1e",
-    "scripts/build_e73_solder_guide.py": "ad6b9c3f590e0f207081dba2ed0d5982b2bdef1a18b4d2ec8118198d1f51b8fa"
+    "scripts/build_e73_solder_guide.py": "7870ad919a768641cda22d85e10a10c1d765179ff0b21a502360adf432180449"
   },
   "outputs": {
     "docs/assembly/e73-corner/images/step-01.svg": "1bf30f1cfe890c1daa4c817bf433ea4430439507b563670eee4e803be0efd537",
-    "docs/assembly/e73-corner/images/step-02.svg": "a30323e3d826d61f41cbd5b2fee1fc245b423532f37d7a8e3e51cda76e075982",
-    "docs/assembly/e73-corner/images/step-02-detail-0.svg": "fabb749b154534981a38e23164cf65d01486a5817d644dbe5109d536f2cbfd0f",
-    "docs/assembly/e73-corner/images/step-02-detail-2.svg": "b2a04cea2c7911967b413ecef62fd9ff7d96872d922a98f586f44310c2545b6e",
+    "docs/assembly/e73-corner/images/step-02.svg": "c0eab453b923efff61bfc59993ce0b70c3dcd32d624cfddb7bd5f393b60bea40",
+    "docs/assembly/e73-corner/images/step-02-detail-0.svg": "68b5d0d03ee9d820717b08cfa981dae608bdbfe0864d49cc187e9a8d99425773",
     "docs/assembly/e73-corner/images/step-03.svg": "57215538a10e3e13199c5cbe03ee818ca830e62550cdac92d7b8caab36cca45a",
     "docs/assembly/e73-corner/images/step-03-detail-0.svg": "3016e165e004abcc0f24cc4fc9110bf50ccd9c3831ae2fb703011a67fff6a1ce",
     "docs/assembly/e73-corner/images/step-04.svg": "741fd47b9e687d658960e2e14c0b17c730acbe8333bd99bd7a33b1250cbaddc9",
@@ -122,8 +121,8 @@
     "docs/assembly/e73-corner/images/step-04-detail-2.svg": "5203a14b71d1b409fd49deab1fd4fbe33f45152c0febf899e9e8eae22bdc927e",
     "docs/assembly/e73-corner/images/step-05.svg": "e8f5dcaaf8bc4addb69e1a8147746f0810d7f3e9d87412ba0f7983b722498a45",
     "docs/assembly/e73-corner/images/step-05-detail-2.svg": "f3ab909e29cef7837044c9abb79b2c2f10ec03f070ebf7565db42885956b0b25",
-    "docs/assembly/e73-corner/images/step-06.svg": "53e9b2051183a239b1bee309939422683fb70c955a36d12ebd34183d3eab3609",
-    "docs/assembly/e73-corner/images/step-06-detail-2.svg": "41b790b899608f6c714617411365133965ba5f370e3f24bfd03842c0b9170a03",
+    "docs/assembly/e73-corner/images/step-06.svg": "8b1d823386b420b6c394ab7b3449fccd1b4121a68b3c21e7fb7f0db3b622ea5b",
+    "docs/assembly/e73-corner/images/step-06-detail-2.svg": "deec2cc1602a115fb94b36414ba642470ab9cc829d4e50e1a379104fc9f08152",
     "docs/assembly/e73-corner/images/step-07.svg": "bb3ab1f3b9ebf278e6a2942bf4dcfafd19ad4ca7c7da1ad11a7cca27eafb6384",
     "docs/assembly/e73-corner/images/step-07-detail-0.svg": "8092f0c447a05335ec0ea2176e10d72fa39613d2b47498a7c4e60f1c3ec0e7b5",
     "docs/assembly/e73-corner/images/step-07-detail-2.svg": "0cf4bc8990b32a12419d57de30e061e00bd15d3a7805d946985e6e4d95d4e7af",
@@ -136,12 +135,11 @@
     "docs/assembly/e73-corner/images/step-10-detail-2.svg": "f0c32f19798525654cf89e8dcd97afca7b5ff4f99be1717f02a8ee41c984b324",
     "docs/assembly/e73-corner/images/step-11.svg": "9ff82055520ef2ddd4aa816514454e61230b1175eefd6baec843be4ea773e616",
     "docs/assembly/e73-corner/images/step-12.svg": "ac7048739ddae3f89b408035f7a46ac89625f74e2f4bcafdb813c55ccaad63f5",
-    "docs/assembly/e73-corner/soldering.md": "695bfdcb439f1784b1b6cb8c32222e14d6bf54614fc1314f0357360ea6a45747",
-    "docs/assembly/e73-corner/soldering.html": "179091794428dee7893d2d86d778e030129da8c251f84541e747e0c562bcd806",
+    "docs/assembly/e73-corner/soldering.md": "522ac458905ea98c8ae273cd671d373486c52515f8af845c8c76f3baf0146108",
+    "docs/assembly/e73-corner/soldering.html": "918be55027f6ec1905bad8d5f38d13d404962231e8996f76d6defbbdb7c99b91",
     "docs/assembly/e73-corner/images/step-01.zh-CN.svg": "789daafbc368c792156a09152ede45c4e88b421177cc12e0ebb80bceffdeb218",
-    "docs/assembly/e73-corner/images/step-02.zh-CN.svg": "f5efd6890467b5267619ca041c4ce61ecb8b6fc74c10d55a3a5337685100e3f9",
-    "docs/assembly/e73-corner/images/step-02.zh-CN-detail-0.svg": "534ae6f7586207b2a09886cba42e9b393a9496d741ba5546a5f3da850b3b0e35",
-    "docs/assembly/e73-corner/images/step-02.zh-CN-detail-2.svg": "f2f5c44da88441f91d89a709afb832c0926edd18081e39cf097ef82e4c50119b",
+    "docs/assembly/e73-corner/images/step-02.zh-CN.svg": "66685766f4eb7d417b27b2462d8327da34f1d0b6002974c412f0aadcc9575b0e",
+    "docs/assembly/e73-corner/images/step-02.zh-CN-detail-0.svg": "24942076fad1f71563d62e1ebaf9db59ddc78b400b675f9c1a508bf67034e0f7",
     "docs/assembly/e73-corner/images/step-03.zh-CN.svg": "95ff35559826e54e08f2535bff5abba0264816ecbd8e92d93b131db268102af8",
     "docs/assembly/e73-corner/images/step-03.zh-CN-detail-0.svg": "b10e48ea6b3698a3e5d7ed917d61845848eda3840373e95834a1fef6584f3dc1",
     "docs/assembly/e73-corner/images/step-04.zh-CN.svg": "f13033681c2b493968decbc56c37a52c7ec805381395c0723aecd93c44f17bd0",
@@ -150,8 +148,8 @@
     "docs/assembly/e73-corner/images/step-04.zh-CN-detail-2.svg": "7a283997a38bffc3ebc4681f70e02e94208e27376b6c3039ad91197a34fa66c7",
     "docs/assembly/e73-corner/images/step-05.zh-CN.svg": "b4281c958ff255fdf6e8736bb0726b281c02028ca606461a8548c52150230146",
     "docs/assembly/e73-corner/images/step-05.zh-CN-detail-2.svg": "33907c420af254fd3f56f0bc8e9dc9753cd10709f6005ff8adb9ca9d634ada36",
-    "docs/assembly/e73-corner/images/step-06.zh-CN.svg": "1a252f8c38361e0945d9923b627fcdb103c6701dae09fa269ec6fd7658c4b0b5",
-    "docs/assembly/e73-corner/images/step-06.zh-CN-detail-2.svg": "5ec122b8a2aa4c9964d7a75b55cb13e116dfa73a72314eed410cd044c4908b4e",
+    "docs/assembly/e73-corner/images/step-06.zh-CN.svg": "1498eeb2f4bcb1845d9093b773549f49ac60cab863164fa12d874a440bc0b6c0",
+    "docs/assembly/e73-corner/images/step-06.zh-CN-detail-2.svg": "d9d03adadbe726a0889f03c30719c3cb04f967551377046d82fcb76a7bdd88dd",
     "docs/assembly/e73-corner/images/step-07.zh-CN.svg": "1706dd309d68a137cde36d2f9a793b2fd13c0d2103d1dfb4c6beeb4068694f80",
     "docs/assembly/e73-corner/images/step-07.zh-CN-detail-0.svg": "1a6495e4f2af21d2be38c6dbcce9bfc57346d998c04f24e24ccc186eb6655bf5",
     "docs/assembly/e73-corner/images/step-07.zh-CN-detail-2.svg": "0f9e11329adc1b53f3c4f83dae34a21eaa89837c17add5dcac961af9ec78764e",
@@ -164,8 +162,8 @@
     "docs/assembly/e73-corner/images/step-10.zh-CN-detail-2.svg": "3832f0be89cbd0049dcd1465b2792dd5a7b366872d265ab6dc1396ca741539dd",
     "docs/assembly/e73-corner/images/step-11.zh-CN.svg": "d0642ecafeb50e20bc3728bed3d27d78f1b32c3206402fa6a0ec64ce83c29bcf",
     "docs/assembly/e73-corner/images/step-12.zh-CN.svg": "c40cdfe6448ae7b42404d3c2c3a9a89b8b122d1c0dbe729281fdb44e68c47f78",
-    "docs/assembly/e73-corner/soldering.zh-CN.md": "084e474e322caa5077f664effec785ffcdec919d58155a7ede585ef7dc610180",
-    "docs/assembly/e73-corner/soldering.zh-CN.html": "4b95511c8b0e62e819c7f281fbc3b264e5d670f2fe516dfd29372c68f77745dc",
+    "docs/assembly/e73-corner/soldering.zh-CN.md": "4ff2ee6a8c459ee470cc0b3ab5dc563b73722b6a46c9dc0e028dec877d95850a",
+    "docs/assembly/e73-corner/soldering.zh-CN.html": "11f22a96cedd54eea262986b178a06790831abba17cdee73b1e8af9c1b85c85a",
     "docs/assembly/e73-corner/calibration-keys.csv": "65e9118c08335e2e45fa71830a9ce007dbfa396c7b6a7eaada7289c76fd7ff91",
     "docs/assembly/e73-corner/images/calibration.svg": "0959ebb319a9fcd799108997fe6f132e8923b19526aeef8412e700b56802acd5",
     "docs/assembly/e73-corner/images/calibration.zh-CN.svg": "6a8dc079fa14fd85a710ac5577a40ddcd3fdb1421cec8d807c2aef361f1c9716"

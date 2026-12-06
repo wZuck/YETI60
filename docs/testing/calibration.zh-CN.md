@@ -11,7 +11,7 @@
 1. 装齐不锈钢定位板、45g 硅胶碗、60 根锥簧及绝缘支柱（`4.60 mm` 标称堆叠）后再开始采样。
 2. 打开校准固件的 USB CDC 串口（`115200 8N1`），全部松开按键发送 `yeti_calibrate release`（采集 `128` 帧；重跑 `release` 会清空已采集的按下数据）。
 3. 对照 [`firmware/target/calibration-keys.csv`](../../firmware/target/calibration-keys.csv)（[Raytac 键表](../../variants/raytac/firmware/target/calibration-keys.csv)）中的 **60 个有效键位**，**先按到底保持不动**再发送 `yeti_calibrate press ROW COL`（采集 `128` 点；不带坐标的旧 `press` 命令直接拒绝），其余 15 个空置矩阵位屏蔽不采。
-4. 用 `yeti_calibrate status` 检查全部 60 键有效后，执行 `yeti_calibrate save` 将带 CRC32 的 `308` 字节校准记录写入 NVS（`0xF0000–0xFFFFF`）。
+4. 用 `yeti_calibrate status` 检查全部 60 键有效（并可用 `yeti_calibrate timing` 查看 SAADC 采样时序诊断计数）后，执行 `yeti_calibrate save` 将带 CRC32 的 `308` 字节校准记录写入 NVS（`0xF0000–0xFFFFF`）。
 5. 保留 `0xF0000–0xFFFFF` 设置区升级同批次 `normal` 固件。校准版本指纹同时绑定引脚契约、设备树、原生 PCB 字节、扫描时序与算法，任一变动均要求重新校准；严禁跨键盘拷贝校准记录。
 
 ---

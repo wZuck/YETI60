@@ -37,6 +37,9 @@ def find_kicad_cli() -> Path | None:
     which_cli = shutil.which("kicad-cli")
     if which_cli:
         return Path(which_cli)
+    cache_cli = Path.home() / ".cache/yeti60-tools/bin/kicad-cli"
+    if cache_cli.is_file():
+        return cache_cli
     mac_cli = KICAD_ROOT / "MacOS/kicad-cli"
     if mac_cli.is_file():
         return mac_cli
@@ -47,6 +50,12 @@ def find_kicad_python() -> Path | None:
     env_py = os.environ.get("KICAD_PYTHON")
     if env_py and Path(env_py).is_file():
         return Path(env_py)
+    which_py = shutil.which("kicad-python3")
+    if which_py:
+        return Path(which_py)
+    cache_py = Path.home() / ".cache/yeti60-tools/bin/kicad-python3"
+    if cache_py.is_file():
+        return cache_py
     mac_py = KICAD_ROOT / "Frameworks/Python.framework/Versions/Current/bin/python3"
     if mac_py.is_file():
         return mac_py

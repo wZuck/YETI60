@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 Open-Bench Power, NTC Simulator &amp; USB Inrush Test</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="bench-power.zh-CN.html">Chinese</a></p>
-<h1 id="corner-07-open-bench-power-ntc-simulator-usb-inrush-test">CORNER-07 Open-Bench Power, NTC Simulator &amp; USB Inrush Test</h1>
+<h1 id="corner-07-open-bench-power-ntc-simulator--usb-inrush-test">CORNER-07 Open-Bench Power, NTC Simulator &amp; USB Inrush Test</h1>
 <p>Run this protocol on insulating bench supports <strong>before</strong> connecting a real lithium battery pack or closing the case. Complete <a href="../04-assembly/pcb-bringup.html">Stage 1: Soldering</a> and <a href="../05-firmware/installation.html">Stage 2: SWD Flashing</a> first; an assembled and calibrated NiZ switch stack is needed for concurrent HID typing checks.</p>
 <hr />
-<h2 id="1-test-setup-safety-precautions">1. Test Setup &amp; Safety Precautions</h2>
+<h2 id="1-test-setup--safety-precautions">1. Test Setup &amp; Safety Precautions</h2>
 <ol>
 <li>Continuity-test the <code>C5 ↔ J4</code> 4-wire USB cable (<code>1–4</code> direct) and <code>J5 ↔ J1</code> 2-wire bridge (<code>J5.1 → J1.1</code>, <code>J5.2 → J1.4</code>; <code>J1.2</code>/<code>J1.3</code> empty) before mating.</li>
 <li>Physically disconnect any external <code>5 V</code> bench supply before plugging <code>C5</code> into a USB data host through an inline USB data-passing power analyzer/ammeter (measuring <strong>upstream of C5</strong> so daughterboard and <code>U1</code> <code>VBUS</code> currents are included).</li>
@@ -116,7 +116,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="4-hot-plug-attach-inrush-500-µc-check">4. Hot-Plug Attach Inrush (<code>≤ 50.0 µC</code>) Check</h2>
+<h2 id="4-hot-plug-attach-inrush--500-µc-check">4. Hot-Plug Attach Inrush (<code>≤ 50.0 µC</code>) Check</h2>
 <p>Capture upstream <code>C5</code> current from physical <code>VBUS</code>/<code>GND</code> contact through <code>≥ 100 ms</code> after the first pulse at <strong><code>≥ 1 MS/s</code></strong> (unconfigured link, tested with <code>SW100</code> ON and OFF), export <code>time_s,current_a</code> CSV, and run <a href="check-usb-inrush.py"><code>scripts/check_e73_usb_inrush.py</code></a> (<code>06-validation/check-usb-inrush.py</code> in the delivery folder):</p>
 <pre><code class="language-sh">python3 scripts/check_e73_usb_inrush.py attach.csv --current-uncertainty-ma 2
 </code></pre>

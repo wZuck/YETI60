@@ -18,11 +18,8 @@ Fit the listed power passives and U5/U6. Match every value and footprint to the 
 
 ![Populate the supply stage](images/step-02-detail-0.svg)
 
-![Populate the supply stage](images/step-02-detail-2.svg)
-
 | Reference | Value | Package | Side |
 |---|---|---|---|
-| C30 | 10u/10V | C_0603_1608Metric | back |
 | C40 | 2.2u/25V | C_0805_2012Metric | back |
 | C41 | 22u/10V | C_0805_2012Metric | back |
 | C42 | 22u/10V | C_0805_2012Metric | back |
@@ -129,7 +126,7 @@ Fit SW1, R26, R32 and D2. D2 pad 1 is GND/cathode and pad 2 is LED_A/anode; veri
 
 ## 06 · Fit the module decoupling capacitors
 
-Fit back-side C31 (100 nF, 0402) and C32 (4.7 µF/16 V, 0603). C31 has moved to the lower corner beside the 3.3 V launch; do not fit it at the old upper-right location. These MLCCs are unpolarized, but their pad net assignments in the diagram are important for voltage tests. Keep their installed heights within the assembly limits.
+Fit back-side C30 (10 µF/10 V, 0603), C31 (100 nF/16 V, 0402) and C32 (4.7 µF/16 V, 0603) in the lower-right HHKB corner. Both C30 and C31 sit beside the U1.19 3.3 V launch; do not fit them at the old upper-right location. These MLCCs are unpolarized, but their pad net assignments in the diagram are important for voltage tests. Keep their installed heights within the assembly limits.
 
 ![Fit the module decoupling capacitors](images/step-06.svg)
 
@@ -137,12 +134,13 @@ Fit back-side C31 (100 nF, 0402) and C32 (4.7 µF/16 V, 0603). C31 has moved to 
 
 | Reference | Value | Package | Side |
 |---|---|---|---|
+| C30 | 10u/10V | C_0603_1608Metric | back |
 | C31 | 100n/16V | C_0402_1005Metric | back |
 | C32 | 4.7u/16V | C_0603_1608Metric | back |
 
 ## 07 · Fit the connectors and power switch
 
-Fit J1/J2/J4/J5 and SW100 after the smaller parts. All four headers are SH 1.0 mm; J2 is three-pin, not PH 2.0 mm. Inspect electrical pins and shell anchors. The existing C5 daughterboard is reused. USB harness: C5 pins 1/2/3/4 to J4 1/2/3/4. Power bridge: J5.1 to J1.1 and J5.2 to J1.4; J1.2/J1.3 stay empty. Check every conductor with power disconnected; never infer mating pin order from wire colors or a mirrored housing photo. Final closed-case cable lengths are not yet released. With all power disconnected, identify ON by continuity SW100.1–SW100.2 (VSYS to REG_EN), and OFF by SW100.2–SW100.3 (REG_EN to GND); do not guess from lever direction.
+Fit J1/J2/J4/J5 and SW100 after the smaller parts. All four headers are SH 1.0 mm; J2 is three-pin, not PH 2.0 mm. Inspect electrical pins and shell anchors. The existing C5 daughterboard is reused. USB harness: C5 pins 1/2/3/4 to J4 1/2/3/4. Power bridge: J5.1 to J1.1 and J5.2 to J1.4; J1.2/J1.3 stay empty. Check every conductor with power disconnected; never infer mating pin order from wire colors or a mirrored housing photo. Match closed-case harnesses to the M05 or M05-relieved wire-length table. With all power disconnected, identify ON by continuity SW100.1–SW100.2 (VSYS to REG_EN), and OFF by SW100.2–SW100.3 (REG_EN to GND); do not guess from lever direction.
 
 ![Fit the connectors and power switch](images/step-07.svg)
 
@@ -196,7 +194,7 @@ Before connecting a real pack, obtain its signed electrical/thermal/dimensional 
 
 ## 12 · Fit the mechanism and calibrate all 60 keys
 
-Complete hot work and cleaning first. Follow the NiZ/steel-plate stabilizer guide: 60 housings/sliders, 60 domes and springs, three plate-mounted stabilizer pairs, and 28 insulated mounting sets; H26 receives no hardware. You can test the plate/PCB assembly without a shell, supported so components cannot touch the bench. Calibrate released and fully pressed samples for every active key using the matching calibrator, save, then program the matching normal HEX while preserving the final 64 KiB settings partition. Check USB typing, BLE pairing/reconnect, wake and key release on the bench. Final wire retention, closed-case assembly/explosion, thermal and RF acceptance remain open; do not force the case closed or compress the pack.
+Complete hot work and cleaning first. Follow the NiZ/steel-plate stabilizer guide: 60 housings/sliders, 60 domes and springs, three plate-mounted stabilizer pairs, and 28 insulated mounting sets; H26 receives no hardware. You can test the plate/PCB assembly without a shell, supported so components cannot touch the bench. Calibrate released and fully pressed samples for every active key using the matching calibrator, save, then program the matching normal HEX while preserving the final 64 KiB settings partition. Check USB typing, BLE pairing/reconnect, wake and key release on the bench. Physical wire retention, closed-case service, thermal and RF acceptance remain open; do not force the case closed or compress the pack.
 
 ![Fit the mechanism and calibrate all 60 keys](images/step-12.svg)
 

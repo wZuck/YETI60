@@ -17,13 +17,13 @@ python3 scripts/build_e73_corner_firmware.py
 python3 scripts/check_e73_corner_firmware.py
 ```
 
-Published `.hex` and `.bin` images and all 12 host/target verification reports are written to [`hardware/e73-hhkb-corner/firmware/`](../../hardware/e73-hhkb-corner/firmware/manifest.json). The `.hex` additionally writes `UICR.NFCPINS` (`0x1000120C = 0xFFFFFFFE`) to release `P0.09`/`P0.10` as GPIOs—always use `.hex` for initial SWD programming (`AIN4` scan, `AIN3` battery; never flash a Raytac binary onto E73).
+Published `.hex` and `.bin` images and all 12 host/target verification reports are written to [`hardware/e73-hhkb-corner/firmware/`](../../hardware/e73-hhkb-corner/firmware/manifest.json). The `.hex` additionally writes `UICR.NFCPINS` (`0x1000120C = 0xFFFFFFFE`) to release `P0.09` (`APLEX_EN_PIN_1`) and `P0.10` (`PGOOD_N`) as GPIOs—always use `.hex` for initial SWD programming (`AIN4` scan, `AIN3` battery; never flash a Raytac binary onto E73).
 
 ---
 
 ## 2. Calibration, USB/BLE PowerPath Policy & Idle Gating
 
-- **Guarded 60-key calibration**: Flash `calibrator` `.hex` first, run `yeti_calibrate release`, hold each of the 60 keys before `yeti_calibrate press <row> <col>`, check `yeti_calibrate status`, and run `yeti_calibrate save` before upgrading to `normal` while preserving `0xF0000–0xFFFFF`. Full operational steps: [Stage 2: SWD Flashing & Calibration](../../docs/installation/02-firmware-and-calibration.md) · [`6σ` algorithm](../../docs/testing/calibration.md) · [60-key map](calibration-keys.csv).
+- **Guarded 60-key calibration**: Flash `calibrator` `.hex` first, run `yeti_calibrate release`, hold each of the 60 keys before `yeti_calibrate press <row> <col>`, check `yeti_calibrate status` (and optional `yeti_calibrate timing`), and run `yeti_calibrate save` before upgrading to `normal` while preserving `0xF0000–0xFFFFF`. Full operational steps: [Stage 2: SWD Flashing & Calibration](../../docs/installation/02-firmware-and-calibration.md) · [`6σ` algorithm](../../docs/testing/calibration.md) · [60-key map](calibration-keys.csv).
 - **Concurrent `USB500` charging + automatic USB HID priority**:
 
   | Host USB State | BQ24074 Charger Policy | Active HID Transport |

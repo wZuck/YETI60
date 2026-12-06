@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage 2: SWD Flashing, 60-Key Calibration &amp; Daily Operation</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="installation.zh-CN.html">Chinese</a></p>
-<h1 id="stage-2-swd-flashing-60-key-calibration-daily-operation">Stage 2: SWD Flashing, 60-Key Calibration &amp; Daily Operation</h1>
-<p>This guide covers programming the pre-built <strong>CORNER-07</strong> firmware over <code>J3</code> SWD, capturing guarded per-key electrocapacitive thresholds, upgrading to normal firmware without erasing calibration, and managing Bluetooth profiles. (To recompile firmware from C/ZMK source, see the <a href="https://github.com/wZuck/YETI60/blob/master/docs/development/README.md#3-rebuilding-firmware-and-running-host-tests">Developer Guide</a>.)</p>
+<h1 id="stage-2-swd-flashing-60-key-calibration--daily-operation">Stage 2: SWD Flashing, 60-Key Calibration &amp; Daily Operation</h1>
+<p>This guide covers programming the pre-built <strong>CORNER-07</strong> firmware over <code>J3</code> SWD, capturing guarded per-key electrocapacitive thresholds, upgrading to normal firmware without erasing calibration, and managing Bluetooth profiles. (To recompile firmware from C/ZMK source, see the <a href="https://github.com/wZuck/YETI60/blob/master/docs/development/README.md#3-rebuilding-firmware--running-host-sanitizer-tests">Developer Guide</a>.)</p>
 <ul>
 <li><strong>Firmware Manifest</strong>: <a href="manifest.json"><code>hardware/e73-hhkb-corner/firmware/manifest.json</code></a> (or <code>05-firmware/manifest.json</code> in the delivery folder)</li>
 <li><strong>Step 1 Image (Calibrator HEX)</strong>: <a href="releases/calibrator/yeti60-e73.hex"><code>hardware/e73-hhkb-corner/firmware/releases/calibrator/yeti60-e73.hex</code></a></li>
@@ -8,17 +8,17 @@
 </ul>
 <blockquote>
 <p>[!WARNING]
-<strong>Always Flash <code>.hex</code> (Not Raw <code>.bin</code>) on Initial Programming</strong>: The <code>.hex</code> file starts at <code>0x00000000</code> (no USB UF2 bootloader) and programs <code>UICR.NFCPINS</code> (<code>0x1000120C = 0xFFFFFFFE</code>) so <code>P0.09</code> (<code>AFE_EN</code>) and <code>P0.10</code> (<code>STATUS_LED</code>) operate as GPIOs instead of NFC antenna pins. Never flash a Raytac binary onto an E73 board.</p>
+<strong>Always Flash <code>.hex</code> (Not Raw <code>.bin</code>) on Initial Programming</strong>: The <code>.hex</code> file starts at <code>0x00000000</code> (no USB UF2 bootloader) and programs <code>UICR.NFCPINS</code> (<code>0x1000120C = 0xFFFFFFFE</code>) so <code>P0.09</code> (<code>APLEX_EN_PIN_1</code> mux enable) and <code>P0.10</code> (<code>PGOOD_N</code>) operate as GPIOs instead of NFC antenna pins. Never flash a Raytac binary onto an E73 board.</p>
 </blockquote>
 <hr />
-<h2 id="1-j3-swd-pinout-initial-calibrator-flash">1. J3 SWD Pinout &amp; Initial Calibrator Flash</h2>
+<h2 id="1-j3-swd-pinout--initial-calibrator-flash">1. J3 SWD Pinout &amp; Initial Calibrator Flash</h2>
 <ol>
 <li>
 <p><strong>Verify <code>J3</code> 6-pin pogo map &amp; power</strong>:</p>
 <ul>
 <li>Install <a href="https://kb.segger.com/J-Link_Commander">SEGGER J-Link Commander</a> and use a <code>3.3 V</code>-capable J-Link probe.</li>
 <li>Keep the real battery <strong>disconnected</strong>. Power the mainboard from a single verified source (<code>SW100</code> ON) and confirm <code>3.3 V</code> on <code>J3.1</code> (<code>VTref</code> — reference sense input only, <strong>never</strong> back-power the board from the probe or connect two competing <code>5 V</code> supplies!).</li>
-<li><strong><code>J3</code> backside pad assignments</strong>: <code>Pin 1 = VTref (3.3 V)</code>, <code>Pin 2 = SWDIO</code>, <code>Pin 3 = GND</code>, <code>Pin 4 = SWDCLK</code>, <code>Pin 5 = RESET_N</code>, <code>Pin 6 = GND</code> (match the orientation shown in <a href="../04-assembly/soldering.html">Step 12 of the Soldering Guide</a>).</li>
+<li><strong><code>J3</code> backside pad assignments</strong>: <code>Pin 1 = VTref (3.3 V)</code>, <code>Pin 2 = SWDIO</code>, <code>Pin 3 = GND</code>, <code>Pin 4 = SWDCLK</code>, <code>Pin 5 = RESET_N</code>, <code>Pin 6 = GND</code> (match the orientation shown in <a href="../04-assembly/soldering.html#step-10">Step 10 of the Soldering Guide</a>).</li>
 </ul>
 </li>
 <li>
@@ -45,7 +45,7 @@ q
 </li>
 </ol>
 <hr />
-<h2 id="2-assemble-the-sensing-stack-capture-all-60-keys">2. Assemble the Sensing Stack &amp; Capture All 60 Keys</h2>
+<h2 id="2-assemble-the-sensing-stack--capture-all-60-keys">2. Assemble the Sensing Stack &amp; Capture All 60 Keys</h2>
 <p>Finger-touching bare PCB pads does <strong>not</strong> calibrate the keyboard. Assemble the <code>1.60 mm</code> stainless plate, 60 NiZ housings/sliders, 45g silicone domes, 60 conical springs, and 28 insulated standoffs (<a href="../04-assembly/key-mechanism.html">Stage 4: Switches &amp; Plate</a>) on an insulating bench support first.</p>
 <ol>
 <li>
@@ -75,10 +75,10 @@ q
 </ul>
 </li>
 <li>
-<p><strong>Inspect margins &amp; save to NVS</strong>:</p>
+<p><strong>Inspect margins, timing &amp; save to NVS</strong>:</p>
 <ul>
 <li>
-<p>Run <code>yeti_calibrate status</code> to inspect per-key sample counts, released/pressed extrema, and <code>6σ</code> guard margins (<a href="https://github.com/wZuck/YETI60/blob/master/docs/testing/calibration.md">algorithm details</a>). Re-run <code>yeti_calibrate press &lt;row&gt; &lt;col&gt;</code> on any rejected key until all 60 keys report valid.</p>
+<p>Run <code>yeti_calibrate status</code> to inspect per-key sample counts, released/pressed extrema, and <code>6σ</code> guard margins (<a href="https://github.com/wZuck/YETI60/blob/master/docs/testing/calibration.md">algorithm details</a>), and <code>yeti_calibrate timing</code> to inspect diagnostic SAADC pulse-to-sample tick bounds. Re-run <code>yeti_calibrate press &lt;row&gt; &lt;col&gt;</code> on any rejected key until all 60 keys report valid.</p>
 </li>
 <li>
 <p>Persist the <code>308</code>-byte CRC32-protected record to flash (<code>0xF0000–0xFFFFF</code>):</p>
@@ -89,7 +89,7 @@ q
 </li>
 </ol>
 <hr />
-<h2 id="3-upgrade-to-normal-firmware-preserving-calibration-bonds">3. Upgrade to Normal Firmware (Preserving Calibration &amp; Bonds)</h2>
+<h2 id="3-upgrade-to-normal-firmware-preserving-calibration--bonds">3. Upgrade to Normal Firmware (Preserving Calibration &amp; Bonds)</h2>
 <blockquote>
 <p>[!CAUTION]
 <code>nrfutil device program</code> defaults to a <strong>full-chip erase</strong>, which wipes your calibration and Bluetooth bonds! Always use <code>prepare-normal-update.py</code> and the explicit <code>ERASE_RANGES_TOUCHED_BY_FIRMWARE</code> option below.</p>
@@ -116,7 +116,7 @@ nrfutil device reset --serial-number &quot;$PROBE&quot;
 </code></pre>
 <p><em>(Keep <code>settings-before.hex</code> private and local—it contains your calibration data and any saved BLE bonding keys. Changing domes, springs, housings, plate thickness, or firmware calibration version requires a fresh 60-key capture.)</em></p>
 <hr />
-<h2 id="4-daily-usbble-switching-profiles-single-slot-bond-reset">4. Daily USB/BLE Switching, Profiles &amp; Single-Slot Bond Reset</h2>
+<h2 id="4-daily-usbble-switching-profiles--single-slot-bond-reset">4. Daily USB/BLE Switching, Profiles &amp; Single-Slot Bond Reset</h2>
 <ul>
 <li><strong>Automatic USB priority + charging</strong>: Plugging into a USB data host enumerates <code>USB500</code> charging and routes HID over USB automatically (even while Bluetooth stays connected). Unplugging USB falls back immediately to the active Bluetooth profile; charge-only adapters do not enumerate as a USB host.</li>
 <li><strong>Idle power saving</strong>: Active scanning runs at <code>4 ms</code> (<code>250 Hz</code>); after <code>30 s</code> idle with no held key, scanning slows to <code>30 ms</code> and gates the <code>OPA350</code> AFE via <code>U8</code> (<code>AFE_EN</code>), waking back to <code>4 ms</code> on the first key edge.</li>

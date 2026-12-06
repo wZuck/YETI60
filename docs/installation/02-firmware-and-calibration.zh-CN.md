@@ -9,7 +9,7 @@
 - **第二步升级（日常正式固件 HEX）**：[`hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.hex`](../../hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.hex)
 
 > [!WARNING]
-> **首次烧录必须使用 `.hex`（切勿直接刷 `.bin`）**：本工程应用从地址 `0x00000000` 直接启动（无 USB UF2 引导器），且 `.hex` 额外包含 `UICR.NFCPINS`（`0x1000120C = 0xFFFFFFFE`）配置记录，用于将 `P0.09`（`AFE_EN`）与 `P0.10`（`STATUS_LED`）从默认 NFC 天线脚释放为普通 GPIO。切勿混刷 Raytac 版固件。
+> **首次烧录必须使用 `.hex`（切勿直接刷 `.bin`）**：本工程应用从地址 `0x00000000` 直接启动（无 USB UF2 引导器），且 `.hex` 额外包含 `UICR.NFCPINS`（`0x1000120C = 0xFFFFFFFE`）配置记录，用于将 `P0.09`（`APLEX_EN_PIN_1` 多路开关使能）与 `P0.10`（`PGOOD_N`）从默认 NFC 天线脚释放为普通 GPIO。切勿混刷 Raytac 版固件。
 
 ---
 
@@ -18,7 +18,7 @@
 1. **核对 `J3` 6 触点针序与供电**：
    - 安装 [SEGGER J-Link Commander](https://kb.segger.com/J-Link_Commander)，使用支持 `3.3 V` 电平的 J-Link 调试器。
    - 保持真实锂电池**断开**。通过单一已验证的供电路径给主板上电（拨开 `SW100`），实测 `J3.1` 为 `3.3 V`（`J3.1` 仅为 `VTref` 电平参考输入，**严禁**由调试器反向供电或同时并接两路 `5 V` 电源！）。
-   - **主板背面 `J3` 触点定义**：`1 = VTref (3.3 V)`、`2 = SWDIO`、`3 = GND`、`4 = SWDCLK`、`5 = RESET_N`、`6 = GND`（方向对照 [12 步焊接教程第 12 步](../assembly/e73-corner/soldering.zh-CN.html)）。
+   - **主板背面 `J3` 触点定义**：`1 = VTref (3.3 V)`、`2 = SWDIO`、`3 = GND`、`4 = SWDCLK`、`5 = RESET_N`、`6 = GND`（方向对照 [12 步焊接教程第 10 步](../assembly/e73-corner/soldering.zh-CN.html#step-10)）。
 2. **烧录 `calibrator/yeti60-e73.hex`**：
    在 `hardware/e73-hhkb-corner/firmware/`（或交付包 `delivery/YETI60-E73/05-firmware/`）目录下打开终端运行（Windows 为 `JLink.exe`）：
 
@@ -68,8 +68,8 @@
      ```
 
    - 保持按到底直至终端打印 `128` 次采样完成提示后再松手；依次完成全部 60 个有效键位（大键正常按压键帽即可，两侧共 6 个卫星轴假轴无感应弹簧）。
-5. **检查 `6σ` 裕量并写入闪存**：
-   - 发送 `yeti_calibrate status` 查看每键采样数、松开／按下极值与 `6σ` 保护带是否全部合格（[算法规则](../testing/calibration.zh-CN.md)）；若有未通过键位，可单独重测该键 `yeti_calibrate press <row> <col>`。
+5. **检查 `6σ` 裕量、采样时序并写入闪存**：
+   - 发送 `yeti_calibrate status` 查看每键采样数、松开／按下极值与 `6σ` 保护带是否全部合格（[算法规则](../testing/calibration.zh-CN.md)），并可用 `yeti_calibrate timing` 查看 SAADC 扫描脉冲至采样计数统计；若有未通过键位，可单独重测该键 `yeti_calibrate press <row> <col>`。
    - 确认全部 60 键合格后，将带 CRC32 校验的 `308` 字节校准记录保存至 NVS（`0xF0000–0xFFFFF`）：
 
      ```text

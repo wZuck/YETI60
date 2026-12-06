@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Protected 1S Battery Pack RFQ &amp; Specification (`YETI60-BAT-1600-1S`)</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="battery-requirements.zh-CN.html">Chinese</a></p>
-<h1 id="protected-1s-battery-pack-rfq-specification-yeti60-bat-1600-1s">Protected 1S Battery Pack RFQ &amp; Specification (<code>YETI60-BAT-1600-1S</code>)</h1>
+<h1 id="protected-1s-battery-pack-rfq--specification-yeti60-bat-1600-1s">Protected 1S Battery Pack RFQ &amp; Specification (<code>YETI60-BAT-1600-1S</code>)</h1>
 <p>This specification defines the <strong>custom single-cell protected lithium-ion pack</strong> (<code>1</code> per keyboard) for <strong>YETI60 E73 (CORNER-07)</strong>. Controlled design inputs are <a href="../02-mechanical/assembly-spec.json"><code>assembly-spec.json</code></a>, <a href="../02-mechanical/interconnect-spec.json"><code>e73-corner-harness-spec.json</code></a>, <a href="../06-validation/pack-source-review.json"><code>e73-pack-source-review.json</code></a>, and the <a href="../06-validation/power-process.html">Power &amp; Charging Review</a>.</p>
 <blockquote>
 <p>[!WARNING]
@@ -20,14 +20,14 @@
 <li><strong>SH3 Pigtail Drawing, Sample MOQ &amp; Transport Docs</strong>: Signed pinout/latch orientation view for <code>SHR-03V-S</code>, per-wire free lengths, sample MOQ, UN38.3/MSDS transport paperwork, and sample inspection report.</li>
 </ol>
 <hr />
-<h2 id="1-envelope-reference-cell-comparison">1. Envelope &amp; Reference Cell Comparison</h2>
+<h2 id="1-envelope--reference-cell-comparison">1. Envelope &amp; Reference Cell Comparison</h2>
 <ul>
 <li><strong>Reference bare cell</strong>: <a href="https://www.honcell.com/Public/Uploads/uploadfile/files/20250219/DATASHEETHCP4040743.7V1600mAhCELL2024.pdf">Honcell HCP404074</a> (<code>3.7 V</code>, <code>1600 mAh</code> min / <code>1620 mAh</code> typ; max cycled bare body <code>74.5 × 40.5 × 4.32 mm</code> excluding tabs, leaving <code>10.5 mm</code> length, <code>2.5 mm</code> width, and <code>0.48 mm</code> thickness total budget for PCM, sensor, wrap, and tolerances).</li>
 <li><strong>Published stock pack comparison</strong>: <a href="https://www.honcell.com/Public/Uploads/uploadfile/files/20250219/DATASHEETHCP404074NZC3.7V1600mAhPACK2024.pdf">Honcell HCP404074NZC</a> (<code>77.0 × 40.5 × 4.2 mm</code> nominal) uses a <code>PHR-3</code> plug with <code>50 ±3 mm</code> leads, lists <code>4.28 ±0.025 V</code> overcharge detection alongside a <code>4.25 V</code> ceiling note, and does not document independent hot/cold charge cutoff or <code>4.23 V</code> charger approval. Use it only as a baseline reference to quote a <strong>custom finished pack</strong>.</li>
 <li><strong>M05 case pocket</strong>: Case coordinates <code>[228.5, -149.0, -9.4]</code> to <code>[313.5, -106.0, -4.6] mm</code>. Nominal pocket-floor-to-pack clearance is <strong><code>0.20 mm</code></strong> total (shared by removable retention tape and insulation — never clamp or compress the pouch).</li>
 </ul>
 <hr />
-<h2 id="2-electrical-protection-requirements">2. Electrical &amp; Protection Requirements</h2>
+<h2 id="2-electrical--protection-requirements">2. Electrical &amp; Protection Requirements</h2>
 <table>
 <thead>
 <tr>
@@ -63,7 +63,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="3-sh3-connector-polarity-lead-exit-datums">3. SH3 Connector, Polarity &amp; Lead-Exit Datums</h2>
+<h2 id="3-sh3-connector-polarity--lead-exit-datums">3. SH3 Connector, Polarity &amp; Lead-Exit Datums</h2>
 <p>The pigtail is supplied pre-assembled on the pack (do not order loose battery wires separately):</p>
 <ul>
 <li><strong>Connector &amp; contacts</strong>: <code>1 × JST SHR-03V-S</code> (<code>1.00 mm</code> pitch) + <code>3 × SSH-003T-P0.2-H</code> contacts, mating with mainboard <code>J2</code> (<code>SM03B-SRSS-TB</code>). <a href="https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf">JST SH datasheet</a></li>
@@ -90,7 +90,7 @@
 </li>
 </ul>
 <hr />
-<h2 id="4-incoming-inspection-first-article-qualification">4. Incoming Inspection &amp; First-Article Qualification</h2>
+<h2 id="4-incoming-inspection--first-article-qualification">4. Incoming Inspection &amp; First-Article Qualification</h2>
 <ol>
 <li><strong>Unpowered check</strong>: Measure finished <code>L × W × T</code> (<code>≤ 85 × 43 × 4.8 mm</code>), verify <code>SHR-03V-S</code> pin 1/2 voltage polarity and pin 3–2 room-temperature resistance (<code>~10 kΩ</code> at <code>25 °C</code>), and dry-fit lead routing only after testing with the <a href="../02-mechanical/service-case-m05/print-guide.html#2-inert-battery-fit-gauge">inert pack gauge</a>.</li>
 <li><strong>Charged qualification</strong>: After the board passes simulator bring-up (<a href="../06-validation/bench-power.html">Bench Power Test</a>), log full CC/CV/termination curves in both configured <code>USB500</code> (<code>SW100</code> ON) and autonomous <code>USB100</code> (<code>SW100</code> OFF), verify independent hot/cold cutoff, and record closed-case cell/IC temperatures in the <a href="../06-validation/first-article.html">First-Article Checklist</a>.</li>

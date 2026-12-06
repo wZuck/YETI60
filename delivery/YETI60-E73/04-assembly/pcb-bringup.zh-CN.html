@@ -25,7 +25,7 @@
 <li><strong>严格遵循“先焊背面 <code>B.Paste</code>、后焊正面 <code>F.Paste</code> <code>U1</code>”</strong>：
 <ul>
 <li><strong>第 1 轮：背面 74 只元件（<code>B.Paste</code>）</strong>：翻转主板，利用分散在三角的 <code>J4</code>、<code>U5</code>、<code>SW1</code> 焊盘精确对齐 <code>0.12 mm</code> 背面钢网。重点检查 <strong><code>U5</code> (<code>BQ24074</code>)</strong> 与 <strong><code>U6</code> (<code>TPS63031</code>)</strong> 中央分窗散热盘锡膏成型、<code>D2</code> 发光极性、<code>U2–U8</code> 的 1 脚圆点方向以及 <code>1.0 mm</code> 细间距侧插母座（<code>J1</code>、<code>J2</code>、<code>J4</code>、<code>J5</code>）无连锡。</li>
-<li><strong>推荐中间上电检查</strong>：贴装 <code>U1</code> 前，在不接电池的情况下向电源输入端注入限流 <code>5.0 V</code>（限流 <code>≤100 mA</code>），拨开 <code>SW100</code>，确认 <code>C45</code> 两端稳定输出 <strong><code>3.3 V</code></strong>。</li>
+<li><strong>推荐中间上电检查</strong>：贴装 <code>U1</code> 前，在不接电池的情况下向电源输入端注入限流 <code>5.0 V</code>（首次筛查限流 <code>50 mA</code>），拨开 <code>SW100</code>，确认 <code>C45</code> 两端稳定输出 <strong><code>3.3 V</code></strong>（<code>3.20–3.40 V</code> 台架筛查窗）。</li>
 <li><strong>第 2 轮：正面右下角 <code>U1</code> (<code>E73-2G4M08S1C</code>，<code>F.Paste</code>)</strong>：用支柱或耐热治具架空主板背面已焊器件，对齐正面 43 孔 <code>0.12 mm</code> 钢网印刷锡膏。<strong><code>E73</code> 底部有 5 个实际电气连接的接地／散热焊盘，仅用烙铁拖焊四周边缘无法可靠导通</strong>，必须使用可控温回流台或热风工艺使底部焊盘充分润湿且不连锡。</li>
 </ul>
 </li>
@@ -37,6 +37,6 @@
 <li>全程保持真实锂电池<strong>不接入</strong>。</li>
 <li>断电测量 <code>C40</code>（<code>U5 IN</code>）、<code>C42</code>（<code>VSYS</code>）、<code>C45</code>（<code>+3.3V</code>）及 <code>C32</code>（<code>U1 VBUS</code>）对地阻值，确认无回流连锡短路。</li>
 <li>用万用表逐针核通 <code>C5 → J4</code> 四芯 USB 线与 <code>J5 → J1</code> 两芯电源桥（<code>J5.1 → J1.1</code>、<code>J5.2 → J1.4</code>，<code>J1.2</code>／<code>J1.3</code> 空置）后再插上主板。</li>
-<li>接入限流 <code>5.0 V / 100 mA</code> 台架电源，打开 <code>SW100</code>，确认 <code>C45.1</code> 与 <code>J3.1</code>（<code>VTref</code>）均为稳定 <strong><code>3.3 V</code></strong>，静态电流正常且无局部发热。准备连接电脑 USB 数据线或 J-Link 之前，务必<strong>先物理拔除外部限流电源</strong>。</li>
+<li>接入限流 <code>5.0 V / 50 mA</code>（首次筛查限值）台架电源，打开 <code>SW100</code>，确认 <code>C45.1</code> 与 <code>J3.1</code>（<code>VTref</code>）均为稳定 <strong><code>3.3 V</code></strong>（<code>3.20–3.40 V</code>），静态电流正常且无局部发热。准备连接电脑 USB 数据线或 J-Link 之前，务必<strong>先物理拔除外部限流电源</strong>。</li>
 </ol>
 </main></html>

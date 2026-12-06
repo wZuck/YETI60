@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage 3: M05 Shell Inspection, Inserts &amp; 9-Wire Harness</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../../index.html">Back to delivery index</a></header><p>English | <a href="print-guide.zh-CN.html">Chinese</a></p>
-<h1 id="stage-3-m05-shell-inspection-inserts-9-wire-harness">Stage 3: M05 Shell Inspection, Inserts &amp; 9-Wire Harness</h1>
+<h1 id="stage-3-m05-shell-inspection-inserts--9-wire-harness">Stage 3: M05 Shell Inspection, Inserts &amp; 9-Wire Harness</h1>
 <p>This guide covers inspecting your post-cured <strong>M05</strong> SLA enclosure parts, finishing blind bores, cold-bonding brass inserts, building the matched <strong>9-wire SH harness</strong>, and running an unpowered dry-fit with the inert battery gauge before installing live electronics.</p>
 <ul>
 <li><strong>Ordering &amp; SLA upload list</strong>: <a href="../../01-pcb/ordering-and-printing.html#m05-relieved-trial-stl-upload-list">PCB, Stencil &amp; 3DP Ordering</a></li>
@@ -7,7 +7,7 @@
 </ul>
 <p><img src="../../06-validation/m05-access-exploded.png" alt="M05 underside with the J2 and J4 covers removed" /></p>
 <hr />
-<h2 id="1-receiving-inspection-bore-finishing-cold-bonded-inserts">1. Receiving Inspection, Bore Finishing &amp; Cold-Bonded Inserts</h2>
+<h2 id="1-receiving-inspection-bore-finishing--cold-bonded-inserts">1. Receiving Inspection, Bore Finishing &amp; Cold-Bonded Inserts</h2>
 <p>Standard SLA tolerances (<code>±0.20 mm</code> below <code>100 mm</code>, <code>±0.30%</code> above <code>100 mm</code>, <code>±0.30 mm</code> on holes; <a href="https://jlc3dp.com/help/article/3d-printing-design-guideline">JLC3DP §10</a>) are looser than YETI60's <strong><code>±0.15 mm</code></strong> functional datum target (<a href="../../06-validation/m05-print-fit.json"><code>m05-print-fit.json</code></a>). Inspect all four fully post-cured shell pieces (<code>top</code>, <code>bottom-m05</code> or <code>bottom-m05-relieved</code>, <code>cover-J2</code>, <code>cover-J4</code>) before bonding hardware:</p>
 <table>
 <thead>
@@ -53,7 +53,7 @@
 <li>Seat the gauge grooved-face up, slotted end toward <code>−X</code>, at case <strong><code>(228.5, −149.0, −9.40) mm</code></strong> over <strong><code>0.20 mm</code></strong> nominal insulating shims above the <code>Z = −9.60 mm</code> pocket floor.</li>
 </ol>
 <hr />
-<h2 id="3-crimping-winding-the-matched-9-wire-harness">3. Crimping &amp; Winding the Matched 9-Wire Harness</h2>
+<h2 id="3-crimping--winding-the-matched-9-wire-harness">3. Crimping &amp; Winding the Matched 9-Wire Harness</h2>
 <p>Use 28 AWG stranded wire with <strong>measured insulation <code>OD ≤ 0.65 mm</code></strong> (candidate <code>CnC Tech 10064-28-1-0500-0XX-1-TS</code>, <code>OD 0.60 ±0.05 mm</code>; <a href="../../06-validation/m05-wire-spec.json"><code>m05-wire-spec.json</code></a>).</p>
 <blockquote>
 <p>[!IMPORTANT]
@@ -95,7 +95,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="4-dry-fit-retainers-covers-harness-before-live-power">4. Dry-Fit Retainers, Covers &amp; Harness Before Live Power</h2>
+<h2 id="4-dry-fit-retainers-covers--harness-before-live-power">4. Dry-Fit Retainers, Covers &amp; Harness Before Live Power</h2>
 <ol>
 <li>Trim and inspect all <strong>16 rigid retainers</strong> (<code>3 USB-R</code>, <code>4 USB-F</code> base/lid pieces, <code>7 PWR-*</code>, and <code>2 M05 BAT-R</code> at <a href="harness/BAT-R1-M05.step">BAT-R1-M05.step</a> / <a href="harness/BAT-R2-M05.step">BAT-R2-M05.step</a>) and cut the <strong>17 polyimide film pieces</strong> (<code>3M 5413</code>, measured <code>≤0.075 mm</code> thick, including <a href="harness/BAT-R1-film-M05.step">BAT-R1-film-M05.step</a> / <a href="harness/BAT-R2-film-M05.step">BAT-R2-film-M05.step</a>) per the <a href="../../04-assembly/retainers.html">Retainers &amp; Films Guide</a>.</li>
 <li>Temporarily position the 7 case-mounted guides in the lower shell and 6 PCB-mounted guides on the unpowered mainboard underside, seat the C5 board, inert battery gauge, and unpowered 9-wire harness, and check continuity/polarity with a multimeter.</li>

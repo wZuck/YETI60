@@ -17,13 +17,13 @@ python3 scripts/build_e73_corner_firmware.py
 python3 scripts/check_e73_corner_firmware.py
 ```
 
-发布的 `.hex`／`.bin` 镜像与全部 12 份验证报告输出至 [`hardware/e73-hhkb-corner/firmware/`](../../hardware/e73-hhkb-corner/firmware/manifest.json)。其中 `.hex` 额外将 `0x1000120C` 处的 `UICR.NFCPINS` 写为 `0xFFFFFFFE` 以释放 `P0.09`／`P0.10` 为普通 GPIO——首次烧录务必使用 `.hex`（扫描 `AIN4`、电池 `AIN3`，严禁混刷 Raytac 固件）。
+发布的 `.hex`／`.bin` 镜像与全部 12 份验证报告输出至 [`hardware/e73-hhkb-corner/firmware/`](../../hardware/e73-hhkb-corner/firmware/manifest.json)。其中 `.hex` 额外将 `0x1000120C` 处的 `UICR.NFCPINS` 写为 `0xFFFFFFFE` 以释放 `P0.09`（`APLEX_EN_PIN_1`）与 `P0.10`（`PGOOD_N`）为普通 GPIO——首次烧录务必使用 `.hex`（扫描 `AIN4`、电池 `AIN3`，严禁混刷 Raytac 固件）。
 
 ---
 
 ## 2. 逐键校准、边充边用策略与空闲门控
 
-- **60 键有界校准**：先刷入 `calibrator` `.hex`，执行 `yeti_calibrate release`，逐个按住目标键执行 `yeti_calibrate press <row> <col>`，`yeti_calibrate status` 全过后再执行 `yeti_calibrate save`，随后保留末尾 `0xF0000–0xFFFFF` 分区升级 `normal` 固件。完整操作见[第 2 步：SWD 刷写与 60 键校准](../../docs/installation/02-firmware-and-calibration.zh-CN.md) · [`6σ` 算法](../../docs/testing/calibration.zh-CN.md) · [60 键坐标表](calibration-keys.csv)。
+- **60 键有界校准**：先刷入 `calibrator` `.hex`，执行 `yeti_calibrate release`，逐个按住目标键执行 `yeti_calibrate press <row> <col>`，`yeti_calibrate status`（及可选 `yeti_calibrate timing`）核验全过后再执行 `yeti_calibrate save`，随后保留末尾 `0xF0000–0xFFFFF` 分区升级 `normal` 固件。完整操作见[第 2 步：SWD 刷写与 60 键校准](../../docs/installation/02-firmware-and-calibration.zh-CN.md) · [`6σ` 算法](../../docs/testing/calibration.zh-CN.md) · [60 键坐标表](calibration-keys.csv)。
 - **`USB500` 边充边用与自动 USB 优先策略**：
 
   | 主机 USB 状态 | BQ24074 充电控制 | 按键上报通道 |

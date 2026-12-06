@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open &amp; Verify the Correct E73 KiCad Project</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="project-files.zh-CN.html">Chinese</a></p>
-<h1 id="open-verify-the-correct-e73-kicad-project">Open &amp; Verify the Correct E73 KiCad Project</h1>
+<h1 id="open--verify-the-correct-e73-kicad-project">Open &amp; Verify the Correct E73 KiCad Project</h1>
 <p>The active lower-right, front-mounted E73 mainboard is <strong>CORNER-07</strong>:</p>
 <ul>
 <li><strong>Editable KiCad project</strong>: <a href="source/EC60-nRF52840.kicad_pro"><code>hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pro</code></a></li>
@@ -11,7 +11,7 @@
 <strong>Do Not Identify Boards by Filename Alone</strong>: Upstream attribution retains the shared stem <code>EC60-nRF52840</code> across variants (<code>hardware/e73-usb-repair/EC60-nRF52840.kicad_pcb</code> is a read-only intermediate comparison baseline, and <code>variants/raytac/</code> is the separate Raytac MDBT50Q module tree). Always open <code>hardware/e73-hhkb-corner/</code> (or <code>delivery/YETI60-E73/01-pcb/source/</code>) and verify the coordinates below.</p>
 </blockquote>
 <hr />
-<h2 id="1-visual-coordinate-checks-in-kicad-pcb-editor">1. Visual &amp; Coordinate Checks in KiCad PCB Editor</h2>
+<h2 id="1-visual--coordinate-checks-in-kicad-pcb-editor">1. Visual &amp; Coordinate Checks in KiCad PCB Editor</h2>
 <table>
 <thead>
 <tr>
@@ -51,7 +51,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="2-corner-revision-milestones-digest-verification">2. CORNER Revision Milestones &amp; Digest Verification</h2>
+<h2 id="2-corner-revision-milestones--digest-verification">2. CORNER Revision Milestones &amp; Digest Verification</h2>
 <ul>
 <li><strong>CORNER-01..04 (<code>b523e60</code> → <code>d8c1bf0</code>)</strong>: Relocated <code>U1</code> to the lower-right HHKB corner, completed 4-layer ordinary-via routing with zero DRC/unconnected errors, removed copper stubs, and rotated <code>J5</code> to <code>180°</code>.</li>
 <li><strong>CORNER-05..06</strong>: Widened three USB supply spans (<code>0.133 Ω</code> total positive PCB trace resistance at <code>20 °C</code>) and increased <code>C42</code>, <code>C48</code>, and <code>SW1.2</code> ground-via clearances.</li>

@@ -46,16 +46,16 @@
       "group": "local",
       "en": "Fit the module decoupling capacitors",
       "zh": "焊接模组附近去耦电容",
-      "body_en": "Fit back-side C31 (100 nF, 0402) and C32 (4.7 µF/16 V, 0603). C31 has moved to the lower corner beside the 3.3 V launch; do not fit it at the old upper-right location. These MLCCs are unpolarized, but their pad net assignments in the diagram are important for voltage tests. Keep their installed heights within the assembly limits.",
-      "body_zh": "焊接背面的 C31（100 nF、0402）及 C32（4.7 µF／16 V、0603）。C31 已移到下角 3.3 V 引出附近，不要按旧版右上角位置安装。MLCC 无极性，但图中的焊盘网络用于后续测压，必须分清。安装后高度应满足装配限制。"
+      "body_en": "Fit back-side C30 (10 µF/10 V, 0603), C31 (100 nF/16 V, 0402) and C32 (4.7 µF/16 V, 0603) in the lower-right HHKB corner. Both C30 and C31 sit beside the U1.19 3.3 V launch; do not fit them at the old upper-right location. These MLCCs are unpolarized, but their pad net assignments in the diagram are important for voltage tests. Keep their installed heights within the assembly limits.",
+      "body_zh": "在背面右下角焊接 C30（10 µF／10 V、0603）、C31（100 nF／16 V、0402）及 C32（4.7 µF／16 V、0603）。C30 与 C31 均已移至 U1.19 的 3.3 V 引出附近，不要按旧版右上角位置安装。MLCC 无极性，但图中的焊盘网络用于后续测压，必须分清。安装后高度应满足装配限制。"
     },
     {
       "id": "07",
       "group": "connectors",
       "en": "Fit the connectors and power switch",
       "zh": "焊接接口与电源开关",
-      "body_en": "Fit J1/J2/J4/J5 and SW100 after the smaller parts. All four headers are SH 1.0 mm; J2 is three-pin, not PH 2.0 mm. Inspect electrical pins and shell anchors. The existing C5 daughterboard is reused. USB harness: C5 pins 1/2/3/4 to J4 1/2/3/4. Power bridge: J5.1 to J1.1 and J5.2 to J1.4; J1.2/J1.3 stay empty. Check every conductor with power disconnected; never infer mating pin order from wire colors or a mirrored housing photo. Final closed-case cable lengths are not yet released. With all power disconnected, identify ON by continuity SW100.1–SW100.2 (VSYS to REG_EN), and OFF by SW100.2–SW100.3 (REG_EN to GND); do not guess from lever direction.",
-      "body_zh": "小元件完成后安装 J1／J2／J4／J5 及 SW100。四个接口均为 SH 1.0 mm；J2 为三针，不是 PH 2.0 mm。检查信号脚及固定脚。已有 C5 子板直接沿用。USB 线束：C5 的 1／2／3／4 对应 J4 的 1／2／3／4。电源桥：J5.1→J1.1、J5.2→J1.4，J1.2／J1.3 留空。断电逐根测通断，不能按颜色或镜像插头照片猜针序。完整关壳线长尚未放行。 完全断电后，以 SW100.1～SW100.2 导通（VSYS 接 REG_EN）定义开机，以 SW100.2～SW100.3 导通（REG_EN 接地）定义关机，不按拨杆方向猜测。"
+      "body_en": "Fit J1/J2/J4/J5 and SW100 after the smaller parts. All four headers are SH 1.0 mm; J2 is three-pin, not PH 2.0 mm. Inspect electrical pins and shell anchors. The existing C5 daughterboard is reused. USB harness: C5 pins 1/2/3/4 to J4 1/2/3/4. Power bridge: J5.1 to J1.1 and J5.2 to J1.4; J1.2/J1.3 stay empty. Check every conductor with power disconnected; never infer mating pin order from wire colors or a mirrored housing photo. Match closed-case harnesses to the M05 or M05-relieved wire-length table. With all power disconnected, identify ON by continuity SW100.1–SW100.2 (VSYS to REG_EN), and OFF by SW100.2–SW100.3 (REG_EN to GND); do not guess from lever direction.",
+      "body_zh": "小元件完成后安装 J1／J2／J4／J5 及 SW100。四个接口均为 SH 1.0 mm；J2 为三针，不是 PH 2.0 mm。检查信号脚及固定脚。已有 C5 子板直接沿用。USB 线束：C5 的 1／2／3／4 对应 J4 的 1／2／3／4。电源桥：J5.1→J1.1、J5.2→J1.4，J1.2／J1.3 留空。断电逐根测通断，不能按颜色或镜像插头照片猜针序。关壳装机时按所印底壳匹配标准 M05 或 M05 让位版线长表。完全断电后，以 SW100.1～SW100.2 导通（VSYS 接 REG_EN）定义开机，以 SW100.2～SW100.3 导通（REG_EN 接地）定义关机，不按拨杆方向猜测。"
     },
     {
       "id": "08",
@@ -94,8 +94,8 @@
       "group": "none",
       "en": "Fit the mechanism and calibrate all 60 keys",
       "zh": "装机构并校准全部 60 键",
-      "body_en": "Complete hot work and cleaning first. Follow the NiZ/steel-plate stabilizer guide: 60 housings/sliders, 60 domes and springs, three plate-mounted stabilizer pairs, and 28 insulated mounting sets; H26 receives no hardware. You can test the plate/PCB assembly without a shell, supported so components cannot touch the bench. Calibrate released and fully pressed samples for every active key using the matching calibrator, save, then program the matching normal HEX while preserving the final 64 KiB settings partition. Check USB typing, BLE pairing/reconnect, wake and key release on the bench. Final wire retention, closed-case assembly/explosion, thermal and RF acceptance remain open; do not force the case closed or compress the pack.",
-      "body_zh": "先完成所有热作业及清洗，再按 NiZ／钢板卫星轴指南装 60 套轴座／滑块、60 个胶碗及弹簧、3 对钢板卫星轴和 28 套绝缘固定件，H26 不装任何固定件。可以不装外壳测试定位板／PCB 总成，但必须支撑到元件不碰台面。使用匹配校准版，采集每个有效键的释放与完全按下样本，保存后写入匹配正常版 HEX，并保留最后 64 KiB 设置分区。在台架上测试 USB 打字、蓝牙配对／重连、唤醒及释放。最终理线、关壳总装／爆炸图、温升和射频验收仍未完成，不要强行合壳或挤压电池。"
+      "body_en": "Complete hot work and cleaning first. Follow the NiZ/steel-plate stabilizer guide: 60 housings/sliders, 60 domes and springs, three plate-mounted stabilizer pairs, and 28 insulated mounting sets; H26 receives no hardware. You can test the plate/PCB assembly without a shell, supported so components cannot touch the bench. Calibrate released and fully pressed samples for every active key using the matching calibrator, save, then program the matching normal HEX while preserving the final 64 KiB settings partition. Check USB typing, BLE pairing/reconnect, wake and key release on the bench. Physical wire retention, closed-case service, thermal and RF acceptance remain open; do not force the case closed or compress the pack.",
+      "body_zh": "先完成所有热作业及清洗，再按 NiZ／钢板卫星轴指南装 60 套轴座／滑块、60 个胶碗及弹簧、3 对钢板卫星轴和 28 套绝缘固定件，H26 不装任何固定件。可以不装外壳测试定位板／PCB 总成，但必须支撑到元件不碰台面。使用匹配校准版，采集每个有效键的释放与完全按下样本，保存后写入匹配正常版 HEX，并保留最后 64 KiB 设置分区。在台架上测试 USB 打字、蓝牙配对／重连、唤醒及释放。实物线束理线、底壳检修装拆、温升和射频验收仍待样机确认，不要强行合壳或挤压电池。"
     }
   ]
 }

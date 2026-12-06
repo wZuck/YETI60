@@ -29,7 +29,7 @@
 |---|---:|---|---|
 | **主板 PCB** | 1 块 | `285.0 × 94.6 mm`，嘉立创普通四层 FR-4，`1.6 mm`，`JLC04161H-7628` 叠层，沉金（ENIG），通孔双面盖油 | [PCB 下单参数](pcb-and-mechanical-ordering.zh-CN.md#1-主板-pcb-下单参数嘉立创普通四层) |
 | **主板 SMT 钢网** | 正面 1 张＋背面 1 张 | 无框 `0.12 mm` 激光不锈钢网（正面 `F.Paste` 43 孔＋背面 `B.Paste` 234 孔，已去除 `JP1`／`J3` 开口） | [双面钢网下单参数](pcb-and-mechanical-ordering.zh-CN.md#2-双面-smt-钢网独立下单参数) |
-| **主板电子元器件** | 75 件 | 计划用库存 **8** 件＋净补购 **67** 件（含 `U1` E73-2G4M08S1C、`U5` BQ24074、`U6` TPS63031、`U2/U4` 74HC4051、`U3` OPA350、`U7/U8` TPS22919 及阻容接插件） | [主板 75 件 BOM 表](bom-and-inventory.zh-CN.md#2-主板-75-件完整元器件清单) · [CSV](../../hardware/e73-hhkb-corner/mainboard-purchase.zh-CN.csv) |
+| **主板电子元器件** | 75 件 | 计划用库存 **8** 件＋净补购 **67** 件（含 `U1` E73-2G4M08S1C、`U5` BQ24074、`U6` TPS63031、`U2/U4` 74HC4051、`U3` OPA350、`U7/U8` TPS22919 及阻容接插件） | [主板 75 件 BOM 表](bom-and-inventory.zh-CN.md#2-主板-75-件完整元器件清单与库存抵扣) · [CSV](../../hardware/e73-hhkb-corner/mainboard-purchase.zh-CN.csv) |
 | **USB-C 子板** | 复用现有 1 块 | 固定版本 `Unified Daughterboard C5 JSH`（`2b6c52a`），四层 `1.6 mm`，含 7 件实装元件 | 直接复用 · [可选 C5 裸板散件](bom-and-inventory.zh-CN.md#可选自焊-c5-jsh-子板散件清单) |
 | **内部 USB 与电源桥线材** | 6 根线＋4 胶壳＋12 端子 | `CnC Tech` 28 AWG FEP 细外径线（`OD ≤ 0.65 mm`），`3 × SHR-04V-S`、`1 × SHR-02V-S`、`12 × SSH-003T-P0.2-H`（建议买 20 枚留备件） | [总成与线材规格](bom-and-inventory.zh-CN.md#1-电子总成内部线束与电池规格) |
 | **单节保护电池包** | 1 包定制 | `YETI60-BAT-1600-1S`，`≥1600 mAh`，老化膨胀后总包络 `≤85 × 43 × 4.8 mm`，带 `SHR-03V-S` 三线插头 | [电池包询价规格](battery-pack-rfq.zh-CN.md) |

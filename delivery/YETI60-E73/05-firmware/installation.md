@@ -2,14 +2,14 @@ English | [Chinese](installation.zh-CN.md)
 
 # Stage 2: SWD Flashing, 60-Key Calibration & Daily Operation
 
-This guide covers programming the pre-built **CORNER-07** firmware over `J3` SWD, capturing guarded per-key electrocapacitive thresholds, upgrading to normal firmware without erasing calibration, and managing Bluetooth profiles. (To recompile firmware from C/ZMK source, see the [Developer Guide](https://github.com/wZuck/YETI60/blob/master/docs/development/README.md#3-rebuilding-firmware-and-running-host-tests).)
+This guide covers programming the pre-built **CORNER-07** firmware over `J3` SWD, capturing guarded per-key electrocapacitive thresholds, upgrading to normal firmware without erasing calibration, and managing Bluetooth profiles. (To recompile firmware from C/ZMK source, see the [Developer Guide](https://github.com/wZuck/YETI60/blob/master/docs/development/README.md#3-rebuilding-firmware--running-host-sanitizer-tests).)
 
 - **Firmware Manifest**: [`hardware/e73-hhkb-corner/firmware/manifest.json`](manifest.json) (or `05-firmware/manifest.json` in the delivery folder)
 - **Step 1 Image (Calibrator HEX)**: [`hardware/e73-hhkb-corner/firmware/releases/calibrator/yeti60-e73.hex`](releases/calibrator/yeti60-e73.hex)
 - **Step 2 Image (Normal HEX)**: [`hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.hex`](releases/normal/yeti60-e73.hex)
 
 > [!WARNING]
-> **Always Flash `.hex` (Not Raw `.bin`) on Initial Programming**: The `.hex` file starts at `0x00000000` (no USB UF2 bootloader) and programs `UICR.NFCPINS` (`0x1000120C = 0xFFFFFFFE`) so `P0.09` (`AFE_EN`) and `P0.10` (`STATUS_LED`) operate as GPIOs instead of NFC antenna pins. Never flash a Raytac binary onto an E73 board.
+> **Always Flash `.hex` (Not Raw `.bin`) on Initial Programming**: The `.hex` file starts at `0x00000000` (no USB UF2 bootloader) and programs `UICR.NFCPINS` (`0x1000120C = 0xFFFFFFFE`) so `P0.09` (`APLEX_EN_PIN_1` mux enable) and `P0.10` (`PGOOD_N`) operate as GPIOs instead of NFC antenna pins. Never flash a Raytac binary onto an E73 board.
 
 ---
 
@@ -18,7 +18,7 @@ This guide covers programming the pre-built **CORNER-07** firmware over `J3` SWD
 1. **Verify `J3` 6-pin pogo map & power**:
    - Install [SEGGER J-Link Commander](https://kb.segger.com/J-Link_Commander) and use a `3.3 V`-capable J-Link probe.
    - Keep the real battery **disconnected**. Power the mainboard from a single verified source (`SW100` ON) and confirm `3.3 V` on `J3.1` (`VTref` — reference sense input only, **never** back-power the board from the probe or connect two competing `5 V` supplies!).
-   - **`J3` backside pad assignments**: `Pin 1 = VTref (3.3 V)`, `Pin 2 = SWDIO`, `Pin 3 = GND`, `Pin 4 = SWDCLK`, `Pin 5 = RESET_N`, `Pin 6 = GND` (match the orientation shown in [Step 12 of the Soldering Guide](../04-assembly/soldering.html)).
+   - **`J3` backside pad assignments**: `Pin 1 = VTref (3.3 V)`, `Pin 2 = SWDIO`, `Pin 3 = GND`, `Pin 4 = SWDCLK`, `Pin 5 = RESET_N`, `Pin 6 = GND` (match the orientation shown in [Step 10 of the Soldering Guide](../04-assembly/soldering.html#step-10)).
 2. **Flash `calibrator/yeti60-e73.hex`**:
    Open a terminal in `hardware/e73-hhkb-corner/firmware/` (or `delivery/YETI60-E73/05-firmware/`) and run (`JLink.exe` on Windows):
 
@@ -68,8 +68,8 @@ Finger-touching bare PCB pads does **not** calibrate the keyboard. Assemble the 
      ```
 
    - Keep the key held steady until the `128`-sample completion message prints, then release it. Repeat for all 60 active keys (for stabilized keys, press the keycap normally; the 6 side stabilizer stems are passive).
-5. **Inspect margins & save to NVS**:
-   - Run `yeti_calibrate status` to inspect per-key sample counts, released/pressed extrema, and `6σ` guard margins ([algorithm details](https://github.com/wZuck/YETI60/blob/master/docs/testing/calibration.md)). Re-run `yeti_calibrate press <row> <col>` on any rejected key until all 60 keys report valid.
+5. **Inspect margins, timing & save to NVS**:
+   - Run `yeti_calibrate status` to inspect per-key sample counts, released/pressed extrema, and `6σ` guard margins ([algorithm details](https://github.com/wZuck/YETI60/blob/master/docs/testing/calibration.md)), and `yeti_calibrate timing` to inspect diagnostic SAADC pulse-to-sample tick bounds. Re-run `yeti_calibrate press <row> <col>` on any rejected key until all 60 keys report valid.
    - Persist the `308`-byte CRC32-protected record to flash (`0xF0000–0xFFFFF`):
 
      ```text

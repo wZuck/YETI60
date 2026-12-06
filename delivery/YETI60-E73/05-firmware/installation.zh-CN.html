@@ -8,7 +8,7 @@
 </ul>
 <blockquote>
 <p>[!WARNING]
-<strong>首次烧录必须使用 <code>.hex</code>（切勿直接刷 <code>.bin</code>）</strong>：本工程应用从地址 <code>0x00000000</code> 直接启动（无 USB UF2 引导器），且 <code>.hex</code> 额外包含 <code>UICR.NFCPINS</code>（<code>0x1000120C = 0xFFFFFFFE</code>）配置记录，用于将 <code>P0.09</code>（<code>AFE_EN</code>）与 <code>P0.10</code>（<code>STATUS_LED</code>）从默认 NFC 天线脚释放为普通 GPIO。切勿混刷 Raytac 版固件。</p>
+<strong>首次烧录必须使用 <code>.hex</code>（切勿直接刷 <code>.bin</code>）</strong>：本工程应用从地址 <code>0x00000000</code> 直接启动（无 USB UF2 引导器），且 <code>.hex</code> 额外包含 <code>UICR.NFCPINS</code>（<code>0x1000120C = 0xFFFFFFFE</code>）配置记录，用于将 <code>P0.09</code>（<code>APLEX_EN_PIN_1</code> 多路开关使能）与 <code>P0.10</code>（<code>PGOOD_N</code>）从默认 NFC 天线脚释放为普通 GPIO。切勿混刷 Raytac 版固件。</p>
 </blockquote>
 <hr />
 <h2 id="1-j3-swd-针脚核对与首次刷入校准固件">1. J3 SWD 针脚核对与首次刷入校准固件</h2>
@@ -18,7 +18,7 @@
 <ul>
 <li>安装 <a href="https://kb.segger.com/J-Link_Commander">SEGGER J-Link Commander</a>，使用支持 <code>3.3 V</code> 电平的 J-Link 调试器。</li>
 <li>保持真实锂电池<strong>断开</strong>。通过单一已验证的供电路径给主板上电（拨开 <code>SW100</code>），实测 <code>J3.1</code> 为 <code>3.3 V</code>（<code>J3.1</code> 仅为 <code>VTref</code> 电平参考输入，<strong>严禁</strong>由调试器反向供电或同时并接两路 <code>5 V</code> 电源！）。</li>
-<li><strong>主板背面 <code>J3</code> 触点定义</strong>：<code>1 = VTref (3.3 V)</code>、<code>2 = SWDIO</code>、<code>3 = GND</code>、<code>4 = SWDCLK</code>、<code>5 = RESET_N</code>、<code>6 = GND</code>（方向对照 <a href="../04-assembly/soldering.zh-CN.html">12 步焊接教程第 12 步</a>）。</li>
+<li><strong>主板背面 <code>J3</code> 触点定义</strong>：<code>1 = VTref (3.3 V)</code>、<code>2 = SWDIO</code>、<code>3 = GND</code>、<code>4 = SWDCLK</code>、<code>5 = RESET_N</code>、<code>6 = GND</code>（方向对照 <a href="../04-assembly/soldering.zh-CN.html#step-10">12 步焊接教程第 10 步</a>）。</li>
 </ul>
 </li>
 <li>
@@ -75,10 +75,10 @@ q
 </ul>
 </li>
 <li>
-<p><strong>检查 <code>6σ</code> 裕量并写入闪存</strong>：</p>
+<p><strong>检查 <code>6σ</code> 裕量、采样时序并写入闪存</strong>：</p>
 <ul>
 <li>
-<p>发送 <code>yeti_calibrate status</code> 查看每键采样数、松开／按下极值与 <code>6σ</code> 保护带是否全部合格（<a href="https://github.com/wZuck/YETI60/blob/master/docs/testing/calibration.zh-CN.md">算法规则</a>）；若有未通过键位，可单独重测该键 <code>yeti_calibrate press &lt;row&gt; &lt;col&gt;</code>。</p>
+<p>发送 <code>yeti_calibrate status</code> 查看每键采样数、松开／按下极值与 <code>6σ</code> 保护带是否全部合格（<a href="https://github.com/wZuck/YETI60/blob/master/docs/testing/calibration.zh-CN.md">算法规则</a>），并可用 <code>yeti_calibrate timing</code> 查看 SAADC 扫描脉冲至采样计数统计；若有未通过键位，可单独重测该键 <code>yeti_calibrate press &lt;row&gt; &lt;col&gt;</code>。</p>
 </li>
 <li>
 <p>确认全部 60 键合格后，将带 CRC32 校验的 <code>308</code> 字节校准记录保存至 NVS（<code>0xF0000–0xFFFFF</code>）：</p>

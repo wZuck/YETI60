@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 9-Conductor 3D Routing &amp; Clearance Study</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="harness-routing.zh-CN.html">Chinese</a></p>
-<h1 id="e73-9-conductor-3d-routing-clearance-study">E73 9-Conductor 3D Routing &amp; Clearance Study</h1>
+<h1 id="e73-9-conductor-3d-routing--clearance-study">E73 9-Conductor 3D Routing &amp; Clearance Study</h1>
 <p>This study documents the continuous 3D wire-solid collision, bend-radius, and endpoint-polarity checks backing the <strong>CORNER-07</strong> nine-conductor internal harness (<a href="../06-validation/harness-study.json"><code>harness-study.json</code></a> · <a href="../02-mechanical/interconnect-spec.json"><code>e73-corner-harness-spec.json</code></a>). For hands-on crimping, twisting, and M05/relieved-trial wire lengths, follow <a href="../02-mechanical/service-case-m05/print-guide.html">Stage 3: Case &amp; Harness</a>.</p>
 <p><img src="images/e73-corner-harness.png" alt="Nine-conductor coordinate plan" /></p>
 <hr />
-<h2 id="1-harness-topology-connector-summary">1. Harness Topology &amp; Connector Summary</h2>
+<h2 id="1-harness-topology--connector-summary">1. Harness Topology &amp; Connector Summary</h2>
 <table>
 <thead>
 <tr>
@@ -36,7 +36,7 @@
 </table>
 <p>Total net loose housings/contacts across all 9 conductors: <strong><code>3 × SHR-04V-S</code></strong>, <strong><code>1 × SHR-02V-S</code></strong>, <strong><code>1 × SHR-03V-S</code></strong>, and <strong><code>15 × SSH-003T-P0.2-H</code></strong> contacts (the 3 battery contacts + <code>SHR-03V-S</code> housing are supplied attached to the custom pack). All conductors use 28 AWG stranded copper with <strong>measured insulation <code>OD ≤ 0.65 mm</code></strong>.</p>
 <hr />
-<h2 id="2-geometric-tolerance-scope-verified-in-cad">2. Geometric &amp; Tolerance Scope Verified in CAD</h2>
+<h2 id="2-geometric--tolerance-scope-verified-in-cad">2. Geometric &amp; Tolerance Scope Verified in CAD</h2>
 <ul>
 <li><strong>Full continuous round-wire solids</strong>: Models all 9 conductors (plus conservative full outer tubes around the twisted <code>D−</code>/<code>D+</code> pair) rather than sparse point samples.</li>
 <li><strong>Obstacle closure</strong>: Checks against all 75 fitted component envelopes (with explicit incoming Z-height bounds), 28 installed PCB fasteners, C5 STEP + 4 fasteners, mated plug bodies, mainboard PCB, top/bottom shells (<code>~2.01 mm</code> minimum retained rear-channel wall after case tolerance), and the <code>85 × 43 × 4.8 mm</code> maximum battery envelope.</li>

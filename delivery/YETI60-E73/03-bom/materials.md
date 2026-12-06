@@ -132,7 +132,7 @@ All 60 keys (including the three stabilized keys) use ordinary central NiZ housi
 
 ## 4. Enclosure, Fasteners, Gaskets, and Consumables
 
- note that **H26 is unused**: the PCB retains 29 native holes, so only **28** standoff/film/washer/screw sets are installed.
+Note that **H26 is unused**: the PCB retains 29 native holes, so only **28** standoff/film/washer/screw sets are installed.
 
 | ID | Part | Net Qty | Specification & Acceptance Target |
 |---|---|---:|---|

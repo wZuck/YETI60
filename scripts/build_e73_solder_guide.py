@@ -18,11 +18,12 @@ def main():
  data_path=ROOT/'.assembly-work/e73-corner/solder-map.json';data=json.loads(data_path.read_text());content=OUT/'steps.json';cfg=json.loads(content.read_text())
  for name,digest in data['source_sha256'].items():assert sha(ROOT/name)==digest,('Stale solder map',name)
  bom={ref.strip():row for row in csv.DictReader((BASE/'mainboard-purchase.csv').open())for ref in row['References'].split(',')};assert set(bom)==set(data['parts'])and len(bom)==75
- groups={'power':{'U5','U6','F1','L1','C30'}|{f'C{i}'for i in range(40,47)}|{f'R{i}'for i in range(40,49)}|{'R55','R56'},'gates':{'U7','U8','C47','C48'}|{f'R{i}'for i in range(49,55)},'reset':{'R26','R32','SW1','D2'},'local':{'C31','C32'},'connectors':{'J1','J2','J4','J5','SW100'},'module':{'U1'}}
+ groups={'power':{'U5','U6','F1','L1'}|{f'C{i}'for i in range(40,47)}|{f'R{i}'for i in range(40,49)}|{'R55','R56'},'gates':{'U7','U8','C47','C48'}|{f'R{i}'for i in range(49,55)},'reset':{'R26','R32','SW1','D2'},'local':{'C30','C31','C32'},'connectors':{'J1','J2','J4','J5','SW100'},'module':{'U1'}}
  used=set().union(*groups.values());assert used<=set(bom);groups['analog']=set(bom)-used;groups['none']=set()
  assigned=[r for step in cfg['steps']for r in groups[step['group']]];validate(data['parts'],bom,assigned)
  assert {p['number']:p['net']for p in data['service_pads']['J3']['pads']}=={'1':'+3.3V','2':'SWDIO','3':'GND','4':'SWDCLK','5':'RESET_N','6':'GND'}
  image_dir=OUT/'images';image_dir.mkdir(parents=True,exist_ok=True);outputs={}
+ for old in image_dir.glob('step-*.svg'):old.unlink()
  allpts=[p for poly in data['outline']for p in poly['outer']];lo=min(p[0]for p in allpts);hi=max(p[0]for p in allpts);y0=min(p[1]for p in allpts);y1=max(p[1]for p in allpts)
  def diagram(step,zh):
   selected=set(groups[step['group']]);selected|=({'C45','F1','J1','J4','SW100'}if step['id']=='08'else{'J3'}if step['id']=='10'else set());front=step['group']=='module';project=lambda p:(p[0]if front else lo+hi-p[0],p[1]);parts={**data['parts'],**data['service_pads']};tags=[]

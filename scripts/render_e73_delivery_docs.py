@@ -7,7 +7,7 @@ from markdown_it import MarkdownIt
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--base',type=Path,required=True);base=parser.parse_args().base.resolve();md=MarkdownIt('commonmark',{'html':False}).enable('table')
  def heading(tokens,index,options,env):
-  text=tokens[index+1].content;slug=re.sub(r'[^\w\s-]','',text.lower());slug=re.sub(r'\s+','-',slug.strip());return '<'+tokens[index].tag+' id="'+html.escape(slug,quote=True)+'">'
+  text=tokens[index+1].content;slug=re.sub(r'[^\w\s-]','',text.lower());slug=re.sub(r' ','-',slug.strip());return '<'+tokens[index].tag+' id="'+html.escape(slug,quote=True)+'">'
  md.renderer.rules['heading_open']=heading
  for source in base.rglob('*.md'):
   if source.parent==base/'04-assembly'and source.name in ['soldering.md','soldering.zh-CN.md']:continue
