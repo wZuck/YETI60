@@ -2,6 +2,8 @@
 
 # YETI60
 
+> **在线文档站**：[https://wzuck.github.io/YETI60/zh/](https://wzuck.github.io/YETI60/zh/)（[English](https://wzuck.github.io/YETI60/)）
+
 **YETI60** 是适配 **FELK60** 外壳的单颗 nRF52840 无线蓝牙／有线 USB 双模 60% HHKB 静电容键盘。保留 60 个 HHKB 有效感应键位，采用 NiZ 轴座／滑块／胶碗／锥簧配合 Cherry／GMK 钢板卫星轴结构，并直接复用已制作的 **Unified Daughterboard C5 JSH** USB-C 子板。
 
 电脑完成 USB 枚举配置后，键盘优先通过 USB HID 发送按键并通过 BQ24074 电源路径管理为单节保护锂电池充电；拔下 USB 数据线后自动切回当前激活的 ZMK 蓝牙配置槽位。

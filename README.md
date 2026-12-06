@@ -2,6 +2,8 @@ English | [Chinese](README.zh-CN.md)
 
 # YETI60
 
+> **Online Documentation**: [https://wzuck.github.io/YETI60/](https://wzuck.github.io/YETI60/) ([Chinese](https://wzuck.github.io/YETI60/zh/))
+
 **YETI60** is a single-nRF52840 wireless/USB dual-mode electrocapacitive (EC) 60% HHKB keyboard designed for the **FELK60** enclosure. It retains 60 HHKB sensing positions, uses NiZ housings/sliders/domes/conical springs with Cherry/GMK steel-plate-mounted stabilizers, and reuses the pinned **Unified Daughterboard C5 JSH** USB-C board.
 
 When a host configures USB, the keyboard reports over USB HID with automatic priority while charging the single-cell protected battery through its BQ24074 PowerPath stage. Detaching USB returns input seamlessly to the active ZMK Bluetooth profile.
