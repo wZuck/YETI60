@@ -1,93 +1,44 @@
-[English](retainers.md) | 中文
+[English](retainers.md) | 简体中文
 
-# E73 理线件：材料、打印与试装
+# E73 线束理线件：连体毛坯精修与 17 片胶膜安装详解
 
-CORNER-07 首件使用 [M05 打印与布线清单](../02-mechanical/service-case-m05/print-guide.zh-CN.md)。M05 沿用 M04 的 14 个 USB 和电源桥理线件，更新两件电池理线件及其折弯胶膜的安装位置。
+**E73 CORNER-07 / M05** 内部线束共使用 **16 件刚性树脂理线件**与 **17 片裁切折叠聚酰亚胺保持胶膜**（合计 `33` 件），将 9 根 28 AWG 导线约束在安全通道内，避免与背面器件、紧固件或抬升运动干涉。
 
-本套对应 **E73 CORNER-07**、旋转后的主板 J5 及连接现有 C5 子板的九根导线。接法及线长见[当前线束说明](harness-routing.zh-CN.md)。
+- **33 件完整编号与文件总表**：[`delivery/YETI60-E73/02-mechanical/retention/parts.zh-CN.csv`](../02-mechanical/retention/parts.zh-CN.csv)
+- **16 件单件 STL 压缩包（参考）**：[`M05-retainer-STLs-REVIEW.zip`](../02-mechanical/retention/M05-retainer-STLs-REVIEW.zip)
+- **1:1 胶膜裁切模板（带 50 mm 比例尺）**：[`film-blanks.zh-CN.svg`](../02-mechanical/retention/film-blanks.zh-CN.svg)
 
-**这是供审查和测量试装的工程零件。** 刚体、胶膜、导线入槽及公差检查，不能证明树脂强度、胶粘保持力、工具可达性或完整装入／退出流程。整机关壳仍未放行；工艺及维修动作解决前，不要永久粘接审查版零件。
+![M05 内部线束路径图](../06-validation/m05-harness-plan.zh-CN.png)
 
-![M05 坐合状态的线束走向](../06-validation/m05-harness-plan.zh-CN.png)
+---
 
-## 需要制作什么
+## 1. 为什么采用连体 SLA 毛坯架及如何切分精修
 
-| 项目 | 净数量 | 文件／工艺 |
-|---|---:|---|
-| 刚性支架及可拆盖 | **16 个** | [M05 独立 STL 套装](../02-mechanical/retention/M05-retainer-STLs-REVIEW.zip)，每件一个文件。报价前查看下方工艺筛查 |
-| 支架装配参考 | 16 个 | 沿用 USB 和电源桥的 STEP，例如 [USB-R1](../02-mechanical/retention/assembly-reference/USB-R1.step)，电池支架用 [M05 装配 STEP](../02-mechanical/service-case-m05/print-guide.zh-CN.md#制作-m05-配套线束)。这些文件保留壳体安装坐标 |
-| 裁切／折弯胶膜 | **17 片** | [胶膜下料图](../02-mechanical/retention/film-blanks.zh-CN.svg)，从指定薄膜裁切，**胶膜 STEP 不能用于 3D 打印** |
-| 完整零件及数量表 | 合计 33 件 | [M05 理线件和胶膜表格](../02-mechanical/retention/parts.zh-CN.csv) |
-| 几何要求 | 1 份规格 | [理线件规格](../02-mechanical/retention-spec.json) |
+单个微型理线件小于嘉立创普通 SLA 单件起印尺寸下限（`5×5×5 mm` 或 `10×2×2 mm`；[`m05-retainer-process.json`](../06-validation/m05-retainer-process.json)）。在 **M05 让位试装方案**中，全部 16 件理线件合并为 **3 个带 `2.00 × 2.00 mm` 连杆与工艺背板的可打印连体毛坯架**（[下单上传链接](../01-pcb/ordering-and-printing.zh-CN.md#m05-让位版-stl-上传清单)）：
 
-刚性件包括：3 个 `USB-R` 顶部支架；2 个 `USB-F` 底座及对应 2 个可拆盖；2 个 `BAT-R` 底壳支架；5 个 `PWR-R` PCB 支架；`PWR-F-upper` 与 `PWR-F-lower`。其中 7 个固定在壳内、6 个固定在 PCB，另有 3 个可拆盖／半件。
+| 连体毛坯 STL | 包含零件（共 16 件） | 切分图纸与精修尺寸目标 |
+|---|---|---|
+| [`M05-front-guides-SLA-COUPON.stl`](../02-mechanical/front-retainer-coupon/M05-front-guides-SLA-COUPON.stl)（`12.25 × 22.00 × 2.16 mm`） | **4 件**：`USB-F1-base`、`USB-F1-lid`、`USB-F2-base`、`USB-F2-lid` | [切分图](../02-mechanical/front-retainer-coupon/cut-map.svg) · [配合参考 STEP](../02-mechanical/front-retainer-coupon/fit-reference-DO-NOT-UPLOAD.step) · [`m05-usb-retainer-coupon.json`](../06-validation/m05-usb-retainer-coupon.json)。锯断连杆前先编号标记；修去每侧 `0.30 mm` 加工余量至底座 **`5.65 × 2.00 × 1.86 mm`**、上盖 **`5.65 × 2.00 × 1.81 mm`**（实测剩余薄壁 `≥0.30 mm`；先在 [`M05-front-floor-SLA-COUPON.stl`](../02-mechanical/front-retainer-coupon/M05-front-floor-SLA-COUPON.stl) 地板试片上预检） |
+| [`M05-case-guides-SLA-BLANKS.stl`](../02-mechanical/retained-guide-blanks/M05-case-guides-SLA-BLANKS.stl)（`8.00 × 41.90 × 4.55 mm`） | **5 件**：`USB-R1`、`USB-R2`、`USB-R3`、`BAT-R1`、`BAT-R2` | [切分图](../02-mechanical/retained-guide-blanks/cut-map.svg) · [精修尺寸表](../02-mechanical/retained-guide-blanks/finishing.zh-CN.csv) · [`m05-retained-guide-blanks.json`](../06-validation/m05-retained-guide-blanks.json)。先标 `#1–#5` 再切连杆；修去底部 `2.40 mm` 工艺背板与两侧各 `0.60 mm` 余量；在 `USB-R1..R3` 的 `Y = 3.65–5.10 mm` 段修出 `1.39 mm` 台阶，确认型面误差 `≤0.05 mm`、剩余壁厚 `≥0.30 mm` |
+| [`M05-power-guides-SLA-BLANKS.stl`](../02-mechanical/retained-guide-blanks/M05-power-guides-SLA-BLANKS.stl)（`8.00 × 47.40 × 4.01 mm`） | **7 件**：`PWR-R1..R5`、`PWR-F-upper`、`PWR-F-lower` | 对照同一份[切分图](../02-mechanical/retained-guide-blanks/cut-map.svg)与[精修尺寸表](../02-mechanical/retained-guide-blanks/finishing.zh-CN.csv)标记 `#1–#7`；修去 `2.40 mm` 背板与两侧各 `0.60 mm` 余量，并在 `PWR-F-lower` 中段 `Y = 0.70–4.30 mm` 修出 `0.55 mm` 凹槽（保留两端凸肩） |
 
-胶膜包括：3 片 USB 后部保持带、4 片 USB 前部接缝贴片、2 片电池保持带、5 片电源后部保持带、2 片电源分线接缝贴片、1 片下层分线保持带。折叠带包含两条侧面粘接腿；接缝片跨接两个配合件。悬在导线下方的一片矩形不能算完整固定件。
+*(若使用可加工微小单件的精密树脂／CNC 渠道制作标准非让位 M05 理线件，可直接解压 [`M05-retainer-STLs-REVIEW.zip`](../02-mechanical/retention/M05-retainer-STLs-REVIEW.zip)：[USB-R1](../02-mechanical/retention/print/USB-R1.stl)..[R3](../02-mechanical/retention/print/USB-R3.stl)、[USB-F1-base](../02-mechanical/retention/print/USB-F1-base.stl)／[lid](../02-mechanical/retention/print/USB-F1-lid.stl)、[USB-F2-base](../02-mechanical/retention/print/USB-F2-base.stl)／[lid](../02-mechanical/retention/print/USB-F2-lid.stl)、[PWR-R1](../02-mechanical/retention/print/PWR-R1.stl)..[R5](../02-mechanical/retention/print/PWR-R5.stl)、[PWR-F-upper](../02-mechanical/retention/print/PWR-F-upper.stl)／[lower](../02-mechanical/retention/print/PWR-F-lower.stl)、[BAT-R1-M05](../02-mechanical/service-case-m05/harness/BAT-R1-M05.stl)／[BAT-R2-M05](../02-mechanical/service-case-m05/harness/BAT-R2-M05.stl)。)*
 
-## 制作要求
+---
 
-- **毫米单位，100% 比例。** 打印 STL 已移到局部原点，必要时刚性翻转，使线槽便于制作；形状、体积均与装配 STEP 核对，不含缩放或收缩补偿。
-- 解压 M05 套装可得到 16 个独立 STL。嘉立创要求每个上传文件放一个模型。普通 SLA 公布的最小单件尺寸为 **5 × 5 × 5 mm** 或 **10 × 2 × 2 mm**，16 件都低于两种下限。对应尺寸范围的普通公差为 **±0.20 mm**。本项目仍要求成品表面点误差最大 **0.05 mm**、余肉至少 **0.30 mm**。正式装配前需由供方确认小件工艺，并用样件量测。 [嘉立创建模规格](https://jlc3dp.com/help/article/3d-printing-design-guideline) · [嘉立创上传要求](https://jlc3dp.com/help/article/how-to-place-a-3d-printing-order) · [M05 工艺筛查](../06-validation/m05-retainer-process.json)
-- 使用满足成品尺寸的韧性工程树脂或绝缘机加工聚合物。文件不能证明所有低价 SLA 服务都能达到要求；先与供方核实小件工艺、支撑去除和后固化方式。
-- 成品任一点的最大三维位置误差 **0.05 mm**；去支撑及修整粘接面后，实测最小余肉 **0.30 mm**。重点检查后部台阶顶壁、槽边、前盖顶壁及电池支架侧壁；不能随意扩槽或把薄壁磨到限值以下。
-- 单线槽半径 **0.50 mm**，USB 中央线对槽半径 **1.01 mm**。检查中缩小可用槽域是为了计入零件误差，不是让工厂修改 CAD 尺寸。
-- 粘接面须与**实际完成后固化的外壳**试配，并核实标称 **0.10 mm 胶层**和剩余薄壁。不能假定两件独立打印、未经修整的表面天然适配这个间隙；禁止强压支架或压缩电池。
-- 打印方向不等于安装方向。按装配 STEP 和索引基准恢复零件姿态，不能镜像，也不能把切片软件里的排版坐标当成键盘安装坐标。
+## 2. 17 片聚酰亚胺保持胶膜选材与裁切
 
-## USB 前端净空试算
+- **胶膜材料**：候选 **3M 5413** 带胶聚酰亚胺薄膜胶带（[技术手册](https://multimedia.3m.com/mws/media/136011O/3m-polyimide-film-tape-5413-tds.pdf)，典型厚 `0.069 mm`）；到货必须用千分尺实测**含胶总厚 `≤ 0.075 mm`**。
+- **裁切与贴合**：按 **100% 原始比例（关闭页面缩放）**打印 [`film-blanks.zh-CN.svg`](../02-mechanical/retention/film-blanks.zh-CN.svg)，先用卡尺复核图上 `50 mm` 比例尺无误后裁出全部 **17** 片（`3` 片 USB 后跨带、`4` 片 USB 前侧面 `2.00 × 1.40 mm` 拼缝贴、`2` 片电池跨带、`5` 片电源后跨带、`2` 片电源分线侧贴、`1` 片电源分线下跨带）。严禁把胶膜参考 `.step` 当成 3D 打印件！折叠跨带两端各留有 `0.5 mm` 修边余量，贴合后修齐，不得伸出碰到相邻导线或焊盘，且须确保导线在槽内仍能顺畅轴向滑动以配合 `J2`／`J4` 拔插。
 
-若按 **0.20 mm** 表面点误差进行设计试算，单线槽半径需至少 **0.625 mm**，名义壁厚须至少 **0.70 mm**，才能保留 **0.30 mm** 成品余肉。沿原轴线放大线对槽并加厚前端支架会占用壳底和 PCB 净空。这里的 0.20 mm 是用于试算的表面误差假设，嘉立创公布的普通 SLA 尺寸公差不能直接作为这些局部特征的验收值。[嘉立创尺寸公差说明](https://jlc3dp.com/help/article/3d-printing-design-guideline)
+---
 
-在 CAD 中将 USB 前端线束轴线下移 **0.60 mm**，两处支架座各下沉 **1.05 mm**。板厚为 **1.76 mm** 时，支架对裸 PCB 扣除公差的净空为 **0.174 mm**。原先深约 **0.62 mm** 的壳底让位可为插头就位时的导线保留 **0.158 mm** 净空。J4 拔到一半时，地线净空只有 **0.073 mm**。J4 完全轴向退出时，D− 线扣除公差后的净空降至 **−0.215 mm**。[CAD 报告](../06-validation/m05-usb-retainer-recess.json)
+## 3. 安装坐标基准与干试装顺序
 
-将让位**向前延伸 2.00 mm** 后，已核对 **1.44、1.6062 和 1.76 mm** 三种板厚下的 7 个姿态。9 根导线到元件、紧固件、电池包络、外壳和其他线束的最小净空为 **0.158 mm**。到已核对外表面扣除公差后的余壁至少 **3.56 mm**，两块检修盖和 8 处现有螺纹嵌件的保护区均避开切削范围。[CAD 报告](../06-validation/m05-usb-retainer-recess.json)
+打印用局部 STL 姿态并非实际安装姿态——请务必对照带整机坐标的装配参考 STEP（如 [`USB-R1.step`](../02-mechanical/retention/assembly-reference/USB-R1.step)、[`BAT-R1-M05.step`](../02-mechanical/service-case-m05/harness/BAT-R1-M05.step)）与下图定位：
 
-移除上壳及两块检修盖，并停放 J2、J4 插头后，三种板厚下的主板组件及电源桥线均可在模型中**连续垂直抬升 25 mm**。主板组件包含钢定位板、PCB、已装元件、紧固件和板载理线件。扣除公差后的最小刚体净空为 **0.174 mm**，出现在最厚 PCB 与加大后的前端理线件包络之间。两只停放插头与抬升组件各有 **0.550 mm** 净空，随板移动的电源桥线具有至少 **0.150 mm** 的净空下界。打印成品的槽形尺寸、胶粘、拔插过程中的连续线束运动和实物操作仍待验证。当前制作继续使用交付中的 M05 外壳。[CAD 报告](../06-validation/m05-usb-retainer-recess.json)
+![理线件安装位置平面图](images/e73-retention.zh-CN.png)
 
-## 加大版 USB 前端理线件的 SLA 试片
-
-两份 STL 复现了加大线槽和修正后的支架座，可以先做局部试片。**12.25 × 22.00 × 2.16 mm** 的连体排版包含两座两盖，四条支臂的截面均为 **2.00 × 2.00 mm**。**31.00 × 49.00 × 10.50 mm** 的壳底试片保留两处支架座、周围壳壁和局部线束让位。两个网格均通过公布的最小尺寸筛查。嘉立创连体打印规定每文件最多十件，连接处厚度必须大于 **1.50 mm**。工厂审单和局部尺寸精度仍待确认。[嘉立创连体打印指南](https://jlc3dp.com/help/article/connected-parts-printing-guide) · [嘉立创 SLA 尺寸和公差](https://jlc3dp.com/3d-printing/stereolithography)
-
-| 文件 | 数量与用途 |
-|---|---|
-| [理线件连体 STL](../02-mechanical/front-retainer-coupon/M05-front-guides-SLA-COUPON.stl) | 用计划采用的外壳树脂，按 100% 比例打印一件。 |
-| [壳底试片 STL](../02-mechanical/front-retainer-coupon/M05-front-floor-SLA-COUPON.stl) | 用相同树脂单独打印一件，比例 100%。 |
-| [下料和修整图](../02-mechanical/front-retainer-coupon/cut-map.svg) | 先对照图标记四个位置。绿色是毛坯，棕色是连体支臂，细线标出修整后的两侧面。 |
-| [修整后试配 STEP](../02-mechanical/front-retainer-coupon/fit-reference-DO-NOT-UPLOAD.step) | 在机壳坐标中查看修整后的四件理线件和壳底。询价时上传上面两份 STL。 |
-
-1. 标记四个位置，锯开连体支臂并保留端面余量。修整左右侧面及背向线槽开口的平面。CAD 每面预留 **0.30 mm**，实际加工按成品尺寸量测。底座为 **5.65 × 2.00 × 1.86 mm**，上盖为 **5.65 × 2.00 × 1.81 mm**。清除槽口和胶膜贴合处的支撑残留与碎屑。
-2. 量测薄壁与线槽。打印毛坯的 CAD 名义壁厚为 **1.00 mm**，修整后为 **0.70 mm**，实测要求至少 **0.30 mm**。按 **0.20 mm** 的试算表面点误差限核对成品轮廓。扩大后的支架座扣除试算公差，侧向净空为 **0.238 mm**。底座按实际壳底贴合，胶层标称 **0.10 mm**。
-3. 使用断电的实际导线，在两处支架座各试装一座一盖和四根 USB 线，核对 **0.65 mm 最大线径**及绞合数据线。两侧接缝共用四片 **2.00 × 1.40 mm** 胶膜，总厚度各 **≤0.075 mm**。永久粘接前检查导线能否顺畅滑移，以及接缝固定、串槽、夹线和磨损。三个槽口相通，CAD 检查覆盖两处支架、七个姿态与三种板厚下的四根线。实际拉动、弯折仍需用试片检验。完整 M05 底壳继续配套现有标准理线件。[试片测量报告](../06-validation/m05-usb-retainer-coupon.json)
-
-## 其余 12 件理线件的连体毛坯
-
-让位版试装使用前述加大前端连体件，另加**壳载和板载连体毛坯各一份**，均用 SLA 单独上传，单位为毫米，比例 100%。壳载毛坯含 3 件后端 USB 理线件和 2 件电池理线件。板载毛坯含 5 件电源桥理线件和 2 件分线件。两份均为单一连通网格，用 **2.00 × 2.00 mm** 支臂连接待去除的背板。尺寸分别为 **8.00 × 41.90 × 4.55 mm** 和 **8.00 × 47.40 × 4.01 mm**，符合公布的模型尺寸、连接处厚度和件数筛查规则。工厂审单及局部成品精度仍待确认。[壳载理线件毛坯 STL](../02-mechanical/retained-guide-blanks/M05-case-guides-SLA-BLANKS.stl) · [板载理线件毛坯 STL](../02-mechanical/retained-guide-blanks/M05-power-guides-SLA-BLANKS.stl) · [嘉立创连体打印规则](https://jlc3dp.com/help/article/connected-parts-printing-guide)
-
-1. 按切割图标记各件位置，再锯开支臂。支臂连到成品轮廓下方 **2.40 mm** 的背板，两侧各有 **0.60 mm** 修整余量。修整表以成品低 Y 端为 Y = 0。加工时从理线件表面及槽形量测，连体框用于分件和粗定位。[切割定位图](../02-mechanical/retained-guide-blanks/cut-map.svg) · [中文修整尺寸表](../02-mechanical/retained-guide-blanks/finishing.zh-CN.csv)
-2. 去掉背板和两侧余料。三件后端 USB 理线件还须在 Y = **3.65–5.10 mm** 处修出 **1.39 mm** 台阶。电源分线下件须在 Y = **0.70–4.30 mm** 处修出 **0.55 mm** 凹槽，并保留两侧肩部。成品几何见表中的 STEP。去支撑后实测台阶和线槽。
-3. 成品表面点误差应 **≤0.05 mm**，余肉应 **≥0.30 mm**。用实际导线和胶膜断电试配，并按后固化壳体或 PCB 修整贴合面。CAD 已核对从连体毛坯去料可恢复原槽形。普通 SLA 公布的外形尺寸公差无法证明局部槽形精度，实际打印和修整仍需用样件验收。[毛坯修整验证报告](../06-validation/m05-retained-guide-blanks.json) · [嘉立创 SLA 尺寸和公差](https://jlc3dp.com/3d-printing/stereolithography)
-
-## 薄膜材料及裁切
-
-候选为 **3M 5413 聚酰亚胺胶带**，制造商给出的典型总厚度为 **0.069 mm**。本项目要求到货批次**含胶总厚不超过 0.075 mm**；典型值不是保证上限，也不能替代在所选树脂上的粘接验收。[3M 技术资料](https://multimedia.3m.com/mws/media/136011O/3m-polyimide-film-tape-5413-tds.pdf)
-
-准备一小卷，按表裁出 17 片，不是购买 17 卷。SVG 使用毫米单位，附 50 mm 标尺；纸质打印时关闭“适应页面”，先测量标尺。CSV 给出名义下料尺寸；折叠片每端另留 **0.5 mm 修剪量**，在实物支架上折弯后，按装配 STEP 包络修剪。这不是宣称精确展开的弯曲中性层尺寸。多余胶膜不能伸进 PCB、壳壁或其他导线。
-
-CAD 已包含侧腿及前部／分线接缝片。保持粘接区清洁，遵循胶粘剂供方工艺。模型中的接触面积只验证几何粘接区域；剥离、蠕变及导线保持力仍须样片试验。拆除后更换胶膜，不把它当成可反复复用的紧固件。
-
-## 试装顺序及位置检查
-
-1. 先完成[空板焊接和台架检查](soldering.zh-CN.md)。支架和胶不得接触回流焊热区、裸焊盘、感应表面及 J3 刷写触点。
-2. 清点 16 个刚性件和 17 片薄膜。局部 STL 用于制造，壳体坐标 STEP 用于定位。接近 PCB 前先测量槽、顶壁和余肉。
-3. 外壳与电子组件**分开**时，先在 M05 底壳试配 3 个 USB 后支架、2 个 USB 前底座、2 个电池支架，核实粘接面与胶层。电池支架的位置为 X **186** 和 **189 mm**，两者的 Y 均为 **−106.60 mm**。试装阶段采用临时定位。
-4. 在 PCB 背面试配 5 个 `PWR-R` 和 `PWR-F-upper`，避开元件、必须保留可达的过孔／焊盘及紧固件。其安装方向通常与打印方向相反，要按实际板厚及装配参考核对。
-5. USB 四线分别进入外侧槽／中央线对槽，保护包三线进入对应编号槽，电源桥两线进入各自槽位。J5.1／J5.2 不能交叉；J1.2／J1.3 留空。每个支架必须真的容纳目标导线，不能让导线从支架下面或旁边绕过。
-6. 试配两只 USB 前盖及下层电源分线件。USB 侧贴片固定相应底座／盖；电源侧贴片固定上下半件。核对两个配合件和底部保持带，再考虑把临时定位换成胶粘。
-7. 检查整条线束与外壳、PCB、紧固件及完整保护包包络。CAD 剩余间隙较小，不能仅凭看起来合理判断；溢胶和未剪净薄膜都属于必须纳入包络的额外材料。
-8. **完整安装／退出和工具可达性验收前，暂停永久粘接及关壳。** 打开上壳或关闭 SW100 都不等于完全隔离电池；电气返修前断开 USB 并隔离保护包。实际供电检查按当前电气教程执行。
-
-## 证据及边界
-
-[M04 理线件检查](../06-validation/retention-study.json)覆盖标称板及 1.44／1.76 mm 端点、薄膜、线束及装配干涉。[M05 线束检查](../06-validation/m05-harness.json)记录移动后的两件电池支架和胶膜。
-
-[打印导出检查](../06-validation/retention-prints.json)核实刚性坐标变换、毫米网格边界及体积。这些是绑定来源的设计证据，不能替代实物焊接、胶、树脂、USB／蓝牙、静电容、充放电及电池温升验收。
+1. **底壳理线件（7 件）**：将 `USB-R1..R3`、`USB-F1-base`、`USB-F2-base` 及 `BAT-R1`／`BAT-R2`（中心 `X = 186, 189 mm, Y = −106.60 mm`）临时定位到后固化 M05 底壳（标称胶缝 `0.10 mm`）。
+2. **主板背面理线件（6 件）**：在已焊好的无电主板背面临时定位 `PWR-R1..R5` 与 `PWR-F-upper`，避开器件、过孔与 `J3` 触点。
+3. **嵌入导线并试贴上盖与胶膜（3 件盖板＋17 片胶膜）**：将 9 根导线（`OD ≤ 0.65 mm`；单线槽 `R = 0.50 mm`、双绞槽 `R = 1.01 mm`）对号嵌入槽内，合上 `USB-F1-lid`、`USB-F2-lid` 与 `PWR-F-lower` 并贴好侧边胶膜，完整验证无电 `J2`／`J4` 拔出停放与 `25 mm` 垂直提板无干涉后（[`m05-usb-retainer-recess.json`](../06-validation/m05-usb-retainer-recess.json) · [`retention-study.json`](../06-validation/retention-study.json) · [`retention-prints.json`](../06-validation/retention-prints.json)），再实施正式环氧点胶固化。

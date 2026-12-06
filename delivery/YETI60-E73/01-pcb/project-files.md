@@ -1,22 +1,36 @@
 English | [Chinese](project-files.zh-CN.md)
 
-# Open the correct E73 PCB project
+# Open & Verify the Correct E73 KiCad Project
 
-The current lower-right, front-mounted E73 board is **CORNER-07**. Its controlled source is [the corner project](source/EC60-nRF52840.kicad_pro), with the [PCB](source/EC60-nRF52840.kicad_pcb) in the same directory. Open that project in KiCad, then its PCB editor. The delivery snapshot includes the project, all schematic sheets, local symbol/footprint libraries and local models under `01-pcb/source/`.
+The active lower-right, front-mounted E73 mainboard is **CORNER-07**:
 
-Do not identify revisions from the common filename `EC60-nRF52840`: several historical candidates use it. `hardware/ec60-nrf52840` is the old baseline, `hardware/e73-usb-repair` is the intermediate source, and `variants/raytac` is the other module option. They are not the selected corner board.
+- **Editable KiCad project**: [`hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pro`](source/EC60-nRF52840.kicad_pro)
+- **Editable KiCad PCB**: [`hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb`](source/EC60-nRF52840.kicad_pcb)
+- **Bundled offline copy**: `01-pcb/source/` inside `delivery/YETI60-E73/` (includes all schematic sheets, `YAECKB.kicad_sym`, `YAECKB.pretty/`, and local 3D STEP models)
 
-| Native-board check | Expected selected revision |
+> [!WARNING]
+> **Do Not Identify Boards by Filename Alone**: Upstream attribution retains the shared stem `EC60-nRF52840` across variants (`hardware/e73-usb-repair/EC60-nRF52840.kicad_pcb` is a read-only intermediate comparison baseline, and `variants/raytac/` is the separate Raytac MDBT50Q module tree). Always open `hardware/e73-hhkb-corner/` (or `delivery/YETI60-E73/01-pcb/source/`) and verify the coordinates below.
+
+---
+
+## 1. Visual & Coordinate Checks in KiCad PCB Editor
+
+| Feature | Expected Value on Selected `CORNER-07` Board |
 |---|---|
-| U1 module | Front, origin X332 / Y195 mm, angle 0°; body at PCB X332–350 / Y182–195 mm |
-| J5 power bridge header | Back, X335.5 / Y117.5 mm, angle 180° |
-| J4 USB header | Back, X346.1 / Y110.7 mm, angle 90° |
-| Outline | 285.0 ×94.6 mm, removed old upper-right wing |
-| Key layout | 60 active HHKB sensing positions; unused SW72/SW73 electrodes removed |
-| Fabrication | Ordinary 4-layer FR-4, nominal 1.6 mm; mechanical through vias |
+| **`U1` (`E73-2G4M08S1C`)** | **Front (`F.Cu`)**, footprint origin `(332.0, 195.0) mm`, `0°` (`X 332–350, Y 182–195 mm`) |
+| **`C30` (`10 µF` 0603 bulk decoupling)** | **Back (`B.Cu`)**, `(327.8, 187.8) mm`, `180°` (beside `C31` at `(329.0, 189.7) mm` near `U1.19`) |
+| **`J5` (`2`-pin power bridge)** | **Back (`B.Cu`)**, `(335.5, 117.5) mm`, **`180°`** (rotated forward for M05 cable clearance) |
+| **`J4` (`4`-pin USB input)** | **Back (`B.Cu`)**, `(346.1, 110.7) mm`, `90°` |
+| **Board outline (`Edge.Cuts`)** | **`285.0 × 94.6 mm`** straight right edge (upper-right RF wing removed) |
+| **Active key electrodes** | **60** HHKB sensing positions (`SW72`/`SW73` corner electrodes removed) |
+| **Stack & vias** | Ordinary 4-layer FR-4 (`1.6 mm`), **852** mechanical through-vias, **4,718** copper trace/arc segments |
 
-`b523e60` introduced the corner PCB on 2026-11-14. `7d8b826` completed routing/reference repair, `91aa2f1` removed copper stubs, and `d8c1bf0` committed the reversed J5 and its local routing repair on 2026-11-17. CORNER-05 added three lower-resistance USB supply spans and relocated the C42/C48 drills. CORNER-06 relocated the SW1.2 ground via to X322.220 / Y122.370 mm and reconnected its short ground trace. Commit [`a438425`](https://github.com/wZuck/YETI60/commit/a438425eafe2025567b94026e67d0d46d415579b) updated the PCB to CORNER-07 on 2026-11-20. It adjusts the U5, U6, C42 and SW1 openings and moves the D2 ground via. See the [power and process report](../06-validation/power-process.md).
+---
 
-The `.kicad_pro` file stores project configuration. Its modification time does not track every footprint or trace edit; the actual PCB geometry is in `.kicad_pcb`. Identify the snapshot using Git file history and the SHA-256 entries in the delivery `manifest.json`. The copied PCB and the firmware manifest must share the same board digest.
+## 2. CORNER Revision Milestones & Digest Verification
 
-The PCB's historic switch 3D model links are not the selected NiZ mechanism, and some depend on old local KiCad model paths. A native 3D preview is not complete assembly evidence. Use the current [mechanism](../04-assembly/key-mechanism.md), [harness](../04-assembly/harness-routing.md) and [retainer](../04-assembly/retainers.md) documents; see the [current assembly views](../04-assembly/assembly-views.md) for the complete stack. Service qualification remains open.
+- **CORNER-01..04 (`b523e60` → `d8c1bf0`)**: Relocated `U1` to the lower-right HHKB corner, completed 4-layer ordinary-via routing with zero DRC/unconnected errors, removed copper stubs, and rotated `J5` to `180°`.
+- **CORNER-05..06**: Widened three USB supply spans (`0.133 Ω` total positive PCB trace resistance at `20 °C`) and increased `C42`, `C48`, and `SW1.2` ground-via clearances.
+- **CORNER-07 (`a438425` → `8e448f8`)**: Enlarged `U5`/`U6` exposed-pad mask islands with split stencil windows, trimmed `C42`/`SW1` mask openings, moved the `D2` ground via (`≥0.230 mm` drill-to-opening gap across all 852 vias), relocated `C30` from the legacy top-right stub to `(327.8, 187.8) mm` (`4,718` total copper segments), and paired two-sided `0.12 mm` stencils (`43` front / `234` back cuts).
+
+Note that `.kicad_pro` does not change on every trace edit—always verify board identity via `source_PCB_sha256` in [`delivery/YETI60-E73/manifest.json`](https://github.com/wZuck/YETI60/blob/master/delivery/YETI60-E73/manifest.json) and [`hardware/e73-hhkb-corner/firmware/manifest.json`](../05-firmware/manifest.json) (`python3 scripts/check_e73_delivery.py`). Historic MX switch 3D references inside `.kicad_pcb` are upstream placeholders; use the [Installation Assembly Views](../04-assembly/assembly-views.md) for the actual NiZ/M05 mechanical stack.

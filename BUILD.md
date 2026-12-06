@@ -1,30 +1,50 @@
 English | [Chinese](BUILD.zh-CN.md)
 
-# YETI60 E73: current build and review entry
+# YETI60 E73 (CORNER-07) — Master Guide Index
 
-The selected design is **E73 CORNER-07**, with the module on the front in the unused lower-right HHKB corner. Open the [current KiCad project](hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pro) and [PCB](hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb). [Revision and project-file checks](docs/build/e73-project-files.md) explain how to distinguish the historical candidates.
+**Selected E73 Design**: **CORNER-07** (`Ebyte E73-2G4M08S1C` front-mounted in the unused lower-right HHKB corner, ordinary 4-layer `1.6 mm` FR-4 mainboard, **M05** bottom shell with `J2`/`J4` service covers, 9-wire SH harness, and unchanged **UDB C5 JSH** USB-C daughterboard).
 
-**Engineering review; order release remains open.** Native routing/reference checks and matching firmware builds passed. The nine-conductor route, 16 rigid retainers and 17 film pieces passed bounded static checks. Retainer manufacturing/service, closed-case installation and withdrawal, supplier pack, factory CAM and first-article charging review and physical acceptance remain open. A clean DRC or a verified file manifest does not close those gates.
+> [!IMPORTANT]
+> **Engineering Review Status**: Native KiCad routing/DRC, CAM Gerber/stencil readback, 3D harness/retainer geometry, and matching ZMK/SAADC firmware pass automated checks. Factory CAM/DFM approval, custom battery pack sign-off, resin/adhesive/plate sample fit, and physical first-article electrical/RF/thermal acceptance remain open (`python3 scripts/check_e73_delivery.py --require-release` intentionally returns non-zero while these gates remain open).
 
-The already-made **UDB-C-JSH C5 daughterboard stays unchanged**. No replacement daughterboard PCB is needed.
+All E73 documentation is separated into **Purchasing**, **Installation**, and **Development** below. For a self-contained offline snapshot of all manufacturing files and HTML guides, open [`delivery/YETI60-E73/index.html`](delivery/YETI60-E73/index.html) ([Markdown entry](delivery/YETI60-E73/START-HERE.md)). For the separate Raytac variant, see [`variants/raytac/BUILD.md`](variants/raytac/BUILD.md).
 
-| Task | Current controlled entry |
+---
+
+## 1. Purchasing & Manufacturing Guides
+
+Use these guides to count existing stock, buy electronic/mechanical parts, and submit PCB, stencil, CNC, SLA 3D-printing, and battery orders.
+
+| Guide | What it covers |
 |---|---|
-| All delivery assets in one folder | [Start here](delivery/YETI60-E73/START-HERE.md), [offline web index](delivery/YETI60-E73/index.html) |
-| PCB options, files and printing requirements | [PCB and mechanical manufacturing](docs/build/e73-ordering-printing.md) |
-| Current electrical and mechanical evidence | [Corner review and reproduction commands](docs/engineering/e73-hhkb-corner.md) |
-| Full materials, packages, counts and inventory | [Preparation list](README.md#complete-materials-for-one-keyboard), [75-part mainboard purchase CSV](hardware/e73-hhkb-corner/mainboard-purchase.csv) |
-| Start from a blank PCB | [12-step soldering and bench guide](docs/assembly/e73-corner/soldering.md), [illustrated web guide](docs/assembly/e73-corner/soldering.html) |
-| First-article shell, guides and matched wire lengths | [M05 prototype guide](docs/build/e73-m05-prototype.md) |
-| Retainer files, placement and film templates | [16 rigid parts and 17 film pieces](docs/engineering/e73-retention.md) |
-| Assembled, exploded, case interior and PCB underside views | [Assembly views and dry-fit stages](docs/build/e73-assembly-views.md) |
-| NiZ housings/sliders and steel-plate stabilizers | [Mechanism and assembly](docs/build/key-mechanism.md); 60 keys, three stabilizer pairs, 28 mounting sets, H26 unused |
-| Battery supplier confirmation | [Protected 1S pack specification](docs/engineering/battery-pack-specification.md) |
-| Build, flash and calibrate matching firmware | [Current corner firmware](docs/testing/e73-corner-firmware.md) |
-| File-integrity and source consistency | `python3 scripts/check_e73_delivery.py`; `--require-release` must still fail while the listed gates remain open |
+| **[Purchasing & Manufacturing Overview](docs/purchasing/README.md)** | Complete per-keyboard shopping checklist, assembly vs loose-part rules, and order sequence |
+| **[Electronic BOM, Hardware & Inventory](docs/purchasing/bom-and-inventory.md)** | Full 75-part mainboard BOM (8 stock / 67 buy), [purchase CSV](hardware/e73-hhkb-corner/mainboard-purchase.csv), optional 7-part bare C5 BOM, M01–M21 mechanical hardware, consumables, and shared tools |
+| **[PCB, Stencil, CNC & 3D Printing Ordering](docs/purchasing/pcb-and-mechanical-ordering.md)** | JLCPCB ordinary 4-layer settings, 0.12 mm Top+Bottom stencil settings, 304 stainless plate & brass standoffs, and the M05 relieved-trial SLA upload list |
+| **[Protected 1S Battery Pack RFQ](docs/purchasing/battery-pack-rfq.md)** | `YETI60-BAT-1600-1S` (`≤85 × 43 × 4.8 mm`) supplier drawing, 4.16–4.23 V / 500 mA ratings, independent 15–43 °C cutoff, separate 10k NTC, and SH3 lead lengths |
 
-The mainboard uses ordinary 4-layer FR-4, nominal 1.6 mm, mechanical through vias and both-side tenting. No HDI, filled/capped vias or daughterboard redesign is required. The current review CAM archive is indexed in the delivery folder. It is not a released factory order.
+---
 
-E73 has five connected bottom lands: soldering only the module edges is insufficient. Both paste sides, staged inspection and a suitable reflow process are required. A shell is not required to begin current-limited power, USB enumeration, SWD, raw sensing or BLE bench tests; the completed NiZ/plate mechanism is needed for meaningful 60-key calibration. Actual charging temperatures, USB data, BLE range, EC interference and resin/adhesive fit remain prototype tests.
+## 2. Installation, Assembly & Calibration Guides
 
-The earlier E73 guide, PCB animation, renders and corresponding audits are available in the [historical engineering records](https://github.com/wZuck/YETI60/blob/55e544c34cd60b2066ff665839c5c3e544cc7021/docs/audit/README.md). Raytac has its own [build entry](variants/raytac/BUILD.md).
+Follow these step-by-step operational guides once bare boards, components, and mechanical samples arrive.
+
+| Stage | Guide |
+|---|---|
+| **Overview & Views** | **[Installation Roadmap & 3D Assembly Views](docs/installation/README.md)** — Assembled, exploded, interior harness, case-underside, and PCB-underside views |
+| **Stage 1: Soldering** | **[Bare-PCB Reflow & Bench Bring-Up](docs/installation/01-pcb-soldering.md)** · [12-Step Illustrated Guide](docs/assembly/e73-corner/soldering.md) ([Web HTML](docs/assembly/e73-corner/soldering.html)) — Two-sided paste rules (`B.Paste` back + `F.Paste` `U1`), hidden thermal lands, and current-limited 5 V checks |
+| **Stage 2: Firmware** | **[SWD Flashing, 60-Key Calibration & BLE Usage](docs/installation/02-firmware-and-calibration.md)** — `J3` pogo pinout, `calibrator.hex` initial flash, 60-key USB serial capture, settings-preserving `normal.hex` update, and BLE profile recovery |
+| **Stage 3: Case & Harness** | **[M05 Shell Prep, Inserts & 9-Wire Harness](docs/installation/03-case-and-harness.md)** · [16 Retainers & 17 Films Reference](docs/installation/retainers.md) — SLA bore finishing, cold-bonded inserts, carrier trimming, wire crimping/winding, and inert battery gauge fit |
+| **Stage 4: Switch Stack** | **[Plate Coupon, NiZ Switches, Stabilizers & Gaskets](docs/installation/04-switches-and-plate.md)** — 1U/2.25U/6U coupon check, GMK plate stabilizers + `95.25 mm` 6U wire, 60 NiZ domes/springs, 28 standoffs (`H26` omitted), and `2.0 / 1.2 mm` gaskets |
+| **Stage 5: Service** | **[Access Covers, Service Tools & Safe Disassembly](docs/installation/05-service-and-disassembly.md)** · [Parallel-Jaw Tool](docs/installation/service-tool.md) · [Parking Supports](docs/installation/parking-support.md) — `J2`/`J4` unmating and 25 mm vertical deck lift |
+
+---
+
+## 3. Development, Engineering & Validation Guides
+
+Use these guides to inspect or modify KiCad/CAD/firmware sources, understand engineering calculations, or record physical first-article test data.
+
+| Area | Guide |
+|---|---|
+| **Architecture & Build** | **[Developer & Engineering Guide](docs/development/README.md)** · [KiCad Project & Revision Check](docs/development/project-files.md) · [Offline Bundle Guide](docs/development/delivery-guide.md) · [Firmware Core & Target](firmware/README.md) · [Mechanical CAD Overview](mechanical/README.md) |
+| **Design Reviews** | [CORNER-07 Placement & Routing Review](docs/development/corner-review.md) · [Power Budget, Charging & PCB Process](docs/development/power-and-process.md) · [Drill, Mask & Stencil Apertures](docs/development/aperture-review.md) · [9-Wire Routing Study](docs/development/harness-study.md) · [Closed-Case Service Study](docs/development/case-service-study.md) |
+| **First-Article Validation** | **[12-Stage First-Article Checklist & Key Matrix](docs/development/first-article-checklist.md)** · [Open-Bench Power, NTC Simulator & Inrush](docs/development/bench-power-test.md) · [12 Mb/s USB Signal Test](docs/development/usb-signal-test.md) · [2–3 m BLE Range & Window-Plate Trial](docs/development/ble-range-test.md) |

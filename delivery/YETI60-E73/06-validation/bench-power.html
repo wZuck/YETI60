@@ -1,168 +1,124 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 bench power and charging</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="bench-power.zh-CN.html">Chinese</a></p>
-<h1 id="corner-07-bench-power-and-charging">CORNER-07 bench power and charging</h1>
-<p>Use the CORNER-07 mainboard, existing C5 JSH daughterboard, and the J4-to-C5 harness and J5-to-J1 bridge from the <a href="../02-mechanical/service-case-m05/print-guide.html">M05 build</a>. These tests can begin with the PCB on insulating supports, before printing the shell. Keep a real pack disconnected. Use the staged soldering checks and SWD install first. An operable and calibrated NiZ stack is needed for the typing tests. <a href="../04-assembly/soldering.html">Soldering and first power</a> · <a href="../05-firmware/installation.html">Firmware installation</a></p>
-<h2 id="instruments-and-connections">Instruments and connections</h2>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 Open-Bench Power, NTC Simulator &amp; USB Inrush Test</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="bench-power.zh-CN.html">Chinese</a></p>
+<h1 id="corner-07-open-bench-power-ntc-simulator-usb-inrush-test">CORNER-07 Open-Bench Power, NTC Simulator &amp; USB Inrush Test</h1>
+<p>Run this protocol on insulating bench supports <strong>before</strong> connecting a real lithium battery pack or closing the case. Complete <a href="../04-assembly/pcb-bringup.html">Stage 1: Soldering</a> and <a href="../05-firmware/installation.html">Stage 2: SWD Flashing</a> first; an assembled and calibrated NiZ switch stack is needed for concurrent HID typing checks.</p>
+<hr />
+<h2 id="1-test-setup-safety-precautions">1. Test Setup &amp; Safety Precautions</h2>
 <ol>
-<li>Inspect J4 pins 1–4 to C5 pin-for-pin and the two-wire bridge J5.1 → J1.1, J5.2 → J1.4. J1.2 and J1.3 in this bridge are empty. Verify the isolated cables with a meter before mating.</li>
-<li>After the current-limited, no-host first-power check, physically disconnect that bench supply. Use one data-capable USB host connection through C5, with an inline current logger that passes data. Measure total host input current upstream of C5 so the separate MCU VBUS branch and daughterboard are included.</li>
-<li>At J2, use a current-limited battery simulator that can <strong>sink charge current and source system current</strong>. Use its battery emulation mode at a mid-charge setting around 3.7 V, with suitable current limits and stable source/sink crossover. Check with power off: J2.1 is simulator positive, J2.2 return, J2.3 the simulator's NTC fixture, referenced to J2.2. Confirm latch orientation and continuity from the mated plug before applying power. A nominal 10 kΩ thermistor-network setting is for the simulator test only. The solder map shows PCB pads, so use the mated orientation for the plug.</li>
-<li>Secure probes with power off. Use a floating meter or differential instrumentation for each specified pad pair and for F1 voltage drop. A common-ground scope must use one circuit ground connection. Measure charge current in series with the simulator lead or from the simulator's signed readout, with positive current into the simulator.</li>
+<li>Continuity-test the <code>C5 ↔ J4</code> 4-wire USB cable (<code>1–4</code> direct) and <code>J5 ↔ J1</code> 2-wire bridge (<code>J5.1 → J1.1</code>, <code>J5.2 → J1.4</code>; <code>J1.2</code>/<code>J1.3</code> empty) before mating.</li>
+<li>Physically disconnect any external <code>5 V</code> bench supply before plugging <code>C5</code> into a USB data host through an inline USB data-passing power analyzer/ammeter (measuring <strong>upstream of C5</strong> so daughterboard and <code>U1</code> <code>VBUS</code> currents are included).</li>
+<li>Connect a bipolar source/sink battery simulator (e.g., SMU set to <strong><code>3.70 V</code></strong> with <strong><code>±0.50 A</code></strong> current compliance) to <code>J2</code> via the dedicated simulator lead below.</li>
 </ol>
 <h3 id="j2-simulator-lead-and-temperature-input-test">J2 simulator lead and temperature input test</h3>
-<p>Make a dedicated bench lead with <strong>one SHR-03V-S housing</strong>, <strong>three SSH-003T-P0.2-H contacts</strong> and three AWG28 stranded wires. Label both ends and verify each wire to the mated J2 pins before powering the board. The simulator connects only to pin 1 (BAT+) and pin 2 (GND). Connect the selector common to pin 3 (BAT_NTC). Connect one resistor between each switch position and pin 2. The native board connects BAT_NTC directly to U5 pin 1 (TS).</p>
-<p>Use a lab battery simulator or an SMU in fixed-voltage mode that can both source and sink at <strong>3.70 V</strong>. Start with <strong>0.50 A</strong> current limits in both directions for this CORNER-07 test. The published maximum programmed charge current is 445.63 mA, so 0.50 A covers that current and corresponds to 1.85 W at 3.70 V. Check the limits and sign convention before attaching the board. For example, a Keithley 2450 supports bipolar current limiting and source/sink operation on its 20 V and 1 A ranges. A fixture with this capability can be shared across builds. <a href="https://www.tek.com/en/sitewide-content/datasheets/m/o/d/model-2450-touchscreen-source-measure-unit-smu-instrument">Keithley 2450 limits</a></p>
-<p>For the selector, use one break-before-make SP3T switch and <strong>one each 2.2 kΩ, 10 kΩ and 33 kΩ resistor, ±1%, at least 0.125 W</strong>. Label the three positions. Use this lead with the simulator and no cell. Start at Normal with USB configured and positive BAT current, then test each fault and return to Normal while logging TS and signed BAT current.</p>
+<p>Build one reusable test lead using <strong><code>1 × SHR-03V-S</code></strong>, <strong><code>3 × SSH-003T-P0.2-H</code></strong>, 3× 28 AWG wires, a <strong>break-before-make SP3T switch</strong>, and <strong><code>2.2 kΩ</code>, <code>10 kΩ</code>, and <code>33 kΩ</code> (<code>±1%</code>, <code>≥0.125 W</code>)</strong> resistors wired between <code>J2.3</code> (<code>BAT_NTC</code> → <code>U5.1 TS</code>) and <code>J2.2</code> (<code>GND</code>), with the simulator connected across <code>J2.1</code> (<code>BAT+</code>) and <code>J2.2</code> (<code>GND</code>):</p>
 <table>
 <thead>
 <tr>
-<th>Position</th>
-<th style="text-align:right">Resistor between J2.3 and J2.2</th>
-<th style="text-align:right">Calculated TS voltage range</th>
-<th>Expected charge result</th>
+<th>Switch Position</th>
+<th style="text-align:right">Resistor (<code>J2.3 ↔ J2.2</code>)</th>
+<th style="text-align:right">Calculated <code>V_TS</code> (<code>72–78 µA</code> TI Bias)</th>
+<th>Expected BQ24074 Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Hot</td>
-<td style="text-align:right">2.2 kΩ</td>
-<td style="text-align:right">0.157–0.173 V</td>
-<td>Below the 0.270 V minimum hot trip. Sustained positive BAT current stops</td>
+<td><strong>Hot fault</strong></td>
+<td style="text-align:right"><code>2.2 kΩ ±1%</code></td>
+<td style="text-align:right"><code>0.157–0.173 V</code> (<code>&lt; 0.270 V</code> min hot trip)</td>
+<td>Positive charge current into simulator <strong>stops</strong></td>
 </tr>
 <tr>
-<td>Normal</td>
-<td style="text-align:right">10 kΩ</td>
-<td style="text-align:right">0.713–0.788 V</td>
-<td>Inside the valid window, including recovery hysteresis. Charging resumes</td>
+<td><strong>Normal</strong></td>
+<td style="text-align:right"><code>10 kΩ ±1%</code></td>
+<td style="text-align:right"><code>0.713–0.788 V</code> (valid window incl. hysteresis)</td>
+<td>Normal CC charging <strong>resumes</strong></td>
 </tr>
 <tr>
-<td>Cold</td>
-<td style="text-align:right">33 kΩ</td>
-<td style="text-align:right">2.352–2.600 V</td>
-<td>Above the 2.200 V maximum cold trip. Sustained positive BAT current stops</td>
+<td><strong>Cold fault</strong></td>
+<td style="text-align:right"><code>33 kΩ ±1%</code></td>
+<td style="text-align:right"><code>2.352–2.600 V</code> (<code>&gt; 2.200 V</code> max cold trip)</td>
+<td>Positive charge current into simulator <strong>stops</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Calculate <code>VTS = INTC × R</code> using TI's <strong>72–78 µA</strong> bias and both ±1% resistor extremes. Compare measured TS with the trip direction and verify BAT current at each stable setting. These three resistor positions exercise the mainboard's TS input. The pack's independent protection has a separate evidence requirement. <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">TI electrical characteristics and §9.3.6</a> · <a href="../03-bom/battery-requirements.html">Pack acceptance</a></p>
-<h2 id="probe-points-on-the-back-of-the-mainboard">Probe points on the back of the mainboard</h2>
+<p><em>(Note: This verifies mainboard <code>U5</code> TS sensing; the custom pack's independent PCM thermal cutoff is verified separately per the <a href="../03-bom/battery-requirements.html">Battery Pack RFQ</a>.)</em></p>
+<hr />
+<h2 id="2-backside-solder-pad-probe-map">2. Backside Solder-Pad Probe Map</h2>
 <p><img src="bench-probe-map.png" alt="CORNER-07 solder-side pads for the bench tests" /></p>
-<p>The dots mark solder-pad centers from KiCad. Grey denotes ground. Use the exposed end of an installed pad or a breakout where the connector blocks access. Use the component's matching ground in the table. <a href="bench-power-plan.json">PCB-bound coordinates and nets</a></p>
+<p>Exact KiCad coordinates are in <a href="bench-power-plan.json"><code>bench-power-plan.json</code></a>. Use differential probes or a single shared ground reference:</p>
 <table>
 <thead>
 <tr>
-<th>Measurement</th>
-<th>Positive and reference points</th>
+<th>Signal / Drop</th>
+<th>Positive → Reference Pad Pair</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>USB at the jack</td>
-<td>Log the voltage and current at the <strong>C5 input</strong> with a data-capable fixture</td>
+<td><strong>Upstream USB input</strong></td>
+<td>Voltage &amp; total current logged upstream of <strong><code>C5</code> USB-C jack</strong></td>
 </tr>
 <tr>
-<td>C5 cable arrival</td>
-<td>J4.1 relative to J4.4</td>
+<td><strong>Internal cable drops</strong></td>
+<td><code>J4.1 → J4.4</code> (USB arrival), <code>J5.1 → J5.2</code> (bridge send), <code>J1.1 → J1.4</code> (bridge receive), <code>F1.2 → F1.1</code> (fuse drop)</td>
 </tr>
 <tr>
-<td>Send and receive at the power bridge</td>
-<td>J5.1 relative to J5.2, then J1.1 relative to J1.4</td>
+<td><strong>BQ24074 <code>IN</code> / <code>BAT</code> / <code>OUT</code></strong></td>
+<td><code>C40.1 → C40.2</code> / <code>C41.1 → C41.2</code> / <code>C42.1 → C42.2</code></td>
 </tr>
 <tr>
-<td>F1 drop</td>
-<td>F1.2 upstream relative to F1.1 downstream</td>
+<td><strong>Regulated <code>+3.3V</code> &amp; <code>U1 VBUS</code></strong></td>
+<td><code>C45.1 → C45.2</code> (<code>+3.3V</code>) and <code>C32.1 → C32.2</code> (<code>U1.27</code> <code>VBUS</code> proxy; must stay <code>4.35–5.50 V</code>)</td>
 </tr>
 <tr>
-<td>Charger IN, BAT, OUT</td>
-<td>C40.1 → C40.2, C41.1 → C41.2, C42.1 → C42.2, respectively</td>
-</tr>
-<tr>
-<td>Regulated rail</td>
-<td>C45.1 → C45.2</td>
-</tr>
-<tr>
-<td>Module VBUS</td>
-<td>C32.1 → C32.2 beside U1. This is a local proxy. Resolve borderline readings at U1.27 relative to U1's local ground with suitable instrumentation</td>
-</tr>
-<tr>
-<td>Charger control</td>
-<td>R42.1 EN1, R43.1 EN2, R44.1 CE, each relative to its own pad 2</td>
-</tr>
-<tr>
-<td>Thermistor signal</td>
-<td>J2.3 relative to J2.2 at the breakout</td>
+<td><strong>Charger logic &amp; NTC</strong></td>
+<td><code>R42.1 → R42.2</code> (<code>EN1</code>), <code>R43.1 → R43.2</code> (<code>EN2</code>), <code>R44.1 → R44.2</code> (<code>/CE</code>), and <code>J2.3 → J2.2</code> (<code>TS</code>)</td>
 </tr>
 </tbody>
 </table>
-<h2 id="test-in-order">Test in order</h2>
-<p>Record both minimum transient voltage and steady voltage where relevant. Start with the simulator and valid NTC setting. Record the host, cable, ambient temperature, configured image and recorded current resolution. TI input limits are for the charger IC. Evaluate total current at the host as well. <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">TI electrical and logic limits, §8.5</a> · <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/power.html">Nordic USB operating conditions</a></p>
-<p>For the total-current check, use a data-capable connection at 5.0 V loaded at C5 first. Set the simulator above the precharge threshold and below the constant-voltage region, then confirm that battery current is positive. Test both firmware builds in their normal activity, including HID polling or calibration sampling. Measure upstream of the C5 daughterboard. Add the instrument's stated current uncertainty to the maximum steady reading when comparing with the 100 mA preconfiguration and 500 mA configured limits. Measure hot-plug inrush separately with a current probe or an appropriate USB test fixture and retain the trace. Run the reduced-VBUS test separately so foldback does not hide a high-current operating point. <a href="power-process.html">Host-current budget</a> · <a href="https://www.usb.org/sites/default/files/USB-IFTestProc1_3.pdf">USB-IF attach test, §B.4</a></p>
+<hr />
+<h2 id="3-ordered-state-transition-test-matrix">3. Ordered State-Transition Test Matrix</h2>
 <table>
 <thead>
 <tr>
-<th>State</th>
-<th>What to verify</th>
+<th>Test State</th>
+<th>Expected <code>EN1 / EN2 / CE</code> &amp; Pass Condition</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>SW100 on, USB attached before host configuration</td>
-<td>Capture enumeration with USB and control signal timestamps. Once firmware initializes, expect EN1/EN2/CE = 0/0/1 and no sustained charging. Check that steady pre-configuration host current stays within 100 mA. Capture the uninitialized interval separately because all three control lines have hardware pull-downs</td>
+<td><strong>1. <code>SW100</code> ON, pre-configuration</strong></td>
+<td><code>0 / 0 / 1</code> once firmware boots: charging disabled, steady upstream USB current (+ meter uncertainty) <strong><code>≤ 100 mA</code></strong></td>
 </tr>
 <tr>
-<td>Host configured</td>
-<td>Expect 1/0/0, valid USB HID, and positive battery current at the mid-charge simulator setting with valid TS. Total steady host draw must stay within the 500 mA descriptor. The charger IC's input cap is 450–500 mA across its tolerance. Check C32 and the actual U1 VBUS when required against 4.35–5.50 V while USB runs</td>
+<td><strong>2. Host configured (<code>USB500</code>)</strong></td>
+<td><code>1 / 0 / 0</code>: valid USB HID reports + positive <code>BAT</code> charge current (<code>357–446 mA</code>), total upstream draw <strong><code>≤ 500 mA</code></strong>, <code>U1 VBUS</code> within <code>4.35–5.50 V</code></td>
 </tr>
 <tr>
-<td>Reduced available VBUS</td>
-<td>Use a USB test fixture with an isolated, adjustable downstream VBUS and data passed to the host. Record loaded C5 input, C40 IN, C32/U1 and current. Verify charge-current foldback without resets, USB link loss or HID errors inside the declared operating range. Stop and record any drop below the USB operating window</td>
+<td><strong>3. Weak <code>VBUS</code> foldback</strong></td>
+<td>Lower downstream fixture <code>VBUS</code> toward <code>4.75 V</code>: BQ24074 folds back charge current smoothly with zero MCU resets or dropped USB HID packets</td>
 </tr>
 <tr>
-<td>Host suspend and resume</td>
-<td>Expect 1/1/1 in suspend, no sustained battery charging, and low USB input current. Record host/USB suspend current separately. Resume restores charge only with configuration in place. Reset/deconfiguration returns to the charge-disabled state</td>
+<td><strong>4. USB suspend &amp; resume</strong></td>
+<td><code>1 / 1 / 1</code> in suspend: charging off, settled total upstream current <strong><code>≤ 2.5 mA</code></strong>; resume restores <code>1 / 0 / 0</code> only when configured</td>
 </tr>
 <tr>
-<td>USB detach</td>
-<td>Verify no positive charging current. With the simulator sourcing battery current and a previously paired, calibrated normal image, check BLE typing. Reattach and check that USB takes priority</td>
+<td><strong>5. USB detach → reattach</strong></td>
+<td>Zero charge current on detach, seamless BLE HID typing powered by simulator; reattach immediately restores USB HID priority + charging</td>
 </tr>
 <tr>
-<td>SW100 off, USB present</td>
-<td>Run as a separate test. Expect 0/0/0 and USB100 autonomous charging when the simulated pack and NTC allow it. Check the 3.3 V rail is off and steady upstream USB draw stays within 100 mA. Record the mode's charging current and timer behavior</td>
+<td><strong>6. <code>SW100</code> OFF, USB attached</strong></td>
+<td><code>0 / 0 / 0</code> (via <code>R42–R44</code>): <code>+3.3V</code> rail <code>0 V</code>, autonomous <code>USB100</code> slow charging active, total upstream current <strong><code>≤ 100 mA</code></strong></td>
 </tr>
 <tr>
-<td>NTC abnormal and recovery</td>
-<td>Use the simulator's resistance fixture to drive the TS measurement outside each applicable TI threshold, then restore the valid value. Verify charge stops and resumes using BAT current. The CHG signal can remain asserted during temperature suspension. Run the separate pack protection test only with a supplier-approved procedure</td>
+<td><strong>7. NTC <code>Hot</code> / <code>Cold</code> / <code>Normal</code></strong></td>
+<td>Cycle SP3T <code>10k → 2.2k → 10k → 33k → 10k</code>: positive <code>BAT</code> current halts on both faults and resumes cleanly at <code>10k</code></td>
 </tr>
 </tbody>
 </table>
-<p>A simulator can exercise CC/CV controls and fault transitions. A fixed 3.7 V setting alone cannot demonstrate taper, termination or charge time. For a real pack, first obtain signed electrical and thermal limits, verify the independent protector, and record CC, CV, termination and temperatures in both charging modes according to the <a href="../03-bom/battery-requirements.html">pack specification</a>. TI specifies 4.16–4.23 V CV regulation and conditional termination. Leave the safety timer enabled. <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">TI charge cycle and temperature monitoring, §§9.3.5–9.3.6</a></p>
-<h3 id="attach-inrush-and-suspend-current">Attach inrush and suspend current</h3>
-<p>For the USB 2.0 attach screen, measure upstream of C5 with the planned cable and the USB test fixture. Keep the link unconfigured during this capture so configured charging stays outside the trace. Repeat with SW100 on and off, using the battery simulator and the valid NTC setting. Capture from VBUS/GND contact through at least <strong>100 ms after the first pulse</strong> at <strong>1 MS/s or faster</strong>. If there is no pulse, capture at least 100 ms after contact. Record the physical contact as time zero, keep the pretrigger samples, and capture each current pulse and its return to baseline without clipping or decimating the trace. <a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Electrical">USB-IF inrush analysis</a></p>
-<p>Export current in amperes and time in seconds with columns named <code>time_s,current_a</code>. Run the <a href="check-usb-inrush.py">offline inrush checker</a> with the CSV and the current probe's absolute uncertainty in mA. For example, from the delivery folder:</p>
-<pre><code class="language-sh">python3 06-validation/check-usb-inrush.py attach.csv --current-uncertainty-ma 2
+<hr />
+<h2 id="4-hot-plug-attach-inrush-500-µc-check">4. Hot-Plug Attach Inrush (<code>≤ 50.0 µC</code>) Check</h2>
+<p>Capture upstream <code>C5</code> current from physical <code>VBUS</code>/<code>GND</code> contact through <code>≥ 100 ms</code> after the first pulse at <strong><code>≥ 1 MS/s</code></strong> (unconfigured link, tested with <code>SW100</code> ON and OFF), export <code>time_s,current_a</code> CSV, and run <a href="check-usb-inrush.py"><code>scripts/check_e73_usb_inrush.py</code></a> (<code>06-validation/check-usb-inrush.py</code> in the delivery folder):</p>
+<pre><code class="language-sh">python3 scripts/check_e73_usb_inrush.py attach.csv --current-uncertainty-ma 2
 </code></pre>
-<p>The example uses a 2 mA probe allowance. Substitute the actual value. The script integrates the current above <strong>100 mA</strong> using linear interpolation and separates pulses after <strong>100 µs</strong> continuously below that level. The worst region is screened against <strong>50.0 µC</strong>. Preserve the CSV, result and fixture details for each run. Use USBET and the specified test fixture for formal USB compliance. <a href="https://www.usb.org/sites/default/files/USB-IFTestProc1_3.pdf">USB-IF low/full-speed procedure, §B.4</a> · <a href="https://www.usb.org/document-library/usbet20">USBET20</a></p>
-<p>Suspend is a separate test after enumeration. Once the host reports suspend and the current has settled, compare total upstream current plus meter uncertainty with <strong>2.5 mA</strong>. Capture suspend and resume transients separately. <a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Electrical">USB-IF suspend current change</a></p>
-<h3 id="record-for-each-unit">Record for each unit</h3>
-<table>
-<thead>
-<tr>
-<th>State and time</th>
-<th>C5 V / mA</th>
-<th>U5 IN / OUT / BAT V</th>
-<th>U1 VBUS min</th>
-<th>EN1 / EN2 / CE</th>
-<th>Signed BAT mA, temperature and HID result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>Mark any uninstrumented state unmeasured. The <a href="power-process.html">M05 headroom model</a> helps interpret the voltage loss. Use the <a href="first-article.html">first-article record</a> for the final disposition.</p>
+<p>The checker integrates charge above <code>100 mA</code> (splitting pulses separated by <code>&gt; 100 µs</code> below <code>100 mA</code>) against the <strong><code>50.0 µC</code></strong> USB-IF limit (<a href="https://www.usb.org/sites/default/files/USB-IFTestProc1_3.pdf">USB-IF §B.4</a>). Record all readings in the <a href="first-article.html">First-Article Checklist</a>.</p>
 </main></html>

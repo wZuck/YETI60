@@ -1,10 +1,14 @@
 English | [Chinese](README.zh-CN.md)
 
-# YETI60 first-article checks
+# YETI60 First-Article Testing & Validation Index
 
-- **E73 CORNER-07** · [First-article sequence](e73-first-article.md) · [Bench power, charging and probe map](e73-bench-power.md) · [Firmware and 60-key calibration](e73-corner-firmware.md) · [USB signal checks](e73-usb-signal.md) · [Bluetooth range and sensing interference](e73-ble-first-article.md)
-- **Raytac SH3** · [Case-free bench and battery checks](../../variants/raytac/OPEN-BENCH.md) · [First-article files and manufacturing checks](../../variants/raytac/hardware/usb-short-route/FIRST-ARTICLE.md)
+First-article physical validation protocols and engineering test specs are organized by variant:
 
-Both versions need a physical test that types over USB while the same host connection charges the battery. After unplugging, test the active Bluetooth profile. Follow the variant's procedure for charging with a simulator, physical key calibration and closed-case rechecks.
-
-The [previous test plan and measurements template](https://github.com/wZuck/YETI60/blob/55e544c34cd60b2066ff665839c5c3e544cc7021/docs/testing/README.md) are available with the old board revision.
+- **E73 CORNER-07 (Primary Root Design)**:
+  - **[12-Stage First-Article Sign-Off & 60-Key Matrix](../development/first-article-checklist.md)**
+  - **[Open-Bench Power, NTC Simulator & USB Inrush Test](../development/bench-power-test.md)**
+  - **[12 Mb/s USB Full-Speed Signal Test](../development/usb-signal-test.md)**
+  - **[2–3 m BLE Range & Antenna-Window Plate Trial](../development/ble-range-test.md)**
+  - **[Guarded Per-Key `6σ` Calibration Algorithm](calibration.md)** · [Hands-On Flashing & Calibration Guide](../installation/02-firmware-and-calibration.md)
+- **Raytac MDBT50Q-1MV2 (`variants/raytac/`)**:
+  - **[Raytac Testing Index](../../variants/raytac/docs/testing/README.md)** · [Open-Bench B0–B7 Checks](../../variants/raytac/OPEN-BENCH.md)

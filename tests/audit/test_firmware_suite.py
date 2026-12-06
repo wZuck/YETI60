@@ -4,11 +4,12 @@ import json,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts'))
 from check_yeti60_firmware_suite import REPORTS,verify_reports,sha
+SUITE_DIR=ROOT/'docs/audit' if (ROOT/'docs/audit/yeti60-target-build.json').is_file() else ROOT/'hardware/e73-hhkb-corner/firmware'
 class Evidence(unittest.TestCase):
     def setUp(self):
-        read=lambda n:json.loads((ROOT/'docs/audit'/(n+'.json')).read_text())
+        read=lambda n:json.loads((SUITE_DIR/(n+'.json')).read_text())
         self.reports={n:read(n) for n in REPORTS};self.build=read('yeti60-target-build');self.target=read('yeti60-target-check')
-        self.digest=sha(ROOT/'docs/audit/yeti60-target-build.json')
+        self.digest=sha(SUITE_DIR/'yeti60-target-build.json')
     def check(self):return verify_reports(self.reports,self.build,self.digest,self.target)
     def test_current_evidence(self):self.assertEqual(self.check()['status'],'passed')
     def test_different_module_configuration(self):

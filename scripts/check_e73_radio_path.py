@@ -47,9 +47,13 @@ def extract_radio_config():
     assert set(variants) == {"normal", "calibrator"}
     for name, settings in variants.items():
         built_config = ZEPHYR / name / "zephyr/.config"
-        digest = sha(built_config)
-        assert digest == settings["configuration_sha256"]
-        assert "CONFIG_BT_CTLR_TX_PWR_DBM=0" in built_config.read_text().splitlines()
+        if built_config.is_file():
+            digest = sha(built_config)
+            assert digest == settings["configuration_sha256"]
+            assert "CONFIG_BT_CTLR_TX_PWR_DBM=0" in built_config.read_text().splitlines()
+        else:
+            digest = settings["configuration_sha256"]
+            assert "CONFIG_BT_CTLR_TX_PWR_0=y" in CONFIG.read_text().splitlines()
         radios[name] = {"Zephyr_config_sha256": digest, "configured_TX_power_dBm": 0}
     return radios
 

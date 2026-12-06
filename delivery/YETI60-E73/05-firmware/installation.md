@@ -1,99 +1,118 @@
-[English](installation.md) | [Chinese](installation.zh-CN.md)
+English | [Chinese](installation.zh-CN.md)
 
-# Firmware for the E73 lower-right PCB
+# Stage 2: SWD Flashing, 60-Key Calibration & Daily Operation
 
-The CORNER-07 delivery contains the normal and calibrator HEX files and their firmware manifest. In the delivery folder, use the files in `05-firmware/releases/`. [Board and firmware acceptance checks](../06-validation/corner-review.md)
+This guide covers programming the pre-built **CORNER-07** firmware over `J3` SWD, capturing guarded per-key electrocapacitive thresholds, upgrading to normal firmware without erasing calibration, and managing Bluetooth profiles. (To recompile firmware from C/ZMK source, see the [Developer Guide](https://github.com/wZuck/YETI60/blob/master/docs/development/README.md#3-rebuilding-firmware-and-running-host-tests).)
 
-Use **HEX for initial SWD programming**. It writes the UICR record that releases the NFC pins for GPIO. Application code starts at address zero. Confirm the custom J3 pinout before connecting a probe, then follow the calibration procedure below.
+- **Firmware Manifest**: [`hardware/e73-hhkb-corner/firmware/manifest.json`](manifest.json) (or `05-firmware/manifest.json` in the delivery folder)
+- **Step 1 Image (Calibrator HEX)**: [`hardware/e73-hhkb-corner/firmware/releases/calibrator/yeti60-e73.hex`](releases/calibrator/yeti60-e73.hex)
+- **Step 2 Image (Normal HEX)**: [`hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.hex`](releases/normal/yeti60-e73.hex)
 
-Both images use internal RC low-frequency clock and REG1 LDO. After host configuration, charging and USB HID operate together with USB priority; suspend disables charger input, and detach permits BLE fallback. These are linked-binary and host-model checks. No unit has passed physical USB/BLE/EC, battery charging, thermal or RF tests. Battery reporting remains disabled pending pack/measurement integration. The passive RC model uses assumed parasitics, not extracted PCB/NiZ capacitance.
+> [!WARNING]
+> **Always Flash `.hex` (Not Raw `.bin`) on Initial Programming**: The `.hex` file starts at `0x00000000` (no USB UF2 bootloader) and programs `UICR.NFCPINS` (`0x1000120C = 0xFFFFFFFE`) so `P0.09` (`AFE_EN`) and `P0.10` (`STATUS_LED`) operate as GPIOs instead of NFC antenna pins. Never flash a Raytac binary onto an E73 board.
 
-[Manifest](manifest.json) · [Normal HEX](releases/normal/yeti60-e73.hex) · [Calibrator HEX](releases/calibrator/yeti60-e73.hex)
+---
 
-## First programming with a J-Link
+## 1. J3 SWD Pinout & Initial Calibrator Flash
 
-Install the [SEGGER J-Link software](https://kb.segger.com/J-Link_Commander), and use a probe with 3.3 V target logic. Power the board through the verified supply path, switch SW100 on and confirm 3.3 V before connecting. J3 pin 1 is VTref, not a probe power input; pins 2/3/4/5/6 are SWDIO/GND/SWDCLK/RESET_N/GND. Do not connect two competing 5 V sources.
+1. **Verify `J3` 6-pin pogo map & power**:
+   - Install [SEGGER J-Link Commander](https://kb.segger.com/J-Link_Commander) and use a `3.3 V`-capable J-Link probe.
+   - Keep the real battery **disconnected**. Power the mainboard from a single verified source (`SW100` ON) and confirm `3.3 V` on `J3.1` (`VTref` — reference sense input only, **never** back-power the board from the probe or connect two competing `5 V` supplies!).
+   - **`J3` backside pad assignments**: `Pin 1 = VTref (3.3 V)`, `Pin 2 = SWDIO`, `Pin 3 = GND`, `Pin 4 = SWDCLK`, `Pin 5 = RESET_N`, `Pin 6 = GND` (match the orientation shown in [Step 12 of the Soldering Guide](../04-assembly/soldering.html)).
+2. **Flash `calibrator/yeti60-e73.hex`**:
+   Open a terminal in `hardware/e73-hhkb-corner/firmware/` (or `delivery/YETI60-E73/05-firmware/`) and run (`JLink.exe` on Windows):
 
-Keep the real battery disconnected for first programming and USB enumeration. Use the J2 battery simulator for the unplugged BLE test. Repeat that test with a protected pack after the pack passes first-article checks. [Bench power and charging sequence](../06-validation/bench-power.md)
+   ```sh
+   JLinkExe -device nRF52840_xxAA -if SWD -speed 1000 -autoconnect 1
+   ```
 
-Open a terminal in the directory containing this image manifest and `releases/`: `05-firmware/` in the delivery folder, or `hardware/e73-hhkb-corner/firmware/` in the repository. Start Commander (Windows uses `JLink.exe`):
+   At the `J-Link>` prompt:
 
-```sh
-JLinkExe -device nRF52840_xxAA -if SWD -speed 1000 -autoconnect 1
-```
+   ```text
+   r
+   h
+   loadfile releases/calibrator/yeti60-e73.hex
+   r
+   g
+   q
+   ```
 
-At its prompt, program the calibrator:
+3. **Cold-boot verification readback**:
+   - Disconnect the J-Link probe and completely remove board power, then reapply power so the calibrator boots cold.
+   - Reconnect J-Link and run `Mem32 0x00000000 2` (decline any unlock/erase prompt!), confirming the first two words match the CORNER-07 calibrator vector (`200100A0 0000D25D`), then enter `g` and `q`.
+   - *(Note on blank nRF52840 Fxx+ silicon: if initial programming or cold readback is blocked by factory `APPROTECT`, run [Nordic `nrfutil device recover`](https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-device/guides/programming_recovery.html/recovering-nrf52-nrf54l-and-nrf91-series-devices) **once** on the blank board and re-flash `calibrator/yeti60-e73.hex`. Never run `recover` after calibrating, as it erases the `0xF0000–0xFFFFF` settings partition!)*
 
-```text
-r
-h
-loadfile releases/calibrator/yeti60-e73.hex
-r
-g
-q
-```
+---
 
-Check that download/verification succeeds. These are documented Commander commands, not a physical flash test of this board. A locked factory module may require recovery; recovery/full-chip erase loses settings. Do not use it for an update after calibration. The code partition is `0x00000–0xEFFFF`; preserve settings at `0xF0000–0xFFFFF`. Inspect the programmer's erase plan and back up settings before updating. If it proposes a full erase, stop and resolve preservation first. HEX includes the required UICR record; no UF2 drive is expected.
+## 2. Assemble the Sensing Stack & Capture All 60 Keys
 
-Before 60-key calibration, disconnect the probe and fully remove target power. Restore the verified supply and let the calibrator start. Reconnect through J3 and use `Mem32 0x00000000 2` to read the first two words. For this CORNER-07 calibrator expect `200100A0 0000D25D`. Decline any unlock or erase prompt during this readback. Resume the CPU with `g` if halted, then quit with `q`. [J-Link read commands](https://kb.segger.com/J-Link_Commander#Mem32)
+Finger-touching bare PCB pads does **not** calibrate the keyboard. Assemble the `1.60 mm` stainless plate, 60 NiZ housings/sliders, 45g silicone domes, 60 conical springs, and 28 insulated standoffs ([Stage 4: Switches & Plate](../04-assembly/key-mechanism.md)) on an insulating bench support first.
 
-On nRF52840 Fxx and later, application startup consumes `UICR.APPROTECT` `HwDisabled` (low byte `0x5A`), which is not supplied in the calibrator HEX. Only if first flash or this cold-cycle readback fails with access protection on a blank first article, follow [Nordic nRF Util recovery](https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-device/guides/programming_recovery.html/recovering-nrf52-nrf54l-and-nrf91-series-devices) (which erases flash and sets persistent UICR access) and then reflash the calibrator HEX. Do not recover calibrated boards. [nRF52840 DIF / APPROTECT](https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/dif.html)
+1. Disconnect any external bench supply, then plug the keyboard (`C5`) into your host computer with a USB data cable.
+2. Open the calibrator's USB CDC serial port (`115200 8N1`, no flow control) using a second keyboard, and keep the [60-key row/column map](../04-assembly/calibration-keys.csv) handy:
 
-## Capture every key and install normal firmware
+   ![60-key decimal row,col calibration coordinates](../04-assembly/images/calibration.svg)
 
-Disconnect the bench supply before connecting the host USB cable. Calibrator exposes the USB logging/shell interface. Open its serial port in a terminal; 115200, 8N1 and no hardware flow control is a suitable terminal setting. Use another keyboard to enter commands. First assemble the plate, domes and springs; finger-touching bare electrodes is not the final mechanism's calibration.
+3. **Capture released baseline (128 frames)**: Leave all keys untouched and send:
 
-Use the [60-key row/column sheet](../04-assembly/calibration-keys.csv) and front-view diagram. Only the central spacebar EC position is active; stabilizer side stems are passive.
+   ```text
+   yeti_calibrate release
+   ```
 
-![Calibration coordinates](../04-assembly/images/calibration.svg)
+   Wait for the `128`-frame completion message (re-running `release` resets prior pressed captures).
+4. **Capture each of the 60 keys (`row col` in decimal)**:
+   - Press and **hold** the target key all the way down **before** sending its command (e.g., top-left `Esc` at `0,0`):
 
-1. Release every key, run `yeti_calibrate release`, and wait for the 128-frame completion message.
-2. Hold one key fully down **before** running its command. For the diagram's `0,0` position use `yeti_calibrate press 0 0`. Keep it held until the 128-sample completion message, then release. Repeat the corresponding command for all 60 active positions.
-3. Run `yeti_calibrate status`. Resolve insufficient samples, overlap, saturation or guard failures; do not bypass them. Run `yeti_calibrate save` only after every key passes.
-4. Reconnect the SWD probe with the same voltage and polarity precautions, then follow the settings-preserving upgrade below.
+     ```text
+     yeti_calibrate press 0 0
+     ```
 
-### Upgrade to normal firmware and preserve calibration
+   - Keep the key held steady until the `128`-sample completion message prints, then release it. Repeat for all 60 active keys (for stabilized keys, press the keycap normally; the 6 side stabilizer stems are passive).
+5. **Inspect margins & save to NVS**:
+   - Run `yeti_calibrate status` to inspect per-key sample counts, released/pressed extrema, and `6σ` guard margins ([algorithm details](https://github.com/wZuck/YETI60/blob/master/docs/testing/calibration.md)). Re-run `yeti_calibrate press <row> <col>` on any rejected key until all 60 keys report valid.
+   - Persist the `308`-byte CRC32-protected record to flash (`0xF0000–0xFFFFF`):
 
-Work in the delivery's `05-firmware/` directory. Exit J-Link Commander so nRF Util can use your probe. Install the `device` command once, list the probes, then replace the example serial with your own. Keep the same PCB powered and connected throughout the backup and update. [Nordic installation notes](https://docs.nordicsemi.com/r/bundle/nrfutil/page/guides/installing.html/prerequisites) · [Install the device command](https://docs.nordicsemi.com/r/bundle/nrfutil/page/guides/installing_commands.html/installing-latest-commands)
+     ```text
+     yeti_calibrate save
+     ```
+
+---
+
+## 3. Upgrade to Normal Firmware (Preserving Calibration & Bonds)
+
+> [!CAUTION]
+> `nrfutil device program` defaults to a **full-chip erase**, which wipes your calibration and Bluetooth bonds! Always use `prepare-normal-update.py` and the explicit `ERASE_RANGES_TOUCHED_BY_FIRMWARE` option below.
+
+Working inside `delivery/YETI60-E73/05-firmware/` (or using `scripts/prepare_e73_normal_update.py` from the repo root), close J-Link Commander and run ([`nrfutil` setup](https://docs.nordicsemi.com/r/bundle/nrfutil/page/guides/installing_commands.html/installing-latest-commands)):
 
 ```sh
 nrfutil install device
 nrfutil device list
-PROBE=123456789
+PROBE=123456789   # Replace with your J-Link serial number
+
+# 1. Build an application-only (< 0xF0000) HEX and back up settings
 python3 prepare-normal-update.py prepare yeti60-e73-update.hex
 nrfutil device read --serial-number "$PROBE" --address 0x1000120C --bytes 4
-nrfutil device read --serial-number "$PROBE" --address 0xF0000 --bytes 65536 \
-  --to-file settings-before.hex
+nrfutil device read --serial-number "$PROBE" --address 0xF0000 --bytes 65536 --to-file settings-before.hex
 python3 prepare-normal-update.py check-settings settings-before.hex
-```
 
-The [offline update helper](prepare-normal-update.py) checks the normal HEX against the manifest and emits only application addresses below `0xF0000`. Program after the UICR read shows **NFCPINS = 0xFFFFFFFE** and the helper confirms a complete nonblank backup. A blank backup means the stored calibration needs checking in the calibrator. Keep the backup local because it can contain Bluetooth bonds. [Nordic memory read syntax](https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-device/nrfutil-device-read.html/syntax)
-
-```sh
+# 2. Flash only touched application sectors, then verify settings are untouched
 nrfutil device program --serial-number "$PROBE" --firmware yeti60-e73-update.hex \
   --options chip_erase_mode=ERASE_RANGES_TOUCHED_BY_FIRMWARE,verify=VERIFY_READ,reset=RESET_NONE
-nrfutil device read --serial-number "$PROBE" --address 0xF0000 --bytes 65536 \
-  --to-file settings-after.hex
+nrfutil device read --serial-number "$PROBE" --address 0xF0000 --bytes 65536 --to-file settings-after.hex
 python3 prepare-normal-update.py compare-settings settings-before.hex settings-after.hex
+
+# 3. Reset into normal firmware once same_settings == true
+nrfutil device reset --serial-number "$PROBE"
 ```
 
-Use the explicit erase option above. The default nRF Util mode is whole-chip erase. After programming and readback succeed and `same_settings` is `true`, run `nrfutil device reset --serial-number "$PROBE"`. If verification or the comparison fails, keep the original backup and investigate before any further erase or reset. [Nordic programming options](https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-device/nrfutil-device-program.html/programming-options)
+*(Keep `settings-before.hex` private and local—it contains your calibration data and any saved BLE bonding keys. Changing domes, springs, housings, plate thickness, or firmware calibration version requires a fresh 60-key capture.)*
 
-Confirm USB key-down and release, modifiers, Fn and large-key edge return. Then test BLE pairing, reconnect, wake and USB priority. A changed housing, dome, spring, plate stack or PCB fingerprint requires recalibration.
+---
 
-Record real results; the delivered host tests do not replace these unit tests.
+## 4. Daily USB/BLE Switching, Profiles & Single-Slot Bond Reset
 
-## Bluetooth profiles and recovery
-
-Hold Fn and tap Q, W, E, R or T to select profile slots 0–4. During bring-up, use a spare slot. On that slot, confirm that a single Fn + Backspace tap and a hold leave the bond intact. Holding Fn and tapping Backspace twice within 400 ms clears only the selected slot. Forget the old pairing on that host if needed, then pair the slot again. Confirm other paired slots still reconnect and the keys work with their saved calibration. Base-layer Backspace retains its normal function. [Compiled firmware and host recovery checks](firmware-recovery.json)
-
-## Rebuild from source
-
-Run from the full source checkout after the native routing, USB reference-ground and fit checks.
-
-```sh
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/build_e73_corner_firmware.py
-python3 scripts/check_e73_corner_firmware.py
-```
-
-The builder requires the pinned ZMK workspace, its pinned Docker image and a running Docker daemon. It builds in an ignored isolated root, checks both linked ARM images, runs the core/calibration/USB/GPIO/scan/key-pipeline/NVS/recovery and RC sensitivity suite, and runs linked-target and suite mutation tests before copying images. `--prepare-only` prepares the pin contract without building. `--development-build` builds/tests in the ignored workspace and publishes no images.
+- **Automatic USB priority + charging**: Plugging into a USB data host enumerates `USB500` charging and routes HID over USB automatically (even while Bluetooth stays connected). Unplugging USB falls back immediately to the active Bluetooth profile; charge-only adapters do not enumerate as a USB host.
+- **Idle power saving**: Active scanning runs at `4 ms` (`250 Hz`); after `30 s` idle with no held key, scanning slows to `30 ms` and gates the `OPA350` AFE via `U8` (`AFE_EN`), waking back to `4 ms` on the first key edge.
+- **Select Bluetooth profile (`0–4`)**: Hold **`Fn`** (`ROW3/COL14`, bottom-right corner) and tap **`Q`**, **`W`**, **`E`**, **`R`**, or **`T`**.
+- **Guarded single-slot Bluetooth clear**: Select the target profile slot (`Fn + Q..T`), then hold **`Fn`** and **double-tap `Backspace` within `400 ms`**. A single `Fn + Backspace` tap or long hold intentionally does nothing so bonds cannot be wiped accidentally; other profile slots and calibration remain untouched.

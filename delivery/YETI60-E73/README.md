@@ -11,16 +11,17 @@ Review the mainboard as ordinary 4-layer FR-4, nominal 1.6 mm, JLC04161H-7628, E
 | Step | Entry |
 |---|---|
 | 00 | [Start here](START-HERE.md) |
-| 01 | [PCB fabrication](01-pcb/YETI60-E73-gerbers-REVIEW.zip) |
-| 02 | [M05 prototype case and harness](02-mechanical/service-case-m05/print-guide.md) |
-| 03 | [Materials and inventory](03-bom/materials.md) |
-| 04 | [Soldering and bench assembly](04-assembly/soldering.html) |
-| 05 | [Full keyboard assembly](04-assembly/assembly-views.html) |
-| 06 | [Firmware installation](05-firmware/installation.md) |
-| 07 | [Validation and limits](06-validation/corner-review.md) |
+| 01 | [BOM and inventory](03-bom/materials.md) |
+| 02 | [PCB, stencil & SLA ordering](01-pcb/ordering-and-printing.md) |
+| 03 | [PCB soldering & bring-up](04-assembly/soldering.html) |
+| 04 | [Firmware & calibration](05-firmware/installation.md) |
+| 05 | [M05 case, harness & service](02-mechanical/service-case-m05/print-guide.md) |
+| 06 | [Assembly views & switches](04-assembly/assembly-views.html) |
+| 07 | [Engineering & validation](06-validation/first-article.md) |
+| 08 | [PCB Gerber archive](01-pcb/YETI60-E73-gerbers-REVIEW.zip) |
 
 The first article uses the M05 bottom, two access covers and matched nine-wire harness. The assembly views, print checklist and wire lengths all use M05. Factory mask registration, pack verification, physical case service and USB, BLE, sensing and thermal tests remain open.
 
-[KiCad project](01-pcb/project-files.md) · [PCB and stencil order settings](01-pcb/ordering-and-printing.md) · [Two-sided stencil ZIP](01-pcb/YETI60-E73-stencils-REVIEW.zip) · [Top STL](02-mechanical/top.stl) · [Top STEP](02-mechanical/top.step) · [M05 bottom STEP](02-mechanical/service-case-m05/bottom-m05-REVIEW.step) · [Plate DXF](02-mechanical/steel-plate.dxf) · [Purchase BOM CSV](03-bom/mainboard-purchase.csv) · [First-article acceptance and key record](06-validation/first-article.md) · [Checksums](manifest.json)
+[KiCad project](01-pcb/project-files.md) · [Battery pack RFQ](03-bom/battery-requirements.md) · [Two-sided stencil ZIP](01-pcb/YETI60-E73-stencils-REVIEW.zip) · [Soldering checklist](04-assembly/pcb-bringup.md) · [NiZ switches & plate](04-assembly/key-mechanism.md) · [Service & disassembly](04-assembly/service-disassembly.md) · [Top STL](02-mechanical/top.stl) · [M05 bottom STEP](02-mechanical/service-case-m05/bottom-m05-REVIEW.step) · [Plate DXF](02-mechanical/steel-plate.dxf) · [Purchase BOM CSV](03-bom/mainboard-purchase.csv) · [CORNER-07 layout review](06-validation/corner-review.md) · [Checksums](manifest.json)
 
 [JLC capabilities](https://jlcpcb.com/capabilities/Capabilities) · [JLC stack-ups](https://jlcpcb.com/impedance)

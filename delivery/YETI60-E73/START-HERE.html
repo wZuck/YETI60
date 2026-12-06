@@ -1,110 +1,100 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YETI60 E73 — start here</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="index.html">Back to delivery index</a></header><p>English | <a href="START-HERE.zh-CN.html">Chinese</a></p>
-<h1 id="yeti60-e73-start-here">YETI60 E73 — start here</h1>
-<p>This is the handoff entry for the <strong>E73 lower-right HHKB candidate</strong>. Keep this whole folder together. The English and Chinese manuals are separate documents; filenames and part numbers identify the same physical design.</p>
-<p><strong>Engineering review.</strong> Use the CORNER-07 PCB and matching firmware. The assembly views show the M05 relieved trial with two access covers, nine conductors, 16 rigid retainers and 17 film pieces. Use the wire-length table for the bottom and front guides you print. Factory registration, pack confirmation and physical acceptance remain open.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YETI60 E73 — Consolidated Delivery Guide</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="index.html">Back to delivery index</a></header><p>English | <a href="START-HERE.zh-CN.html">Chinese</a></p>
+<h1 id="yeti60-e73-consolidated-delivery-guide">YETI60 E73 — Consolidated Delivery Guide</h1>
+<p>This is the entry guide for the self-contained <strong>E73 CORNER-07</strong> offline delivery package (<code>delivery/YETI60-E73/</code>). Keep all subdirectories together when sharing or archiving. Run <code>python3 verify.py</code> inside the unpacked folder anytime to verify SHA-256 checksums, ZIP archives, firmware identity, and local links using Python 3's standard library alone (<a href="https://github.com/wZuck/YETI60/blob/master/delivery/YETI60-E73/manifest.json"><code>manifest.json</code></a>).</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Engineering Review Snapshot (Order Release Open)</strong>: The bundled CORNER-07 PCB, two-sided <code>0.12 mm</code> stencils, M05 relieved-trial shell &amp; guide carriers, 9-wire harness table, and normal/calibrator HEX images share verified source digests. Factory CAM confirmation, custom battery pack sign-off, resin/plate sample fit, and physical first-article electrical/RF/thermal tests remain open.</p>
+</blockquote>
+<hr />
+<h2 id="1-purchasing-fabrication-01-pcb-02-mechanical-03-bom">1. Purchasing &amp; Fabrication (<code>01-pcb/</code>, <code>02-mechanical/</code>, <code>03-bom/</code>)</h2>
 <table>
 <thead>
 <tr>
 <th>Task</th>
-<th>Read / use</th>
+<th>Bundled Document / Production File</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Open the current native KiCad project, identify the revision</td>
-<td><a href="01-pcb/project-files.html">Project files and revision checks</a></td>
+<td><strong>Order 4-layer PCB, <code>0.12 mm</code> stencils, CNC plate &amp; SLA prints</strong></td>
+<td><a href="01-pcb/ordering-and-printing.html">PCB, Stencil, CNC &amp; 3DP Ordering Guide</a> · <a href="01-pcb/ordering-and-printing.html#m05-relieved-trial-stl-upload-list">M05 Relieved-Trial STL Upload List</a></td>
 </tr>
 <tr>
-<td>Understand what to order and which options to select</td>
-<td><a href="01-pcb/ordering-and-printing.html">PCB and mechanical manufacturing instructions</a></td>
+<td><strong>Buy 75 mainboard parts (8 stock / 67 buy), hardware &amp; tools</strong></td>
+<td><a href="03-bom/materials.html">Electronic BOM, Hardware &amp; Inventory</a> · <a href="03-bom/mainboard-purchase.csv">75-Part Purchase CSV</a></td>
 </tr>
 <tr>
-<td>Download the M05 case, access covers, retainers and matching wire lengths</td>
-<td><a href="02-mechanical/service-case-m05/print-guide.html">M05 first-article printing, wiring and service</a></td>
+<td><strong>Quote &amp; qualify the custom protected 1S battery pack</strong></td>
+<td><a href="03-bom/battery-requirements.html">Protected 1S Battery Pack RFQ (<code>YETI60-BAT-1600-1S</code>)</a></td>
 </tr>
 <tr>
-<td>Trial-print the enlarged USB front guides and matched floor</td>
-<td><a href="04-assembly/retainers.html">Retainer SLA coupons and finishing</a></td>
-</tr>
-<tr>
-<td>Order and assemble the relieved trial bottom with the enlarged guides</td>
-<td><a href="01-pcb/ordering-and-printing.html#m05-relieved-trial-stl-upload-list">Seven SLA uploads</a>, <a href="02-mechanical/service-case-m05/print-guide.html#m05-relieved-bottom-trial">matching assembly and harness</a></td>
-</tr>
-<tr>
-<td>Buy parts, credit existing inventory, identify every fitted reference</td>
-<td><a href="03-bom/materials.html">Complete materials</a>, <a href="03-bom/mainboard-purchase.csv">mainboard BOM / stock CSV</a></td>
-</tr>
-<tr>
-<td>Ask the battery supplier to confirm pack parameters</td>
-<td><a href="03-bom/battery-requirements.html">Complete pack specification</a></td>
-</tr>
-<tr>
-<td>Solder a blank PCB in stages and test each stage</td>
-<td><a href="04-assembly/soldering.html">12-step PCB soldering and bench guide</a>, <a href="04-assembly/soldering.html">illustrated web guide</a></td>
-</tr>
-<tr>
-<td>View the closed keyboard, exploded parts and dry-fit stages</td>
-<td><a href="04-assembly/assembly-views.html">Assembly views</a></td>
-</tr>
-<tr>
-<td>Trial-fit the NiZ housings and steel plate stabilizers</td>
-<td><a href="04-assembly/key-mechanism.html#trial-fit-coupon">Trial-fit coupon</a>, <a href="04-assembly/key-mechanism.html">complete mechanism guide</a></td>
-</tr>
-<tr>
-<td>Connect SWD, install calibration firmware, calibrate all 60 keys and install normal firmware</td>
-<td><a href="05-firmware/installation.html">Firmware installation and calibration</a></td>
-</tr>
-<tr>
-<td>Verify open-bench power, charging and USB/BLE switching with a simulator</td>
-<td><a href="06-validation/bench-power.html">Bench connections, probe map and record</a></td>
-</tr>
-<tr>
-<td>Review electrical, fit, antenna and release limitations</td>
-<td><a href="06-validation/corner-review.html">Current E73 engineering review</a></td>
-</tr>
-<tr>
-<td>Check Bluetooth at 2 m and 3 m and isolate enclosure effects</td>
-<td><a href="06-validation/ble-first-article.html">M05 antenna geometry and Bluetooth test</a></td>
-</tr>
-<tr>
-<td>Check the USB pair and test with the final cable</td>
-<td><a href="06-validation/usb-signal.html">USB full-speed path and signal checks</a></td>
-</tr>
-<tr>
-<td>Review charging headroom, dissipation and ordinary PCB fabrication</td>
-<td><a href="06-validation/power-process.html">Current power and process review</a></td>
-</tr>
-<tr>
-<td>Check via clearances and stencil coverage in the fabrication ZIP</td>
-<td><a href="06-validation/aperture-review.html">Drill, mask and stencil review</a></td>
-</tr>
-<tr>
-<td>Record CAM, soldering, charging, all keys, case closure and BLE</td>
-<td><a href="06-validation/first-article.html">First-article record</a></td>
-</tr>
-<tr>
-<td>Browse offline</td>
-<td>Open <code>index.html</code> in the delivery folder; no server or network is needed for bundled content</td>
-</tr>
-<tr>
-<td>Verify an unpacked copy</td>
-<td>Run <code>python3 verify.py</code> in the delivery directory. The <a href="https://github.com/wZuck/YETI60/blob/master/delivery/YETI60-E73/manifest.json">manifest</a> lists file checksums and the matching PCB and firmware</td>
+<td><strong>Inspect or open the editable KiCad project</strong></td>
+<td><a href="01-pcb/project-files.html">KiCad Project &amp; Revision Check</a></td>
 </tr>
 </tbody>
 </table>
-<h2 id="follow-this-sequence">Follow this sequence</h2>
-<ol>
-<li>Read the engineering status and manufacturing instructions first. Use this corner candidate's files together. The original upper-right E73 and Raytac packages are separate revisions.</li>
-<li>Count the planned stock before purchasing. The fitted mainboard needs 75 parts: 8 are planned from inventory and 67 require purchase; this is not the total mechanical, cable or tool count. Buy the passive values/packages and meet any effective-capacitance requirements in the BOM.</li>
-<li>Retain the <strong>already-made C5 JSH daughterboard</strong>. One mainboard is installed per keyboard. J3 is a pogo/SWD contact pattern on that mainboard, not another PCB to print.</li>
-<li>Follow the staged soldering guide: inspect the blank board; install and check the power section; add control/analog/reset parts and connectors; reflow the E73 module with its hidden lands; then carry out the stated unpowered and current-limited checks. The guide assigns all 75 fitted references exactly once.</li>
-<li>Keep the battery disconnected for initial power and SWD work. Disconnect the bench supply physically before connecting host USB. Use the exact J3 pin map in the guide, not a generic connector pin map.</li>
-<li>Assemble the NiZ/plate mechanism for meaningful key calibration. A shell is not needed to begin USB enumeration, firmware, raw sensing and BLE bench validation; domes/springs and the completed mechanism are needed to qualify all keys. Bare-board simulation is not physical EC acceptance.</li>
-<li>Flash the supplied calibrator HEX, calibrate/save all 60 positions, then flash the matching normal HEX while preserving settings as documented. HEX is address-bearing; do not guess the address of the raw BIN. The USB connector is not a claim of an installed USB bootloader.</li>
-<li>Validate USB data while charging from the same host connection, unplug-to-BLE behavior, battery-temperature faults and key sensing on the prototype. Insert the battery only after its complete-pack drawing, protection and NTC parameters are confirmed.</li>
-<li>Follow the <a href="02-mechanical/service-case-m05/print-guide.html">M05 first-article guide</a>. Temporarily position the retainers and trial the service sequence with an inert pack gauge. Record closed-case harness, charging temperature and BLE tests on the physical article.</li>
-</ol>
-<h2 id="read-the-evidence-correctly">Read the evidence correctly</h2>
-<p>Native DRC and source-bound firmware/host simulation can be checked before ordering. Vendor lead dimensions, crimp quality, incoming parts, resin shrinkage, actual NiZ retention/travel, USB signal integrity, BLE range/EC immunity and battery thermal behavior require supplied parts or a prototype. The steel plate still overlaps the provisional antenna region; the project does not claim verified 2–3 m operation.</p>
-<p>The consolidated folder is an offline snapshot. To verify a download, run <code>python3 verify.py</code> from an untouched copy before opening the KiCad project. Python 3 is the only requirement for this check.</p>
+<hr />
+<h2 id="2-installation-assembly-calibration-02-mechanical-04-assembly-05-firmware">2. Installation, Assembly &amp; Calibration (<code>02-mechanical/</code>, <code>04-assembly/</code>, <code>05-firmware/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Bundled Operational Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overview &amp; 3D Views</strong></td>
+<td><a href="04-assembly/assembly-views.html">Installation Roadmap &amp; 5 Assembly Views</a></td>
+</tr>
+<tr>
+<td><strong>Stage 1: Bare-PCB Soldering</strong></td>
+<td><a href="04-assembly/soldering.html">12-Step Illustrated Soldering Guide</a> · <a href="04-assembly/soldering.html">Interactive Web Guide</a></td>
+</tr>
+<tr>
+<td><strong>Stage 2: SWD Flashing &amp; Calibration</strong></td>
+<td><a href="05-firmware/installation.html">SWD Flashing, 60-Key Calibration &amp; BLE Operation</a></td>
+</tr>
+<tr>
+<td><strong>Stage 3: Shell, Inserts &amp; 9-Wire Harness</strong></td>
+<td><a href="02-mechanical/service-case-m05/print-guide.html">M05 Shell Inspection, Inserts &amp; 9-Wire Harness</a> · <a href="04-assembly/retainers.html">16 Retainers &amp; 17 Films Reference</a></td>
+</tr>
+<tr>
+<td><strong>Stage 4: Plate, Switches &amp; Stabilizers</strong></td>
+<td><a href="04-assembly/key-mechanism.html">Plate Coupon, NiZ Switches, Stabilizers &amp; Gasket Stack</a></td>
+</tr>
+<tr>
+<td><strong>Stage 5: Service Tools &amp; Parking</strong></td>
+<td><a href="02-mechanical/service-case-m05/tool-guide.html">Parallel-Jaw Service Tool</a> · <a href="02-mechanical/service-case-m05/parking-guide.html">Plug Parking Supports</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-engineering-review-first-article-validation-06-validation">3. Engineering Review &amp; First-Article Validation (<code>06-validation/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Bundled Review / Test Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Master 12-stage physical sign-off</strong></td>
+<td><a href="06-validation/first-article.html">First-Article Checklist &amp; Key-by-Key Matrix</a></td>
+</tr>
+<tr>
+<td><strong>Open-bench power, NTC simulator &amp; attach inrush</strong></td>
+<td><a href="06-validation/bench-power.html">Bench Power &amp; Charging Test</a></td>
+</tr>
+<tr>
+<td><strong>USB 12 Mb/s signal quality &amp; BLE 2–3 m range</strong></td>
+<td><a href="06-validation/usb-signal.html">USB Full-Speed Signal Test</a> · <a href="06-validation/ble-first-article.html">BLE Range &amp; Window-Plate Trial</a></td>
+</tr>
+<tr>
+<td><strong>Electrical, CAM, thermal &amp; mechanical CAD proofs</strong></td>
+<td><a href="06-validation/corner-review.html">CORNER-07 Placement Review</a> · <a href="06-validation/power-process.html">Power &amp; Process Review</a> · <a href="06-validation/aperture-review.html">Drill, Mask &amp; Stencil Review</a> · <a href="04-assembly/harness-routing.html">9-Wire Routing Study</a> · <a href="06-validation/case-service.html">Closed-Case Service Study</a></td>
+</tr>
+</tbody>
+</table>
 </main></html>

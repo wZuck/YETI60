@@ -1,110 +1,100 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YETI60 E73 — 从这里开始</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="index.zh-CN.html">返回交付目录</a></header><p><a href="START-HERE.html">English</a> | 中文</p>
-<h1 id="yeti60-e73-从这里开始">YETI60 E73 — 从这里开始</h1>
-<p>这是 <strong>E73 右下角模块、标准 HHKB 排列方案</strong>的交付入口。请完整保留整个文件夹。中英文说明分别成文；文件名和料号指向同一套实物设计。</p>
-<p><strong>当前状态为工程审查版。</strong> CORNER-07 主板和固件配套使用。整机图展示 M05 让位版，包括两块检修盖、九根导线、16 件刚性理线件及 17 片胶膜。按照实际打印的底壳和前端理线件选择配套线长表。工厂对位、电池确认和实物验收仍待完成。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YETI60 E73 —— 集中离线交付包使用指南</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="index.zh-CN.html">返回交付目录</a></header><p><a href="START-HERE.html">English</a> | 简体中文</p>
+<h1 id="yeti60-e73-集中离线交付包使用指南">YETI60 E73 —— 集中离线交付包使用指南</h1>
+<p>本文档是自包含 <strong>E73 CORNER-07</strong> 离线交付目录（<code>delivery/YETI60-E73/</code>）的总入口。拷贝或归档时请保持整个目录结构完整。在解压后的目录内随时运行 <code>python3 verify.py</code>（仅依赖 Python 3 标准库），即可一键核验全部文件 SHA-256、压缩包内容、固件与 PCB 一致性以及本地链接（<a href="https://github.com/wZuck/YETI60/blob/master/delivery/YETI60-E73/manifest.json"><code>manifest.json</code></a>）。</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>工程审查快照（尚未放行量产）</strong>：包内 CORNER-07 主板光绘、双面 <code>0.12 mm</code> 钢网、M05 让位试装壳体与连体理线件、9 芯线长表及普通版／校准版固件均已绑定同一源码哈希。板厂 CAM 确认、定制电池包签图、树脂／定位板样件试配及首件电气／射频／温升实测仍待完成。</p>
+</blockquote>
+<hr />
+<h2 id="1-购买与制造下单-01-pcb-02-mechanical-03-bom">1. 购买与制造下单 (<code>01-pcb/</code>, <code>02-mechanical/</code>, <code>03-bom/</code>)</h2>
 <table>
 <thead>
 <tr>
-<th>要做什么</th>
-<th>对应入口</th>
+<th>任务</th>
+<th>交付包内对应文档与生产文件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>打开当前原生 KiCad 工程，辨认版本</td>
-<td><a href="01-pcb/project-files.zh-CN.html">工程文件与版本核对</a></td>
+<td><strong>下四层 PCB、<code>0.12 mm</code> 双钢网、CNC 定位板与 SLA 树脂打印单</strong></td>
+<td><a href="01-pcb/ordering-and-printing.zh-CN.html">PCB、钢网、CNC 与 3D 打印下单指南</a> · <a href="01-pcb/ordering-and-printing.zh-CN.html#m05-%E8%AE%A9%E4%BD%8D%E7%89%88-stl-%E4%B8%8A%E4%BC%A0%E6%B8%85%E5%8D%95">M05 让位版 STL 上传清单</a></td>
 </tr>
 <tr>
-<td>确认需要下单哪些板、各项参数怎么选</td>
-<td><a href="01-pcb/ordering-and-printing.zh-CN.html">PCB 与机械件制造说明</a></td>
+<td><strong>清点库存并采购 75 件主板元件（库存 8／补购 67）、紧固件与工具</strong></td>
+<td><a href="03-bom/materials.zh-CN.html">电子 BOM、结构紧固件与库存抵扣</a> · <a href="03-bom/mainboard-purchase.zh-CN.csv">75 件主板补购 CSV</a></td>
 </tr>
 <tr>
-<td>下载 M05 外壳、检修盖、理线件和专用线长表</td>
-<td><a href="02-mechanical/service-case-m05/print-guide.zh-CN.html">M05 首件打印、布线和装拆</a></td>
+<td><strong>向电芯厂询价定制单节保护电池包</strong></td>
+<td><a href="03-bom/battery-requirements.zh-CN.html">单节保护电池包询价规格 (<code>YETI60-BAT-1600-1S</code>)</a></td>
 </tr>
 <tr>
-<td>打样加大版 USB 前端理线件及配套壳底</td>
-<td><a href="04-assembly/retainers.zh-CN.html">理线试片与修整说明</a></td>
-</tr>
-<tr>
-<td>下单并试装让位版底壳和加大理线件</td>
-<td><a href="01-pcb/ordering-and-printing.zh-CN.html#m05-%E8%AE%A9%E4%BD%8D%E7%89%88-stl-%E4%B8%8A%E4%BC%A0%E6%B8%85%E5%8D%95">七个 SLA 上传文件</a>、<a href="02-mechanical/service-case-m05/print-guide.zh-CN.html#m05-%E8%AE%A9%E4%BD%8D%E7%89%88%E5%BA%95%E5%A3%B3%E8%AF%95%E5%88%B6">配套装配和线束</a></td>
-</tr>
-<tr>
-<td>采购材料、抵扣已有库存、找到每个元件位号</td>
-<td><a href="03-bom/materials.zh-CN.html">完整材料表</a>、<a href="03-bom/mainboard-purchase.zh-CN.csv">主板材料与库存表格</a></td>
-</tr>
-<tr>
-<td>请电池供应商核实参数</td>
-<td><a href="03-bom/battery-requirements.zh-CN.html">完整保护电池包规格</a></td>
-</tr>
-<tr>
-<td>从空板开始分阶段焊接、逐段检查</td>
-<td><a href="04-assembly/soldering.zh-CN.html">12 步焊接与台架教程</a>、<a href="04-assembly/soldering.zh-CN.html">图文网页</a></td>
-</tr>
-<tr>
-<td>查看装好的键盘、完整爆炸图及试装步骤</td>
-<td><a href="04-assembly/assembly-views.zh-CN.html">整机装配图</a></td>
-</tr>
-<tr>
-<td>试装 NiZ 轴座和钢板卫星轴</td>
-<td><a href="04-assembly/key-mechanism.zh-CN.html#%E5%AE%9A%E4%BD%8D%E6%9D%BF%E8%AF%95%E8%A3%85%E7%89%87">定位板试装片</a>、<a href="04-assembly/key-mechanism.zh-CN.html">完整机构说明</a></td>
-</tr>
-<tr>
-<td>接 SWD、安装校准固件、校准全部 60 键、安装正式功能固件</td>
-<td><a href="05-firmware/installation.zh-CN.html">固件安装与校准教程</a></td>
-</tr>
-<tr>
-<td>用模拟器验证壳外供电、充电及 USB／蓝牙切换</td>
-<td><a href="06-validation/bench-power.zh-CN.html">台架接法、测点及记录</a></td>
-</tr>
-<tr>
-<td>查看电气、装配、天线与放行边界</td>
-<td><a href="06-validation/corner-review.zh-CN.html">当前 E73 工程审查</a></td>
-</tr>
-<tr>
-<td>验收 2 米、3 米蓝牙及排查外壳影响</td>
-<td><a href="06-validation/ble-first-article.zh-CN.html">M05 天线几何和蓝牙测试</a></td>
-</tr>
-<tr>
-<td>核对 USB 数据对及配套线材</td>
-<td><a href="06-validation/usb-signal.zh-CN.html">USB 全速链路与信号测试</a></td>
-</tr>
-<tr>
-<td>核对充电压降、发热及普通制板问题</td>
-<td><a href="06-validation/power-process.zh-CN.html">本版电源与工艺复核</a></td>
-</tr>
-<tr>
-<td>核对制板 ZIP 的过孔余量与钢网覆盖率</td>
-<td><a href="06-validation/aperture-review.zh-CN.html">钻孔、阻焊与钢网复核</a></td>
-</tr>
-<tr>
-<td>记录首件的制板、焊接、充电、全键、关壳和蓝牙实测</td>
-<td><a href="06-validation/first-article.zh-CN.html">首件验收表</a></td>
-</tr>
-<tr>
-<td>离线阅读</td>
-<td>用浏览器打开交付目录的 <code>index.zh-CN.html</code>；包内内容不需要服务器或联网</td>
-</tr>
-<tr>
-<td>校验解压后的文件</td>
-<td>在交付目录运行 <code>python3 verify.py</code>。<a href="https://github.com/wZuck/YETI60/blob/master/delivery/YETI60-E73/manifest.json">文件清单</a>列出校验值和配套的 PCB 与固件</td>
+<td><strong>打开或核对可编辑 KiCad 工程源码</strong></td>
+<td><a href="01-pcb/project-files.zh-CN.html">KiCad 工程文件与版本核对</a></td>
 </tr>
 </tbody>
 </table>
-<h2 id="按这个顺序进行">按这个顺序进行</h2>
-<ol>
-<li>先读工程状态和制造说明。同一右下角版本的文件配套使用。原右上角 E73 与 Raytac 文件属于其他版本。</li>
-<li>采购前清点库存。主板实装 75 个元件，其中计划使用库存 8 个、另购 67 个；这个数字不包含整套机械件、线束和工具。电阻电容按材料表的数值与封装购买，并满足表内有效电容量要求。</li>
-<li>保留<strong>已经制作的 C5 JSH 子板</strong>。每把键盘安装 1 块主板。J3 是主板上的弹簧针／SWD 触点，不需要另印一块 PCB。</li>
-<li>按焊接教程逐段推进：检查空板，焊接并检查电源部分，再安装控制、模拟、复位和接插件，最后回流焊接含底部焊盘的 E73 模块，并完成断电与限流检查。教程将全部 75 个实装位号各安排一次。</li>
-<li>初次上电及 SWD 操作时不接电池。连接电脑 USB 前，必须物理断开台式电源。J3 严格按教程的实际针序连接，不套用通用插头针序。</li>
-<li>需要有效校准按键时安装 NiZ 和定位板机构。不做外壳也可以开始验证 USB 枚举、固件、原始感应和蓝牙台架功能；全部按键验收需要胶碗、弹簧及装好的机构。空板模拟不等于实物静电容验收。</li>
-<li>先刷包内校准用 HEX，逐一校准并保存 60 个位置，再按教程保留设置、刷入配套功能用 HEX。HEX 自带地址；不要猜测裸 BIN 的烧录地址。有 USB 接口不代表已经安装 USB 引导程序。</li>
-<li>在样机上验证同一电脑 USB 连接下的数据与充电、拔线切换蓝牙、电池温度故障及按键感应。核实完整保护包图纸、保护机制与 NTC 参数后，才接入电池。</li>
-<li>按 <a href="02-mechanical/service-case-m05/print-guide.zh-CN.html">M05 首件指南</a> 暂时定位夹件，用无电量块做装拆试验。通过后按首件记录验证实物合壳、线束、充电温升和蓝牙。</li>
-</ol>
-<h2 id="如何理解检查结果">如何理解检查结果</h2>
-<p>下单前可以检查原生 DRC、绑定设计来源的固件及主机模拟。供应商引线尺寸、压接质量、到货元件、树脂收缩、实际 NiZ 卡扣与行程、USB 信号完整性、蓝牙距离／静电容抗干扰、电池热行为，需要到货材料或样机验证。保留的钢定位板仍覆盖临时天线区域，项目没有宣称已经验证两三米蓝牙使用。</p>
-<p>集中交付目录可离线阅读。下载后，用 KiCad 打开工程之前，可以在未改动的副本中运行 <code>python3 verify.py</code> 校验。此检查只需要 Python 3。</p>
+<hr />
+<h2 id="2-焊接刷机校准与整机组装-02-mechanical-04-assembly-05-firmware">2. 焊接、刷机校准与整机组装 (<code>02-mechanical/</code>, <code>04-assembly/</code>, <code>05-firmware/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>交付包内实操指南</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>安装总览与三维视图</strong></td>
+<td><a href="04-assembly/assembly-views.zh-CN.html">安装路线图与 5 张整机装配渲染图</a></td>
+</tr>
+<tr>
+<td><strong>第 1 步：空板分步焊接</strong></td>
+<td><a href="04-assembly/soldering.zh-CN.html">12 步图文焊接教程</a> · <a href="04-assembly/soldering.zh-CN.html">交互式网页版</a></td>
+</tr>
+<tr>
+<td><strong>第 2 步：SWD 刷机与校准</strong></td>
+<td><a href="05-firmware/installation.zh-CN.html">SWD 刷写、60 键校准与蓝牙日常操作</a></td>
+</tr>
+<tr>
+<td><strong>第 3 步：外壳、嵌件与 9 芯线束</strong></td>
+<td><a href="02-mechanical/service-case-m05/print-guide.zh-CN.html">M05 外壳修孔、嵌件与 9 芯线束制作</a> · <a href="04-assembly/retainers.zh-CN.html">16 件理线件与 17 片胶膜详解</a></td>
+</tr>
+<tr>
+<td><strong>第 4 步：定位板、轴体与卫星轴</strong></td>
+<td><a href="04-assembly/key-mechanism.zh-CN.html">定位板试片、NiZ 轴体、卫星轴与垫片组装</a></td>
+</tr>
+<tr>
+<td><strong>第 5 步：拔插夹爪与停放支架</strong></td>
+<td><a href="02-mechanical/service-case-m05/tool-guide.zh-CN.html">M05 平行夹爪拔插工具</a> · <a href="02-mechanical/service-case-m05/parking-guide.zh-CN.html">M05 插头停放支架</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-工程审查证据与首件实物验收-06-validation">3. 工程审查证据与首件实物验收 (<code>06-validation/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>验收环节</th>
+<th>交付包内审查报告与测试规程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>12 阶段首件实物签收总表</strong></td>
+<td><a href="06-validation/first-article.zh-CN.html">首件逐项验收表与 60 键测试矩阵</a></td>
+</tr>
+<tr>
+<td><strong>开放台架电源、NTC 模拟器与热插拔浪涌</strong></td>
+<td><a href="06-validation/bench-power.zh-CN.html">开放台架电源与充电测试</a></td>
+</tr>
+<tr>
+<td><strong>USB 12 Mb/s 信号完整性与 2–3 m 蓝牙距离</strong></td>
+<td><a href="06-validation/usb-signal.zh-CN.html">USB 全速信号路径测试</a> · <a href="06-validation/ble-first-article.zh-CN.html">蓝牙距离与开窗定位板对比测试</a></td>
+</tr>
+<tr>
+<td><strong>电气、CAM、热耗散与机械干涉核算报告</strong></td>
+<td><a href="06-validation/corner-review.zh-CN.html">CORNER-07 布局审查</a> · <a href="06-validation/power-process.zh-CN.html">功耗、充电与工艺审查</a> · <a href="06-validation/aperture-review.zh-CN.html">钻孔、阻焊与钢网审查</a> · <a href="04-assembly/harness-routing.zh-CN.html">9 芯线束路由研究</a> · <a href="06-validation/case-service.zh-CN.html">关壳拆装与抬升研究</a></td>
+</tr>
+</tbody>
+</table>
 </main></html>

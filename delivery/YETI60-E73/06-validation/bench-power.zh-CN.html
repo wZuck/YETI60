@@ -1,168 +1,124 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 台架供电与充电测试</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="bench-power.html">English</a> | 中文</p>
-<h1 id="corner-07-台架供电与充电测试">CORNER-07 台架供电与充电测试</h1>
-<p>使用 CORNER-07 主板、已有 C5 JSH 子板，以及 <a href="../02-mechanical/service-case-m05/print-guide.zh-CN.html">M05 指南</a>里的 J4 至 C5 线束和 J5 至 J1 电源桥。外壳打印前即可把主板放到绝缘支座上开始测试，先断开实物电池。完成分段焊接检查和 SWD 刷写。打字测试需要已装好并校准的 NiZ 感应机构。<a href="../04-assembly/soldering.zh-CN.html">焊接与首次上电</a> · <a href="../05-firmware/installation.zh-CN.html">固件安装</a></p>
-<h2 id="仪器与接线">仪器与接线</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 开放台架电源、NTC 模拟器与 USB 热插拔浪涌测试</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="bench-power.html">English</a> | 简体中文</p>
+<h1 id="corner-07-开放台架电源ntc-模拟器与-usb-热插拔浪涌测试">CORNER-07 开放台架电源、NTC 模拟器与 USB 热插拔浪涌测试</h1>
+<p>在接入真实锂电池包或装壳之前，请先将主板架在绝缘台架上完成本测试规程。前置条件为已完成<a href="../04-assembly/pcb-bringup.zh-CN.html">第 1 步：空板焊接</a>与<a href="../05-firmware/installation.zh-CN.html">第 2 步：SWD 刷机</a>；同步打字供电测试需装好已校准的 NiZ 轴板机构。</p>
+<hr />
+<h2 id="1-仪器接线与测试前安全复核">1. 仪器接线与测试前安全复核</h2>
 <ol>
-<li>确认 J4 到 C5 的 1–4 号针逐一对应。电源桥 J5.1 接 J1.1、J5.2 接 J1.4，J1 中间两孔留空。插上之前用万用表核对各线导通。</li>
-<li>完成不接电脑的限流首次上电后，物理断开台式电源。用一根支持数据的 USB 线通过 C5 接电脑，可串入保留数据连接的电流记录仪。在 C5 上游测整机从电脑取的总电流，把子板和模组独立的 VBUS 支路计入。</li>
-<li>J2 使用带限流的电池模拟器，须能<strong>吸收充电电流并给系统供电</strong>。用电池模拟模式，先设在约 3.7 V 的中段电压，设置适合的电流保护并确认供电与吸收切换稳定。断电核对 J2.1 接模拟器正极、J2.2 接回流、J2.3 接以 J2.2 为参考的热敏电阻模拟端。接通前按配对插头的卡扣方向核对针序和导通。10 kΩ 标称值仅用于模拟器测试。下图是 PCB 焊盘，插头需按配对方向核对。</li>
-<li>断电固定探头。按表中成对测点用浮地万用表或差分测量，F1 压降也按此方式测。共地示波器只接一个电路地。充电电流用串入模拟器回路的仪表或模拟器的有符号读数，流入模拟器记为正。</li>
+<li>插线前用万用表核通 <code>C5 ↔ J4</code> 四芯 USB 线（<code>1–4</code> 直连）及 <code>J5 ↔ J1</code> 两芯电源桥（<code>J5.1 → J1.1</code>、<code>J5.2 → J1.4</code>，<code>J1.2</code>／<code>J1.3</code> 留空）。</li>
+<li><strong>彻底拔除外部 <code>5 V</code> 稳压源</strong>后，再通过支持 USB 数据透传的串接功率计／电流表将 <code>C5</code> 接入电脑主机（必须在 <strong><code>C5</code> 上游</strong>测量总输入电流，以同时包含子板与 <code>U1</code> <code>VBUS</code> 支路）。</li>
+<li>将可吸收充电电流并对外供电的双向电池模拟器（如 SMU，设为 <strong><code>3.70 V</code></strong>、双向限流 <strong><code>±0.50 A</code></strong>）经下方专用测试线接入 <code>J2</code>。</li>
 </ol>
 <h3 id="j2-模拟器线束与温度输入测试">J2 模拟器线束与温度输入测试</h3>
-<p>单独制作台架线束，使用 <strong>1 个 SHR-03V-S 插壳、3 个 SSH-003T-P0.2-H 端子</strong>和 3 根 AWG28 绞合导线。标记两端，通电前按配对方向逐根核对与 J2 针号的导通。模拟器正极接 1 脚（BAT+），回流接 2 脚（地）。开关公共端接 3 脚（BAT_NTC），三个档位各通过一只电阻接 2 脚。原生 PCB 的 BAT_NTC 直接连到 U5 的 1 脚（TS）。</p>
-<p>使用在 <strong>3.70 V</strong> 能够供电和吸收电流的实验室电池模拟器，或以定电压模式工作的源表。CORNER-07 的首轮测试将两个方向的限流均设为 <strong>0.50 A</strong>，覆盖 445.63 mA 的编程充电电流上限，在 3.70 V 对应 1.85 W。接板前核对限流和电流方向。Keithley 2450 的 20 V 和 1 A 量程支持双向限流和供电／吸收，可使用实验室共用仪器。<a href="https://www.tek.com/en/sitewide-content/datasheets/m/o/d/model-2450-touchscreen-source-measure-unit-smu-instrument">Keithley 2450 规格</a></p>
-<p>使用 <strong>1 个先断后合的单刀三掷开关</strong>和 <strong>2.2 kΩ、10 kΩ、33 kΩ 电阻各 1 个，公差 ±1%，功率不少于 0.125 W</strong>。标记三个档位。测试时接模拟器并断开实物电芯。USB 配置完成后，在正常档确认 BAT 电流为正，再依次切换故障档并返回正常档，记录 TS 电压和有符号 BAT 电流。</p>
+<p>使用 <strong><code>1 × SHR-03V-S</code></strong>、<strong><code>3 × SSH-003T-P0.2-H</code></strong>、3 根 28 AWG 导线、1 个**先断后合单刀三掷开关（SP3T）**以及 **<code>2.2 kΩ</code>、<code>10 kΩ</code>、<code>33 kΩ</code>（<code>±1%</code>，<code>≥0.125 W</code>）**电阻制作一条共用测试线：模拟器正负极接 <code>J2.1</code>（<code>BAT+</code>）与 <code>J2.2</code>（<code>GND</code>），三掷开关公共端接 <code>J2.3</code>（<code>BAT_NTC</code> → <code>U5.1 TS</code>），三档电阻另一端接 <code>J2.2</code>：</p>
 <table>
 <thead>
 <tr>
-<th>档位</th>
-<th style="text-align:right">J2.3 至 J2.2 的电阻</th>
-<th style="text-align:right">计算 TS 电压范围</th>
-<th>预期充电行为</th>
+<th>开关档位</th>
+<th style="text-align:right"><code>J2.3 ↔ J2.2</code> 电阻</th>
+<th style="text-align:right">计算 <code>V_TS</code>（TI <code>72–78 µA</code> 偏置）</th>
+<th>预期 BQ24074 充电响应</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>高温</td>
-<td style="text-align:right">2.2 kΩ</td>
-<td style="text-align:right">0.157–0.173 V</td>
-<td>低于 0.270 V 的最小高温触发值。持续正向 BAT 电流停止</td>
+<td><strong>高温故障 (Hot)</strong></td>
+<td style="text-align:right"><code>2.2 kΩ ±1%</code></td>
+<td style="text-align:right"><code>0.157–0.173 V</code>（低于 <code>0.270 V</code> 高温关断下限）</td>
+<td>流入模拟器的正向充电电流<strong>立即停止</strong></td>
 </tr>
 <tr>
-<td>正常</td>
-<td style="text-align:right">10 kΩ</td>
-<td style="text-align:right">0.713–0.788 V</td>
-<td>落在含恢复滞回的有效窗口内。充电恢复</td>
+<td><strong>常温正常 (Normal)</strong></td>
+<td style="text-align:right"><code>10 kΩ ±1%</code></td>
+<td style="text-align:right"><code>0.713–0.788 V</code>（含迟滞的允许窗口内）</td>
+<td>正常恒流充电<strong>自动恢复</strong></td>
 </tr>
 <tr>
-<td>低温</td>
-<td style="text-align:right">33 kΩ</td>
-<td style="text-align:right">2.352–2.600 V</td>
-<td>高于 2.200 V 的最大低温触发值。持续正向 BAT 电流停止</td>
+<td><strong>低温故障 (Cold)</strong></td>
+<td style="text-align:right"><code>33 kΩ ±1%</code></td>
+<td style="text-align:right"><code>2.352–2.600 V</code>（高于 <code>2.200 V</code> 低温关断上限）</td>
+<td>流入模拟器的正向充电电流<strong>立即停止</strong></td>
 </tr>
 </tbody>
 </table>
-<p>以 TI 的 <strong>72–78 µA</strong> 偏置电流和电阻 ±1% 的两端值计算 <code>VTS = INTC × R</code>。逐档对照测得的 TS 电压和触发方向，等稳定后核对 BAT 电流。三档测试用于主板 TS 输入。电池包的独立断充需另外验收。<a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">TI 电气参数及第 9.3.6 节</a> · <a href="../03-bom/battery-requirements.zh-CN.html">电池包验收</a></p>
-<h2 id="主板背面测点">主板背面测点</h2>
-<p><img src="bench-probe-map.zh-CN.png" alt="CORNER-07 台架测试用主板背面测点" /></p>
-<p>圆点标出 KiCad 中的焊盘中心，灰色为地。用焊装后露出的端点，插座挡住焊盘时用测试转接线。各电压按表中配对测点量取。<a href="bench-power-plan.json">绑定到 PCB 的测点坐标和网络</a></p>
+<p><em>(注：本测试验证主板 <code>U5</code> 的 TS 管脚温控逻辑；定制电池包内部的独立硬件断充保护需按<a href="../03-bom/battery-requirements.zh-CN.html">保护电池包询价规格</a>另行验收。)</em></p>
+<hr />
+<h2 id="2-主板背面测试点焊盘地图">2. 主板背面测试点焊盘地图</h2>
+<p><img src="bench-probe-map.zh-CN.png" alt="CORNER-07 背面台架测试焊盘位置图" /></p>
+<p>焊盘精确坐标载于 <a href="bench-power-plan.json"><code>bench-power-plan.json</code></a>。测量压差时请使用浮地万用表或差分探头：</p>
 <table>
 <thead>
 <tr>
-<th>项目</th>
-<th>测点和参考点</th>
+<th>测量项目</th>
+<th>正端 → 参考负端焊盘</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>USB 插座带载电压和电流</td>
-<td>在 <strong>C5 输入侧</strong>用保留数据链路的仪器测量</td>
+<td><strong>上游 USB 总输入</strong></td>
+<td>在 <strong><code>C5</code> USB-C 母座上游</strong>记录加载电压与总电流</td>
 </tr>
 <tr>
-<td>C5 线束到主板</td>
-<td>J4.1 对 J4.4</td>
+<td><strong>内部线束与保险丝压降</strong></td>
+<td><code>J4.1 → J4.4</code>（USB 到达）、<code>J5.1 → J5.2</code>（电源桥发出）、<code>J1.1 → J1.4</code>（电源桥接收）、<code>F1.2 → F1.1</code>（保险丝压降）</td>
 </tr>
 <tr>
-<td>电源桥两端</td>
-<td>分别量 J5.1 对 J5.2、J1.1 对 J1.4</td>
+<td><strong>BQ24074 <code>IN</code> / <code>BAT</code> / <code>OUT</code></strong></td>
+<td><code>C40.1 → C40.2</code> ／ <code>C41.1 → C41.2</code> ／ <code>C42.1 → C42.2</code></td>
 </tr>
 <tr>
-<td>F1 压降</td>
-<td>上游 F1.2 对下游 F1.1</td>
+<td><strong><code>+3.3V</code> 母线与 <code>U1 VBUS</code></strong></td>
+<td><code>C45.1 → C45.2</code>（<code>+3.3V</code>）及 <code>C32.1 → C32.2</code>（<code>U1.27</code> <code>VBUS</code> 近端监测，须保持在 <code>4.35–5.50 V</code>）</td>
 </tr>
 <tr>
-<td>充电器 IN、BAT、OUT</td>
-<td>依次量 C40.1 对 C40.2、C41.1 对 C41.2、C42.1 对 C42.2</td>
-</tr>
-<tr>
-<td>3.3 V 电源轨</td>
-<td>C45.1 对 C45.2</td>
-</tr>
-<tr>
-<td>模组 VBUS</td>
-<td>U1 附近 C32.1 对 C32.2 为就近测点。读数接近限值时，用适用仪器直接测 U1.27 对模组本地地</td>
-</tr>
-<tr>
-<td>充电控制</td>
-<td>R42.1 为 EN1、R43.1 为 EN2、R44.1 为 CE，分别对各自的 2 号焊盘</td>
-</tr>
-<tr>
-<td>热敏输入</td>
-<td>在测试转接线上量 J2.3 对 J2.2</td>
+<td><strong>充电控制脚与 NTC</strong></td>
+<td><code>R42.1 → R42.2</code>（<code>EN1</code>）、<code>R43.1 → R43.2</code>（<code>EN2</code>）、<code>R44.1 → R44.2</code>（<code>/CE</code>）及 <code>J2.3 → J2.2</code>（<code>TS</code>）</td>
 </tr>
 </tbody>
 </table>
-<h2 id="测试顺序">测试顺序</h2>
-<p>需要时同时记录瞬态最低值和稳态值。首先使用电池模拟器和有效热敏电阻设定。记录主机、线材、环境温度、固件及电流测量分辨率。TI 表里的输入电流限值针对充电芯片，还要另测电脑端总电流。<a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">TI 电气与逻辑电平规格，第 8.5 节</a> · <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/power.html">Nordic USB 工作条件</a></p>
-<p>测整机总电流时，先在 C5 带载约 5.0 V、数据链路可用的条件下进行。把电池模拟器设在预充阈值以上、恒压区以下，确认 BAT 电流为正。分别运行正常版和校准版固件，包含 HID 轮询或校准采样等正常活动。从 C5 子板上游取样，用稳态读数的最大值加仪表误差，与配置前 100 mA、配置后 500 mA 比较。插入浪涌用电流探头或合适的 USB 测试夹具另测并保存波形。低电压降流测试另做，以免降流掩盖高电流工作点。 <a href="power-process.zh-CN.html">电脑端电流预算</a> · <a href="https://www.usb.org/sites/default/files/USB-IFTestProc1_3.pdf">USB-IF 插入测试，第 B.4 节</a></p>
+<hr />
+<h2 id="3-按序执行的状态切换测试矩阵">3. 按序执行的状态切换测试矩阵</h2>
 <table>
 <thead>
 <tr>
-<th>状态</th>
-<th>检查内容</th>
+<th>测试状态</th>
+<th>预期 <code>EN1 / EN2 / CE</code> 电平与合格判据</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>SW100 开启，主机尚未完成 USB 配置</td>
-<td>同步记录 USB 枚举及控制信号时间。固件初始化后，EN1／EN2／CE 应为 0／0／1，无持续充电，配置前稳态总电流应在 100 mA 内。三个控制脚有硬件下拉，初始化前的时段另行记录</td>
+<td><strong>1. <code>SW100</code> 开，USB 枚举配置前</strong></td>
+<td>固件启动后置 <code>0 / 0 / 1</code>：禁止充电，计入表计误差后的上游稳态总电流 <strong><code>≤ 100 mA</code></strong></td>
 </tr>
 <tr>
-<td>主机完成配置</td>
-<td>应为 1／0／0，走 USB HID，热敏设定有效且模拟器处于中段电压时应有正向充电电流。稳态整机电流须在固件描述符的 500 mA 预算以内。芯片本身的输入上限随器件公差为 450–500 mA。USB 工作时核对 C32，并按需直接确认 U1 VBUS 在 4.35–5.50 V</td>
+<td><strong>2. 主机完成配置 (<code>USB500</code>)</strong></td>
+<td>置 <code>1 / 0 / 0</code>：USB HID 打字正常，模拟器显示正向充电电流（<code>357–446 mA</code>），上游稳态总电流 <strong><code>≤ 500 mA</code></strong>，<code>U1 VBUS</code> 处于 <code>4.35–5.50 V</code></td>
 </tr>
 <tr>
-<td>USB 供电余量降低</td>
-<td>用保留数据连接、下游 VBUS 可调且与主机 VBUS 隔离的测试夹具。记录 C5 带载输入、C40、C32／U1 与电流。确认在申报工作范围内降流时不复位、不掉 USB、不丢键。电压跌出工作范围时停止并记录</td>
+<td><strong>3. 弱口降压电流折返 (<code>VINDPM</code>)</strong></td>
+<td>通过可调测试夹具将加载 <code>VBUS</code> 下调至 <code>4.75 V</code> 附近：充电电流平滑折返，无主控复位、USB 断连或丢键</td>
 </tr>
 <tr>
-<td>主机挂起和恢复</td>
-<td>挂起时应为 1／1／1，不持续充电，另行记录 USB 挂起时的整机电流。恢复时只有仍处于已配置状态才重开充电。复位或取消配置应禁充</td>
+<td><strong>4. 主机挂起 (Suspend) 与唤醒</strong></td>
+<td>挂起态置 <code>1 / 1 / 1</code>：停止充电，稳定后上游总电流 <strong><code>≤ 2.5 mA</code></strong>；唤醒后仅在已配置状态下恢复 <code>1 / 0 / 0</code></td>
 </tr>
 <tr>
-<td>拔掉 USB</td>
-<td>确认正向充电结束。由模拟器供电，用已配对并完成校准的正常固件测试蓝牙打字。重连 USB 后验证 USB 优先</td>
+<td><strong>5. 拔下 USB → 重新插回</strong></td>
+<td>拔线后充电电流归零，由模拟器供电顺畅通过蓝牙 HID 打字；重插后立即恢复 USB 优先与充电</td>
 </tr>
 <tr>
-<td>SW100 关闭，保留 USB</td>
-<td>单独测试，应为 0／0／0。模拟器和热敏条件允许时走硬件 USB100 慢充。确认 3.3 V 轨关闭、上游稳态电流在 100 mA 内，并记录充电电流和定时行为</td>
+<td><strong>6. <code>SW100</code> 关，插入 USB</strong></td>
+<td>硬件下拉置 <code>0 / 0 / 0</code>：<code>+3.3V</code> 母线关断为 <code>0 V</code>，进入 <code>USB100</code> 自主慢充，上游稳态总电流 <strong><code>≤ 100 mA</code></strong></td>
 </tr>
 <tr>
-<td>热敏故障与恢复</td>
-<td>用模拟器的电阻夹具让 TS 测量值分别越过 TI 给出的冷热阈值，再恢复有效值。用 BAT 电流确认停充与恢复。温度暂停时 CHG 信号可能仍显示充电。保护包的独立温控另按供方确认的方法验证</td>
+<td><strong>7. NTC 高低温跳变与恢复</strong></td>
+<td>依次切换 <code>10k → 2.2k → 10k → 33k → 10k</code>：高低温两档均可靠停充，切回 <code>10k</code> 正常恢复充电</td>
 </tr>
 </tbody>
 </table>
-<p>模拟器用于验证充电控制及故障切换。只固定在 3.7 V 无法验收恒压收尾、终止或充满时间。实物电池应先取得签字确认的电气与温度限值并核实独立保护，然后按<a href="../03-bom/battery-requirements.zh-CN.html">电池包规格</a>记录两种充电模式的恒流、恒压、终止和温升。TI 的恒压调节范围为 4.16–4.23 V，终止取决于测试条件。保持安全定时器启用。<a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">TI 充电周期及温度监测，第 9.3.5–9.3.6 节</a></p>
-<h3 id="插入浪涌和挂起电流">插入浪涌和挂起电流</h3>
-<p>做 USB 2.0 插入预检时，使用计划配套的线材和 USB 测试夹具，从 C5 上游测量整机电流。采集期间保持链路未配置，避开已配置充电阶段。使用电池模拟器和正常 NTC 设置，分别测 SW100 开和关。以 VBUS／地触点接合为时间零点，保留触发前采样。从接合到首个浪涌脉冲后至少 <strong>100 ms</strong>，采样率至少 <strong>1 MS/s</strong>。如果没有浪涌脉冲，从接合起至少采集 100 ms。保留所有脉冲及其回落段，避免过载削顶或抽取采样。<a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Electrical">USB-IF 浪涌分析规则</a></p>
-<p>导出时间为秒、电流为安培的 CSV，列名为 <code>time_s,current_a</code>。运行<a href="check-usb-inrush.py">离线浪涌检查工具</a>，同时填入电流探头的绝对误差，单位为 mA。以下命令在交付目录内运行。</p>
-<pre><code class="language-sh">python3 06-validation/check-usb-inrush.py attach.csv --current-uncertainty-ma 2
+<hr />
+<h2 id="4-usb-热插拔浪涌电荷-500-µc核验">4. USB 热插拔浪涌电荷（<code>≤ 50.0 µC</code>）核验</h2>
+<p>在未枚举配置状态下（分别测 <code>SW100</code> 开与关），以 <strong><code>≥ 1 MS/s</code></strong> 采样率抓取从 <code>VBUS</code>/<code>GND</code> 接触瞬间至首个脉冲后 <code>≥ 100 ms</code> 的 <code>C5</code> 上游电流波形，导出 <code>time_s,current_a</code> CSV，运行 <a href="check-usb-inrush.py"><code>scripts/check_e73_usb_inrush.py</code></a>（交付包内对应 <code>06-validation/check-usb-inrush.py</code>）：</p>
+<pre><code class="language-sh">python3 scripts/check_e73_usb_inrush.py attach.csv --current-uncertainty-ma 2
 </code></pre>
-<p>示例使用 2 mA 余量，实际按探头规格填写。程序对高于 <strong>100 mA</strong> 的部分线性插值并积分。电流连续低于该值 <strong>100 µs</strong> 后，才切分下一个脉冲区间。以电荷最大的区间与 <strong>50.0 µC</strong> 初筛线比较，每次保留原始 CSV、结果和夹具信息。正式 USB 合规测试使用规定夹具和 USBET。<a href="https://www.usb.org/sites/default/files/USB-IFTestProc1_3.pdf">USB-IF 低速／全速程序第 B.4 节</a> · <a href="https://www.usb.org/document-library/usbet20">USBET20</a></p>
-<p>挂起电流另行测试。枚举后让主机挂起，等待电流稳定，用 C5 上游的整机电流实测值加仪表误差与 <strong>2.5 mA</strong> 比较。挂起和恢复时的瞬态另存波形。<a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Electrical">USB-IF 挂起电流修订说明</a></p>
-<h3 id="每台首件记录">每台首件记录</h3>
-<table>
-<thead>
-<tr>
-<th>状态和时间</th>
-<th>C5 电压／电流</th>
-<th>U5 IN／OUT／BAT 电压</th>
-<th>U1 VBUS 最低值</th>
-<th>EN1／EN2／CE</th>
-<th>BAT 有符号电流、温度及 HID 结果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>未布置仪器的项目记为未测。<a href="power-process.zh-CN.html">M05 供电余量计算</a>可用于比对压降。结论填入<a href="first-article.zh-CN.html">首件验收表</a>。</p>
+<p>脚本自动对超出 <code>100 mA</code> 的脉冲区域做线性积分（低于 <code>100 mA</code> 持续 <code>&gt; 100 µs</code> 视为分界）并与 <strong><code>50.0 µC</code></strong> USB-IF 上限比对（<a href="https://www.usb.org/sites/default/files/USB-IFTestProc1_3.pdf">USB-IF §B.4</a>）。将全部实测值归档至<a href="first-article.zh-CN.html">首件逐项验收表</a>。</p>
 </main></html>

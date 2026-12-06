@@ -1,145 +1,118 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 迁移至 HHKB 右下角</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="corner-review.html">English</a> | <a href="corner-review.zh-CN.html">中文</a></p>
-<h1 id="e73-迁移至-hhkb-右下角">E73 迁移至 HHKB 右下角</h1>
-<p><strong>已选定的开发方向，尚未放行生产。</strong> 后续开发使用<a href="../01-pcb/source/EC60-nRF52840.kicad_pro">右下角原生工程</a>和<a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-spec.json">可重放规格</a>，替代原右上角模组位置。该候选不是下单包，旧版右上角验收报告不能用于验收本版。</p>
-<p>仅 E73 模组安装在正面，利用 PCB 与定位板之间的空间。J4 USB 输入保留背面原姿态；J5 电源桥保留背面原坐标、旋转 180°，沿用已制作的 UDB-C-JSH C5 子板及其接口。1.6 mm 钢定位板和外壳外形保留。当前布局不需要额外切除右下角底壳；此前的背面安装试案无法保留要求的底壁余量。</p>
-<p><img src="corner-layout.zh-CN.png" alt="实际 PCB 几何及右下角放大图" /></p>
-<h2 id="受控修改">受控修改</h2>
-<p>以下统一使用 PCB 顶视坐标，单位为毫米，背面元件也不镜像标注。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 CORNER-07 右下角布局、布线与装配边界审查</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="corner-review.html">English</a> | 简体中文</p>
+<h1 id="e73-corner-07-右下角布局布线与装配边界审查">E73 CORNER-07 右下角布局、布线与装配边界审查</h1>
+<p><strong>当前选定开发基线（尚未放行量产）</strong>：<a href="../01-pcb/source/EC60-nRF52840.kicad_pro"><code>hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pro</code></a> 与 <a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-spec.json"><code>hardware/e73-corner-spec.json</code></a> 将 <code>E73-2G4M08S1C</code> 模组置于主板<strong>正面（<code>F.Cu</code>）<strong>未使用的标准 HHKB 右下角，其余 74 只实装元件保留在</strong>背面（<code>B.Cu</code>）</strong>，并原样复用 <strong>UDB C5 JSH</strong> 子板。</p>
+<p><img src="corner-layout.zh-CN.png" alt="CORNER-07 实际板图几何与右下角细节" /></p>
+<hr />
+<h2 id="1-受控器件坐标与核心布局规则">1. 受控器件坐标与核心布局规则</h2>
+<p>以下均为 KiCad 正面（<code>F.Cu</code>）视角毫米坐标：</p>
 <table>
 <thead>
 <tr>
 <th>位号</th>
-<th>原点 X、Y</th>
+<th>封装原点 <code>(X, Y) mm</code></th>
 <th>角度</th>
-<th>安装面</th>
+<th>贴装面与设计职责</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U1，E73-2G4M08S1C</td>
-<td>332、195</td>
-<td>0°</td>
-<td>正面</td>
+<td><code>U1</code> (<code>E73-2G4M08S1C</code>)</td>
+<td><code>(332.0, 195.0)</code></td>
+<td><code>0°</code></td>
+<td><strong>正面</strong>；模组本体占据 <code>X 332–350, Y 182–195 mm</code></td>
 </tr>
 <tr>
-<td>J4，USB 输入</td>
-<td>346.1、110.7</td>
-<td>90°</td>
-<td>背面，原位</td>
+<td><code>J4</code> (<code>USB_C5_INPUT</code>)</td>
+<td><code>(346.1, 110.7)</code></td>
+<td><code>90°</code></td>
+<td><strong>背面</strong>；保持原位连接 C5 四芯 USB 线束</td>
 </tr>
 <tr>
-<td>J5，电源桥</td>
-<td>335.5、117.5</td>
-<td>180°</td>
-<td>背面，旋转出线方向</td>
+<td><code>J5</code> (<code>USB_POWER_OUT</code>)</td>
+<td><code>(335.5, 117.5)</code></td>
+<td><code>180°</code></td>
+<td><strong>背面</strong>；朝前旋转 180° 避让 USB 线束（<a href="j5-repair.json"><code>e73-corner-j5-repair.json</code></a>）</td>
 </tr>
 <tr>
-<td>C30，3.3 V 大容量去耦</td>
-<td>327.8、187.8</td>
-<td>180°</td>
-<td>背面</td>
+<td><code>C30</code> (<code>10 µF</code> 0603)</td>
+<td><code>(327.8, 187.8)</code></td>
+<td><code>180°</code></td>
+<td><strong>背面</strong>；就近布置于 <code>U1.19</code> 供电出口旁（走线长约 <code>2.34 mm</code>）</td>
 </tr>
 <tr>
-<td>C31，3.3 V 去耦</td>
-<td>329，189.7</td>
-<td>180°</td>
-<td>背面</td>
+<td><code>C31</code> (<code>100 nF</code> 0402)</td>
+<td><code>(329.0, 189.7)</code></td>
+<td><code>180°</code></td>
+<td><strong>背面</strong>；<code>U1.19</code> 高频退耦电容（走线长约 <code>1.17 mm</code>）</td>
 </tr>
 <tr>
-<td>C32，VBUS 电容</td>
-<td>336.5、194</td>
-<td>180°</td>
-<td>背面</td>
+<td><code>C32</code> (<code>4.7 µF</code> 0603)</td>
+<td><code>(336.5, 194.0)</code></td>
+<td><code>180°</code></td>
+<td><strong>背面</strong>；紧邻 <code>U1.27</code> 的 <code>USB_5V</code> 退耦电容</td>
 </tr>
 <tr>
-<td>R24，COL14 下拉</td>
-<td>319、194</td>
-<td>−90°</td>
-<td>背面</td>
-</tr>
-<tr>
-<td>R25，COL13 下拉</td>
-<td>323、194</td>
-<td>180°</td>
-<td>背面</td>
+<td><code>R24</code>, <code>R25</code> (<code>100 kΩ</code> 0402)</td>
+<td><code>(319.0, 194.0)</code> / <code>(323.0, 194.0)</code></td>
+<td><code>−90°</code> / <code>180°</code></td>
+<td><strong>背面</strong>；有效键位共用的 <code>COL14</code>／<code>COL13</code> 列下拉电阻</td>
 </tr>
 </tbody>
 </table>
+<p>由 <a href="placement-check.json"><code>placement-check.json</code></a> 自动强制校验的不变量：</p>
 <ul>
-<li>仅移除 SW72／SW73 感应电极及其专用原理图支路。现有 60 键 HHKB 映射不使用这两处；它们是铜箔电极，不是少买两套 NiZ 轴体。</li>
-<li>保留 60 个有效感应位置、43 个模组焊盘用途、28 处已用安装孔和 H26 不安装规则。原生安装检查覆盖全部 29 个钻孔／槽孔：26 个 H 位号，以及板框封装内的 3 处孔槽；只检查 H 位号会漏掉后者。R24／R25 所属列仍有有效按键，必须保留。</li>
-<li>PCB 和冻结的板框封装同时删除旧右上角翼部，恢复原直边。</li>
-<li>USB 数据线改走背面配对线路，绕开原有侧边夹持区阻焊开窗，每根线使用一个普通通孔过孔，连接正面的短模组引出线。规划线宽 0.30 mm、中心距 0.50 mm。这些尺寸不等于经过认证的 90 Ω 层叠；全部线路完成后必须重新检查原生 DRC、参考地连通和阻抗。</li>
-<li>原右边缘 COL14 干线从 In2.Cu 改到 In1.Cu，通过原有通孔过孔连接，为背面 USB 保留相邻的 In2 地参考通道。有效感应焊盘及其网络不变。可重放规格列出被替换的铜箔及新路径，检查程序核对实际 PCB。</li>
-<li>保留 SH3 电池接口修补及当前电源级修补；这些部分的旧报告不能替代迁移后的整板验收。</li>
+<li><strong>完整保留 60 个有效 HHKB 电极</strong>：仅移除右下角未使用的 <code>SW72</code>／<code>SW73</code> 铜箔电极（非采购零件）；全部 60 个有效键位、43 个模组引脚网络及 29 处板载安装特征（<code>26 × H*</code>＋<code>3</code> 处板框槽孔；实际安装 <code>28</code> 套支柱，<code>H26</code> 留空）保持不变。</li>
+<li><strong>恢复 <code>285.0 × 94.6 mm</code> 平直右板边</strong>：去除早期右上角凸出天线翼。</li>
+<li><strong>成对参考地 USB 走线</strong>：背面 <code>B.Cu</code> 采用 <code>0.30 mm</code> 线宽、<code>0.50 mm</code> 中心距（<code>0.20 mm</code> 线距）紧耦合差分走线，将原右侧 <code>COL14</code> 干线从 <code>In2.Cu</code> 迁往 <code>In1.Cu</code> 以腾出连续无割裂的 <code>In2.Cu</code> 参考地走廊，末端经两个普通通孔换层接入 <code>U1</code>。</li>
+<li><strong>全板纯机械贯通过孔</strong>：包含 <strong>33</strong> 个模组／USB 扇出过孔与 <strong>86</strong> 个信号及修补过孔，合计 <strong>119</strong> 个新增 <code>0.50 / 0.30 mm</code> 双面盖油通孔（均不叠在 SMD 焊盘内；全板贯通过孔总数为 <strong>852</strong> 个）。</li>
 </ul>
-<h2 id="天线与装配限制">天线与装配限制</h2>
-<p>模组标称外形范围为 <strong>X 332–350、Y 182–195</strong>。暂定末端 3 mm 天线带为 <strong>X 347–350、Y 182–195</strong>，朝向右侧。规格还定义了延伸至板边的四层禁铜区。这是工程筛查假设，不是亿佰特认可的定量净空。</p>
-<p>钢定位板仍在天线带上方，投影覆盖标称 39 mm² 天线带；禁铜不能消除这块金属。2–3 米距离仍需实测验收。需向亿佰特确认净空，并在装配、正常手位及不同方向下测试。模组外形与有效电极没有投影重叠，也不能证明静电容扫描完全不受干扰。</p>
-<p>PCB 到定位板标称间隙为 4.6 mm。含焊锡及落座后的安装高度上限：U1／J4／J5 为 3.2 mm，C30／C32 为 1.0 mm，C31 为 0.65 mm，R24／R25 为 0.6 mm。这是装配检验要求，并非厂商最大高度认证；其中只有 U1 占用正面间隙。必须按最终板版核对 NiZ 底部凸缘／卡扣、卫星轴、全部紧固件、插头、拔插运动和柔性导线；元件包围盒检查不能替代完整装配检查。</p>
-<p>J4 和 C5 姿态保留，J5 保留坐标并反转出线方向，不要修改已制作的 C5 子板。现有线缆规格可作为输入，但完整装配及维修拔插仍需按本版复核后才能验收。电池维持带保护的单节 1600 mAh 包，外形包络 85 × 43 × 4.8 mm，供应商电气及保护参数仍待核实。</p>
-<h2 id="当前阶段验收记录">当前阶段验收记录</h2>
-<p>右下角布局将现有 100 nF／0402 的 C31 与 10 µF／0603 的 C30 一并移到模组 U1.19 供电脚附近，局部连接分别约 1.17 mm 与 2.34 mm，并移除旧右上角 +3.3 V 残余支路。<a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-routing.json">基础布线补丁</a>含 446 段线路、81 个过孔。<a href="j5-repair.json">J5 朝向修补</a>移除 12 项铜图元、加入 13 项。<a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-charge-trial.json">CORNER-05 供电补丁</a>重布三段供电线并调整 C42、C48 地孔，CORNER-06 调整 SW1.2 地孔，CORNER-07 进一步调整 D2 地孔、四个封装开窗，并通过<a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-c30-repair.json">C30 去耦迁位补丁</a>移除 5 段旧支路、新增 1 段 0.30 mm 底层 +3.3 V 走线（不新增过孔）。整板共 852 个机械贯通孔，其中 119 个新生成过孔为 33 个基础引出和 86 个布线／修补过孔，规格为 0.50／0.30 mm，两面盖油并避开贴片焊盘。原生检查为 0 条错误、0 项未连接、0 项原理图差异，另有 100 项非采购几何的庭院层提示。整机装配和投板仍待验收。</p>
+<hr />
+<h2 id="2-天线净空与垂直安装限高边界">2. 天线净空与垂直安装限高边界</h2>
+<ul>
+<li><strong>板载陶瓷天线区</strong>：<code>U1</code> 右端 <code>3 mm</code> 天线带（<code>X 347–350, Y 182–195 mm</code>，<code>39 mm²</code>）至右板边已设四层全净空禁布区。但上方 <code>1.60 mm</code> 304 不锈钢定位板在正投影上仍覆盖该 <code>39 mm²</code> 区域（垂直净距 <code>1.10 mm</code>）——实机测试流程与可选天线开窗定位板对比方案详见<a href="ble-first-article.zh-CN.html">2–3 m 蓝牙距离测试</a>。</li>
+<li><strong>器件安装限高（板间名义净高 <code>4.60 mm</code>）</strong>：计入焊锡后的最大允许高度为 <strong><code>3.2 mm</code></strong>（正面 <code>U1</code>；背面 <code>J2</code>／<code>J4</code>／<code>J5</code>）、<strong><code>1.0 mm</code></strong>（<code>C30</code>、<code>C32</code>、<code>C44</code>、<code>U6</code>）、<strong><code>0.65 mm</code></strong>（<code>C31</code>）与 <strong><code>0.60 mm</code></strong>（<code>R24</code>、<code>R25</code>、<code>R45–R47</code>）。</li>
+</ul>
+<hr />
+<h2 id="3-自动化检查结论与待测边界">3. 自动化检查结论与待测边界</h2>
 <table>
 <thead>
 <tr>
-<th>检查项</th>
-<th>当前证据及结论</th>
+<th>检查门类</th>
+<th>绑定证据与当前状态</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>有效按键及模组焊盘</td>
-<td><a href="placement-check.json">摆位检查</a>：60 个有效位置、43 个模组焊盘用途及变换坐标保留</td>
+<td><strong>布局与严格原生 DRC</strong></td>
+<td><a href="placement-check.json"><code>placement-check.json</code></a> —— <code>60</code> 键、<code>43</code> 模组脚、<code>0</code> DRC 错误、<code>0</code> 未连接、<code>0</code> 原理图差异（继承的 <code>100</code> 条非采购电极庭院警告已受控核验）</td>
 </tr>
 <tr>
-<td>严格原生 DRC</td>
-<td>同一报告：0 条违规错误、0 项原理图一致性差异；0 项未连接；机构、供应商和实物验收仍未完成</td>
+<td><strong>故障注入负向测试</strong></td>
+<td><a href="placement-faults.json"><code>placement-faults.json</code></a> —— 自动拦截错误 GPIO、电极重叠、天线区敷铜侵入及 <code>J5</code> 错误朝向</td>
 </tr>
 <tr>
-<td>普通过孔</td>
-<td>同一报告：33 个基础引出过孔及 81 个修补过孔，均为 0.50／0.30 mm 通孔、两面盖油且不与贴片铜焊盘重叠</td>
+<td><strong>USB 参考地与全地连通</strong></td>
+<td><a href="USB-reference.json"><code>USB-reference.json</code></a> —— <code>In2.Cu</code> 连续参考面与伴随地过孔全连通通过（<a href="usb-signal.zh-CN.html">阻抗模型</a>）</td>
 </tr>
 <tr>
-<td>USB 与接地</td>
-<td><a href="USB-reference.json">实际铜箔检查</a>：配对线路参考地、局部接地过孔及整板接地连通筛查通过；不代表阻抗或实物通信通过</td>
+<td><strong>三维器件与轴座包络</strong></td>
+<td><a href="local-models.json"><code>local-models.json</code></a> · <a href="corner-fit.json"><code>corner-fit.json</code></a> —— 在 <code>1.44–1.76 mm</code> 板厚区间避开 60 个 <code>16×16 mm</code> NiZ 轴座、6 个卫星轴座、3 条钢丝带及 28 套支柱</td>
 </tr>
 <tr>
-<td>元件模型及装配边界</td>
-<td><a href="local-models.json">J4／J5／C32 模型及焊脚检查</a>、<a href="corner-fit.json">元件与外壳／定位板边界检查</a>；完整 NiZ 细节和线束运动仍待检查</td>
-</tr>
-<tr>
-<td>当前电源走线及制板</td>
-<td><a href="power-process.zh-CN.html">CORNER-07 供电、压降及过孔开窗</a>已复核，电池与实际充电仍须样机验收</td>
-</tr>
-<tr>
-<td>校验器故障样本</td>
-<td><a href="placement-faults.json">摆位故障测试</a>：错误 GPIO、电极重叠、删除天线禁铜必须被拒绝</td>
-</tr>
-<tr>
-<td>固件与生产文件</td>
-<td><a href="../05-firmware/manifest.json">本板固件及来源清单</a>已构建并通过主机及链接产物回归；根目录旧镜像不匹配；尚未放行投板</td>
-</tr>
-<tr>
-<td>无线与电池实测</td>
-<td>钢板覆盖暂定天线带；射频、静电容噪声、实际电池参数、充放电与温升仍需确认／实测</td>
+<td><strong>电源、CAM 与固件</strong></td>
+<td><a href="power-process.zh-CN.html">功耗与工艺审查</a> · <a href="aperture-review.zh-CN.html">开口审查</a> · <a href="../05-firmware/manifest.json"><code>firmware/manifest.json</code></a> —— 自动化检查全部通过，实物首件验收仍待完成</td>
 </tr>
 </tbody>
 </table>
-<h2 id="重现及验收">重现及验收</h2>
-<p>在仓库根目录按顺序执行：</p>
-<pre><code class="language-sh">/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 scripts/build_e73_corner.py
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 scripts/check_e73_corner.py
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 scripts/test_e73_corner.py
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 scripts/export_e73_corner_geometry.py
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/check_e73_corner_usb.py --require-pass
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/check_e73_usb_local_models.py --base hardware/e73-hhkb-corner --work .assembly-work/e73-corner/models
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/check_e73_corner_fit.py
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/draw_e73_corner.py
+<hr />
+<h2 id="4-复现右下角工程检查命令">4. 复现右下角工程检查命令</h2>
+<p>在仓库根目录通过已配置的 <code>KICAD_PYTHON</code>（KiCad 10 <code>pcbnew</code>）与 <code>uv</code> 环境依次运行（<a href="https://github.com/wZuck/YETI60/blob/master/docs/development/README.zh-CN.md#22-kicadcad-%E4%B8%8E-cam-%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83">环境说明</a>）：</p>
+<pre><code class="language-sh">&quot;${KICAD_PYTHON:-python3}&quot; scripts/check_e73_corner.py --require-routed
+&quot;${KICAD_PYTHON:-python3}&quot; scripts/test_e73_corner.py
+&quot;${KICAD_PYTHON:-python3}&quot; scripts/export_e73_corner_geometry.py
+uv run --python &quot;${AUDIT_PYTHON:-3.12}&quot; --with-requirements requirements-audit.txt python scripts/check_e73_corner_usb.py --require-pass
+uv run --python &quot;${AUDIT_PYTHON:-3.12}&quot; --with-requirements requirements-audit.txt python scripts/check_e73_usb_local_models.py --base hardware/e73-hhkb-corner --work .assembly-work/e73-corner/models
+uv run --python &quot;${AUDIT_PYTHON:-3.12}&quot; --with-requirements requirements-audit.txt python scripts/check_e73_corner_fit.py
+uv run --python &quot;${AUDIT_PYTHON:-3.12}&quot; --with-requirements requirements-audit.txt python scripts/draw_e73_corner.py
 </code></pre>
-<p>检查器读取真实的原生焊盘用途、保留铜箔、有效感应多边形、模组焊盘板边支撑、安装孔、明确的数据线路、引出过孔及四层天线铜箔。严格 DRC 重新启用工程忽略的规则，并核对原理图一致性。只要仍有电气错误、未连接项或一致性差异，<code>--require-routed</code> 就必须返回非零；通过摆位检查不等于电气验收通过。</p>
-<p>装配检查采用保守元件包围盒，适用处计入普通 PCB 1.44–1.76 mm 厚度区间，并验证故意放错位置的样本必须被拒绝。它不验收详细 NiZ 塑料、柔性线束运动、结构强度及射频。故障测试会重新封存测试样本的文件哈希，要求实际几何／语义检查识别修改，避免只凭哈希拒绝。</p>
-<p>仅使用<a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-hhkb-corner/audit">候选审核目录</a>内与当前源文件绑定的报告。待完成项包括 USB 阻抗、整套机构／线束装拆公差、实物充电及供应商保护包复核。USB／蓝牙／静电容、充电、温升和距离的实物验收需要样机。源版本电子元件仍为 75 件：计划用库存 8 件、购买 67 件；机构仍需 60 套 NiZ 轴座／滑块、60 个胶碗和 60 个锥形弹簧。</p>
-<p>相邻机构检查使用明确的<strong>来料验收边界</strong>，并非厂商认证塑料模型：定位板下方 NiZ 轴座平面包络不超过 16 × 16 mm，卫星轴单侧不超过 8 × 14 mm，各计入每轴 0.2 mm 位置误差。检查涵盖 60 个轴座、6 个卫星轴侧座、3 条钢丝运动带和 28 处已安装支撑。来料必须满足这些边界；卡扣、胶碗预压和完整行程仍需样品。C31 安装高度上限为 0.65 mm。独立 USB 检查读取实际填充地铜及跨层地连接；重布线同时避开地铜间距和现有 0.254 mm 最小填充宽度，并以原生 PCB 故障注入验证参考铜缺口会被拒绝。</p>
-<p><a href="../04-assembly/harness-routing.zh-CN.html">当前九根导线检查</a>使用连续实体核对绝缘干涉、同束导线、实际针序及普通 PCB 厚度端点。理线固定件和完整维修运动仍是独立未通过项。M04 后部线槽只减少内部材料，原基线元件装配检查仍偏保守。</p>
 </main></html>

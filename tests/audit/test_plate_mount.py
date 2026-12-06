@@ -3,9 +3,13 @@
 import json,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts'))
-import ezdxf
-import check_yeti60_plate_mount as c
+try:
+ import ezdxf
+ import check_yeti60_plate_mount as c
+except ImportError:
+ ezdxf=None;c=None
 
+@unittest.skipIf(ezdxf is None,'Requires ezdxf (uv run --with-requirements requirements-audit.txt)')
 class PlateContract(unittest.TestCase):
  def setUp(self):self.s=ezdxf.readfile(c.SOURCE);self.t=ezdxf.readfile(c.TARGET);self.spec=json.loads(c.SPEC.read_text())
  def test_selected_geometry(self):self.assertEqual(c.verify(self.s,self.t,self.spec)['installed_mount_sets'],28)

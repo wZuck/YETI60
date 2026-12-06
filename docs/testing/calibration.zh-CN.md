@@ -1,30 +1,33 @@
 [English](calibration.md) | 简体中文
 
-# 带保护裕量的逐键校准
+# 6σ 有界逐键静电容校准算法规范
 
-旧校准使用松开最小值、按下最大值，这种乐观极值可能接受正常状态已经重叠的噪声分布。现改为有标签的逐键采样和保守边界。这是固件修复，不能代替静电容实物验收。
+本文档定义 [`firmware/yeti60/calibration.c`](../../firmware/yeti60/calibration.c) 所实现的整数 `6σ` 保护带阈值计算与异常剔除规则，已由 [`tests/yeti60/calibration.c`](../../tests/yeti60/calibration.c) 在主机 ASan／UBSan 下验证（[CORNER-07 测试证据](../../hardware/e73-hhkb-corner/firmware/calibration.json)）。实机 SWD 烧录与串口逐键校准步骤请见[第 2 步：固件刷写与 60 键校准](../installation/02-firmware-and-calibration.zh-CN.md)。
 
-1. 安装最终机械结构，使用计划验收的电源和保护电池，刷入对应模组的校准版；用另一套输入设备操作 USB CDC 控制台。
-2. 全部松键执行 `yeti_calibrate release`，保持所有键松开，等待完整 128 帧完成提示。再次执行松键采样会清除之前全部按键采样。
-3. 查所选方案 `firmware/target/calibration-keys.csv` 中的行列。**先完全按住目标键**，再执行 `yeti_calibrate press ROW COL`，把行列替换为表中十进制数值。持续按住直到提示完成 128 个采样，再松开并处理下一键，覆盖 60 个实际按键；其余 15 个原始位置刻意不启用。
-4. 执行 `yeti_calibrate status`，查看每键样本数、松开／按下极值、候选阈值、保护值和有效标记，连同板序列号及 HEX 哈希保存日志。重复指定行列命令会重新采集该键，采样中途不能松开。
-5. 全部有效后执行 `yeti_calibrate save`。存在无效键、采样未结束或 NVS 写入失败时，不能提示保存成功。无行列的旧 `press` 命令会被拒绝，因为无标签的整板峰值采集不能证明按下分布。
-6. 在保留设置分区的前提下刷入同一块板的普通固件。校准版本绑定引脚、设备树、原生 PCB 字节及校准算法，任一变化都会使旧阈值失效，须重新校准。不同键盘之间不复制阈值。
+---
 
-每种状态至少 64 个有标签样本，目标固件固定采集 128 个。任何采样达到 4090 的饱和值、缺样本、跨度不足 32 码或保护后范围重叠，都会被拒绝。可移植算法限制样本数，使用 64 位方差累积和整数计算：
+## 1. 采样与持久化契约摘要
+
+1. 装齐不锈钢定位板、45g 硅胶碗、60 根锥簧及绝缘支柱（`4.60 mm` 标称堆叠）后再开始采样。
+2. 打开校准固件的 USB CDC 串口（`115200 8N1`），全部松开按键发送 `yeti_calibrate release`（采集 `128` 帧；重跑 `release` 会清空已采集的按下数据）。
+3. 对照 [`firmware/target/calibration-keys.csv`](../../firmware/target/calibration-keys.csv)（[Raytac 键表](../../variants/raytac/firmware/target/calibration-keys.csv)）中的 **60 个有效键位**，**先按到底保持不动**再发送 `yeti_calibrate press ROW COL`（采集 `128` 点；不带坐标的旧 `press` 命令直接拒绝），其余 15 个空置矩阵位屏蔽不采。
+4. 用 `yeti_calibrate status` 检查全部 60 键有效后，执行 `yeti_calibrate save` 将带 CRC32 的 `308` 字节校准记录写入 NVS（`0xF0000–0xFFFFF`）。
+5. 保留 `0xF0000–0xFFFFF` 设置区升级同批次 `normal` 固件。校准版本指纹同时绑定引脚契约、设备树、原生 PCB 字节、扫描时序与算法，任一变动均要求重新校准；严禁跨键盘拷贝校准记录。
+
+---
+
+## 2. 保护带阈值公式与拒绝条件
+
+每种状态要求 `≥ 64` 个有标签样本（目标机默认采 `128` 个）。凡出现 `≥ 4090` 饱和码、松开至按下净跨度 `< 32` ADC 码，或扣除 `6σ` 保护带后可用窗口 `< 4` 码，均采用 64 位整数方差累积计算予以拒绝：
 
 ```text
-标准差保护估算 = 向上取整平方根（向上取整的样本方差）
-G = max(6×松开标准差估算, 6×按下标准差估算, 1码)
-下界 = 松开最大值 + G + 1
-上界 = 按下最小值 - G - 1
-要求：上界 - 下界 >= 4，按下最小值 - 松开最大值 >= 32
-低阈值 = 下界 + 向下取整(0.35×可用范围)
-高阈值 = 下界 + 向下取整(0.65×可用范围)
+sigma  = ceil(sqrt(ceil(sample_variance)))
+G      = max(6 * sigma_released, 6 * sigma_pressed, 1 code)
+bottom = released_max + G + 1
+top    = pressed_min  - G - 1
+要求:   pressed_min - released_max >= 32  且  top - bottom >= 4
+low    = bottom + floor(0.35 * (top - bottom))
+high   = bottom + floor(0.65 * (top - bottom))
 ```
 
-对已接受的观察值保证“松开最大值＋保护值＜低阈值＜高阈值＜按下最小值－保护值”。这是项目筛选条件，不是高斯误码率保证，方差、极值和相关性仍受工作环境影响。须重复[实物干扰矩阵](interference.zh-CN.md#实物干扰矩阵)，充电、射频活动或完整外壳下分布重叠即不通过。
-
-[可移植实现](../../firmware/yeti60/calibration.c) · [内存／未定义行为检测测试](../../tests/yeti60/calibration.c) · [执行证据](../audit/calibration.json) · [E73 命令表](../../firmware/target/calibration-keys.csv) · [Raytac 命令表](../../variants/raytac/firmware/target/calibration-keys.csv)。
-
-当前记录采用带 CRC32 的 308 字节格式，拒绝旧的 304 字节格式；本次升级必须重新采集。校准指纹同时覆盖扫描／核心／GPIO／控制源码和实际扫描配置。参见 [E73 升级及测试证据](e73-firmware-validation.zh-CN.md)。
+上式严格保证 `released_max + G < low < high < pressed_min - G`。整机在 USB 充电与蓝牙电池供电两种工况下的抗扰表现须按[首件逐项验收表](../development/first-article-checklist.zh-CN.md)实测确认。

@@ -1,48 +1,62 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 assembly views</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="assembly-views.zh-CN.html">Chinese</a></p>
-<h1 id="corner-07-assembly-views">CORNER-07 assembly views</h1>
-<p><img src="images/assembled.png" alt="Assembled YETI60" /></p>
-<p>The shell surfaces use the FELK60-based upper case, the M05 relieved trial bottom and its two access covers at their source dimensions. The steel plate uses the current NiZ DXF. The mainboard shows copper, solder mask, markings and drills from the selected native PCB. The illustrated finish, keycap profile and legends can differ from purchased parts.</p>
-<p><img src="images/exploded.png" alt="Exploded YETI60 with wiring and hardware" /></p>
-<p>Read the stack from the bottom case upward through the PCB, insulated standoffs, conical springs, silicone domes, steel plate, NiZ housings and sliders, upper case and caps. The illustration separates the wiring, battery and C5 from their installed positions so they can be seen. It shows the four feet together below the shell. Use the CAD and guides for slot assignments and installation datums.</p>
-<p>The exploded and interior views show the enlarged front guides in the relieved seats and the matching USB line route. The standard M05 shares the external shape, mounting stack and cover interfaces. <a href="../02-mechanical/service-case-m05/print-guide.html#m05-relieved-bottom-trial">Relieved trial assembly</a></p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 Installation, Assembly &amp; Calibration Roadmap</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="assembly-views.zh-CN.html">Chinese</a></p>
+<h1 id="e73-installation-assembly-calibration-roadmap">E73 Installation, Assembly &amp; Calibration Roadmap</h1>
+<p>This directory walks through building, flashing, calibrating, assembling, and servicing one <strong>YETI60 E73 (CORNER-07)</strong> keyboard from received parts. If you still need to buy components or submit PCB/3DP/CNC orders, start with the <a href="https://github.com/wZuck/YETI60/blob/master/docs/purchasing/README.md">Purchasing Guide</a>.</p>
+<p><img src="images/assembled.png" alt="Assembled YETI60 E73 CORNER-07" /></p>
+<blockquote>
+<p>[!TIP]
+<strong>No Enclosure Needed for Early Bench Bring-Up</strong>: Stages 1 and 2 (<code>3.3 V</code> bring-up, <code>J3</code> SWD flashing, USB enumeration, BLE pairing, and open-frame 60-key EC calibration) are performed <strong>outside the shell</strong> on insulating standoffs/supports. Never connect a real battery pack until open-bench power checks pass.</p>
+</blockquote>
+<hr />
+<h2 id="five-stage-installation-sequence">Five-Stage Installation Sequence</h2>
 <table>
 <thead>
 <tr>
-<th>Assembly stage</th>
-<th>Parts and reference</th>
+<th>Stage</th>
+<th>Guide</th>
+<th>Summary of Work</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1. Prepare the case and steel plate</td>
-<td>Inspect finished case dimensions, bores and switch opening samples. Prepare four M3 inserts and eight M2 inserts, including four for the access covers. Cut four gaskets for each of the two plate faces. <a href="../01-pcb/ordering-and-printing.html">Manufacturing instructions</a></td>
+<td><strong>Stage 1</strong></td>
+<td><strong><a href="pcb-bringup.html">Bare-PCB Soldering &amp; Bench Bring-Up</a></strong> · <a href="soldering.html">12-Step Illustrated Guide</a> (<a href="soldering.html">Web HTML</a>)</td>
+<td>Inspect bare PCB, reflow back-side <code>B.Paste</code> power/analog parts (<code>U5</code>, <code>U6</code> split thermal pads), reflow front-side <code>F.Paste</code> <code>U1</code> (<code>E73</code> hidden bottom lands), and verify current-limited <code>5 V → 3.3 V</code> rails</td>
 </tr>
 <tr>
-<td>2. Complete the mainboard</td>
-<td>Solder and inspect all 75 fitted references in the prescribed order. Keep the pack disconnected during initial tests. <a href="soldering.html">Illustrated bench guide</a></td>
+<td><strong>Stage 2</strong></td>
+<td><strong><a href="../05-firmware/installation.html">SWD Flashing, 60-Key Calibration &amp; BLE Operation</a></strong></td>
+<td>Program <code>calibrator.hex</code> via <code>J3</code> 6-pin pogo pads, fit the plate/domes/springs on an open bench, capture all 60 keys over USB serial, and upgrade to <code>normal.hex</code> while preserving <code>0xF0000–0xFFFFF</code> settings</td>
 </tr>
 <tr>
-<td>3. Dry-fit the sensing stack</td>
-<td>Use 60 NiZ housings/sliders, 60 domes, 60 springs and three plate stabilizer pairs. Fit two short wires and the centered 6U wire. Use 28 standoffs, 28 insulating discs, 28 washers and 28 M1.6 screws. Leave H26 unused. <a href="key-mechanism.html">Mechanism guide</a></td>
+<td><strong>Stage 3</strong></td>
+<td><strong><a href="../02-mechanical/service-case-m05/print-guide.html">M05 Shell Inspection, Inserts &amp; 9-Wire Harness</a></strong> · <a href="retainers.html">16 Retainers &amp; 17 Films</a></td>
+<td>Inspect cured SLA shells, finish bores and cold-bond <code>4 × M3</code> + <code>8 × M2</code> brass inserts, trim the 3 SLA guide carriers, cut 17 polyimide films, crimp/twist the 9-wire harness, and dry-fit with the inert pack gauge</td>
 </tr>
 <tr>
-<td>4. Flash and calibrate outside the shell</td>
-<td>Confirm USB and BLE behavior, save all 60 key baselines with the calibrator and load the normal image while preserving settings. <a href="../05-firmware/installation.html">Firmware installation</a></td>
+<td><strong>Stage 4</strong></td>
+<td><strong><a href="key-mechanism.html">Plate Coupon, NiZ Switches, Stabilizers &amp; Gasket Stack</a></strong></td>
+<td>Verify 1U/2.25U/6U coupon fit, clip 3 GMK plate stabilizer pairs + <code>95.25 mm</code> 6U wire, fit 60 NiZ housings/sliders/domes/conical springs, fasten 28 insulated standoffs (<code>H26</code> empty), and adhere <code>2.0 / 1.2 mm</code> gaskets</td>
 </tr>
 <tr>
-<td>5. Trial the M05 lower shell</td>
-<td>Install the existing C5 and an inert gauge for the pack. Temporarily locate the nine wires and 16 rigid guides and check both covers come off downward. <a href="../02-mechanical/service-case-m05/print-guide.html">M05 first-article guide</a></td>
-</tr>
-<tr>
-<td>6. Verify service and closure</td>
-<td>Release J2 then J4, park the plugs and lift the PCB and plate vertically. Reverse the sequence, check wire and pack clearance and verify the four M3 closure screws. <a href="../02-mechanical/service-case-m05/parking-guide.html">Parking supports and sequence</a></td>
+<td><strong>Stage 5</strong></td>
+<td><strong><a href="service-disassembly.html">Access Covers, Service Tools &amp; Safe Disassembly</a></strong> · <a href="../02-mechanical/service-case-m05/tool-guide.html">Parallel-Jaw Tool</a> · <a href="../02-mechanical/service-case-m05/parking-guide.html">Parking Supports</a></td>
+<td>Route/mate <code>J4</code>/<code>J2</code> through underside service ports, verify straight 25 mm vertical deck lift with parked connectors, close the shell with <code>4 × M3×5</code> screws + shims, and fit <code>J2</code>/<code>J4</code> covers + SKUF feet</td>
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="reference-3d-assembly-views">Reference 3D Assembly Views</h2>
+<p>The rendered views below bind the native CORNER-07 PCB (73 native component models + <code>U1</code>/<code>SW100</code> design envelopes; <a href="../06-validation/assembly-render.json"><code>renders/e73-corner-assembly/manifest.json</code></a>), <code>M01</code> stainless plate, FELK60-derived top shell, and <strong>M05 relieved-trial</strong> bottom shell with its 2 access covers and 9 routed wires at <code>1:1</code> millimetre scale.</p>
+<h3 id="1-exploded-stack-bottom-to-top">1. Exploded Stack (Bottom to Top)</h3>
+<p>Read upward: <code>J2</code>/<code>J4</code> covers and 4 SKUF feet → M05 bottom shell, C5 daughterboard, battery pack &amp; case guides → 9-wire harness → mainboard PCB → 28 insulated brass standoffs (<code>H26</code> omitted) → 60 conical springs &amp; 45g dome sheet → <code>1.60 mm</code> 304 stainless plate (<code>2.0 mm</code> lower / <code>1.2 mm</code> upper gaskets) → 3 plate-stabilizer pairs &amp; 60 NiZ housings/sliders → top shell → 60 keycaps.</p>
+<p><img src="images/exploded.png" alt="Exploded YETI60 with wiring and hardware" /></p>
+<h3 id="2-lower-shell-interior-seated-9-wire-route-pcb-hidden">2. Lower Shell Interior &amp; Seated 9-Wire Route (PCB Hidden)</h3>
+<p>Shows the seated C5 daughterboard, <code>85 × 43 × 4.8 mm</code> battery envelope, 16 rigid retainers (including enlarged front USB guides in relieved floor seats), and all 9 conductors (<code>4</code> USB + <code>2</code> power bridge + <code>3</code> battery leads). Note that the <code>PWR-*</code> clips shown mid-air mount to the underside of the hidden PCB.</p>
 <p><img src="images/interior.png" alt="C5, pack and nine-wire route before installing the PCB" /></p>
-<p>The interior view shows the installed geometry with the PCB hidden. Some clips in this view attach to the removed PCB. Match their installed Z positions and mating faces to the retainer STEP references. The nine wire centrelines come from the checked relieved-trial seated routes, with diameter set to the specified insulation limit.</p>
+<h3 id="3-m05-underside-removable-service-covers">3. M05 Underside &amp; Removable Service Covers</h3>
+<p>Shows the flush <code>J4</code> (left/wider, carries the right-rear foot recess) and <code>J2</code> (right/narrower) access covers secured by four low-head <code>M2 × 4 mm</code> screws.</p>
 <p><img src="images/case-underside.png" alt="M05 underside with both access covers installed" /></p>
-<p>The underside view shows the two seated covers and their four low-head screws before fitting the feet. The larger cover at the left of this underside view is J4. The narrower cover is J2.</p>
+<h3 id="4-mainboard-underside-bcu-populated-side">4. Mainboard Underside (<code>B.Cu</code> Populated Side)</h3>
+<p>All 74 non-module fitted components (<code>U2–U8</code>, <code>L1</code>, <code>F1</code>, <code>J1</code>, <code>J2</code>, <code>J4</code>, <code>J5</code>, <code>SW1</code>, <code>SW100</code>, <code>D2</code>, passives) and the <code>J3</code> 6-pad SWD target pattern sit on the underside; only <code>U1</code> (<code>E73-2G4M08S1C</code>) sits on the front lower-right corner.</p>
 <p><img src="images/pcb-underside.png" alt="Components on the mainboard underside" /></p>
-<p>The scene includes models for 73 fitted references. U1 and SW100 use the design envelopes. The five mating plugs, battery wrap, NiZ plastic, domes, springs, keycaps, stabilizers, gaskets and thread details are visual representations. Use the <a href="../06-validation/assembly-render.json">source manifest</a> to check the exact revision, model coverage and image hashes. Tool access and cable motion have separate <a href="../06-validation/case-service.html">case service checks</a>. Resin and tape performance, RF behavior and physical electrical acceptance remain open.</p>
 </main></html>

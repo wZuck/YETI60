@@ -1,48 +1,62 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 整机装配图</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="assembly-views.html">English</a> | 中文</p>
-<h1 id="corner-07-整机装配图">CORNER-07 整机装配图</h1>
-<p><img src="images/assembled.png" alt="装好的 YETI60" /></p>
-<p>外壳采用基于 FELK60 的上壳、M05 让位版底壳和两块检修盖，均按交付模型的原始尺寸渲染。钢定位板使用当前 NiZ 版 DXF。主板的铜层、阻焊、标记和钻孔来自当前原生 PCB。表面质感、键帽轮廓和字符是示意，采购成品可能有所不同。</p>
-<p><img src="images/exploded.png" alt="含线束和紧固件的 YETI60 爆炸图" /></p>
-<p>从底壳向上看，依次对应主板、绝缘隔柱、锥形弹簧、胶碗、钢定位板、NiZ 轴座与滑块、上壳和键帽。为了看清线束、电池和 C5 子板，爆炸图将它们移出安装位置。四个脚垫集中展示在外壳下方。各线槽和安装基准请查阅配套图纸及指南。</p>
-<p>爆炸图和内部视图显示让位座上的加大前端理线件及配套 USB 走线。标准 M05 与让位版共用外部轮廓、安装堆叠和检修盖接口。<a href="../02-mechanical/service-case-m05/print-guide.zh-CN.html#m05-%E8%AE%A9%E4%BD%8D%E7%89%88%E5%BA%95%E5%A3%B3%E8%AF%95%E5%88%B6">让位版装配</a></p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 安装、焊接与刷机校准总路线图</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="assembly-views.html">English</a> | 简体中文</p>
+<h1 id="e73-安装焊接与刷机校准总路线图">E73 安装、焊接与刷机校准总路线图</h1>
+<p>本目录按实际动手顺序指导你从收货散件完成一把 <strong>YETI60 E73 (CORNER-07)</strong> 键盘的空板焊接、SWD 刷机、60 键静电容校准、线束理线、整机合壳与底部检修拆装。若尚未买齐元件或未下发加工单，请先查阅<a href="https://github.com/wZuck/YETI60/blob/master/docs/purchasing/README.zh-CN.md">购买与制造指南</a>。</p>
+<p><img src="images/assembled.png" alt="YETI60 E73 CORNER-07 整机渲染" /></p>
+<blockquote>
+<p>[!TIP]
+<strong>前期调试与校准无需外壳</strong>：第 1 步与第 2 步（<code>3.3 V</code> 上电、背面 <code>J3</code> SWD 刷机、USB 枚举、蓝牙配对与 60 键静电容校准）全部在<strong>无外壳开放台架</strong>（绝缘垫高支撑）上完成。台架电源测试全部通过前，严禁接入真实锂电池包。</p>
+</blockquote>
+<hr />
+<h2 id="五阶段标准安装顺序">五阶段标准安装顺序</h2>
 <table>
 <thead>
 <tr>
-<th>装配阶段</th>
-<th>零件及对应说明</th>
+<th>阶段</th>
+<th>分册指南</th>
+<th>本阶段核心工作</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1. 准备外壳和钢定位板</td>
-<td>检查外壳成品尺寸、孔和轴座开口试片。准备 4 个 M3 及 8 个 M2 冷粘嵌件，M2 中有 4 个用于检修盖。定位板上下各裁 4 片垫条。<a href="../01-pcb/ordering-and-printing.zh-CN.html">制造要求</a></td>
+<td><strong>第 1 步</strong></td>
+<td><strong><a href="pcb-bringup.zh-CN.html">空板分步回流焊与台架上电</a></strong> · <a href="soldering.zh-CN.html">12 步图文教程</a>（<a href="soldering.zh-CN.html">网页版</a>）</td>
+<td>裸板外观与通断初检；先刷背面 <code>B.Paste</code> 焊电源与模拟器件（注意 <code>U5</code>、<code>U6</code> 分窗散热盘），再翻面刷正面 <code>F.Paste</code> 焊 <code>U1</code>（<code>E73</code> 底部隐藏焊盘），完成 <code>5 V → 3.3 V</code> 限流上电</td>
 </tr>
 <tr>
-<td>2. 焊装主板</td>
-<td>按顺序焊装并检查 75 个实装位号。初次上电时断开电池。<a href="soldering.zh-CN.html">图文台架教程</a></td>
+<td><strong>第 2 步</strong></td>
+<td><strong><a href="../05-firmware/installation.zh-CN.html">SWD 刷写、60 键校准与蓝牙操作</a></strong></td>
+<td>经 <code>J3</code> 6 触点弹簧针刷入 <code>calibrator.hex</code>；装好定位板／胶碗／锥簧后通过 USB 串口采集并保存全部 60 键阈值；以保留 <code>0xF0000–0xFFFFF</code> 设置分区的方式升级为 <code>normal.hex</code></td>
 </tr>
 <tr>
-<td>3. 试装感应机构</td>
-<td>准备 60 个 NiZ 轴座和滑块、60 个胶碗、60 根弹簧、三组钢板卫星轴。装两根短钢丝和一根居中 6U 钢丝。使用 28 个隔柱、28 片绝缘片、28 个垫片及 28 颗 M1.6 螺钉，H26 留空。<a href="key-mechanism.zh-CN.html">机构指南</a></td>
+<td><strong>第 3 步</strong></td>
+<td><strong><a href="../02-mechanical/service-case-m05/print-guide.zh-CN.html">M05 外壳修孔、嵌件与 9 芯线束制作</a></strong> · <a href="retainers.zh-CN.html">16 件理线件与 17 片胶膜</a></td>
+<td>核验后固化 SLA 壳体尺寸，精修盲孔并冷粘 <code>4 × M3</code>＋<code>8 × M2</code> 黄铜嵌件；切分精修 3 件理线件连体架、裁切 17 片聚酰亚胺胶膜；压接双绞 9 芯线束并用惰性电池量规无电干试装</td>
 </tr>
 <tr>
-<td>4. 在壳外刷写及校准</td>
-<td>核查 USB 和蓝牙功能。用校准固件保存全部 60 键的基线，再保留设置刷入正常固件。<a href="../05-firmware/installation.zh-CN.html">固件安装</a></td>
+<td><strong>第 4 步</strong></td>
+<td><strong><a href="key-mechanism.zh-CN.html">定位板试片、NiZ 轴体、卫星轴与垫片堆叠</a></strong></td>
+<td>用 1U／2.25U／6U 试片预检卡扣与行程；卡入 3 组 GMK 钢板卫星轴（含 <code>95.25 mm</code> 6U 钢丝）与 60 套 NiZ 轴座滑块；铺设 45g 胶碗与 60 根锥簧，锁紧 28 套绝缘支柱（<code>H26</code> 空置），粘贴 <code>2.0 / 1.2 mm</code> 上下垫条</td>
 </tr>
 <tr>
-<td>5. 试装底壳</td>
-<td>安装已有 C5 子板，用无电量块代表电池。按 <a href="../02-mechanical/service-case-m05/print-guide.zh-CN.html">M05 首件指南</a> 临时定位九根导线和 16 件刚性理线件，检查两块检修盖可下取。</td>
-</tr>
-<tr>
-<td>6. 核实装拆和合壳</td>
-<td>依次试拔 J2、J4，停放后垂直抬起主板和定位板。按相反顺序复装，检查线束和电池无拉扯或夹压，再验证四颗 M3 合壳螺钉。<a href="../02-mechanical/service-case-m05/parking-guide.zh-CN.html">停放支撑与动作顺序</a></td>
+<td><strong>第 5 步</strong></td>
+<td><strong><a href="service-disassembly.zh-CN.html">底部检修盖、拔插工具与安全拆机</a></strong> · <a href="../02-mechanical/service-case-m05/tool-guide.zh-CN.html">平行夹爪工具</a> · <a href="../02-mechanical/service-case-m05/parking-guide.zh-CN.html">插头停放支架</a></td>
+<td>经底壳检修窗插拔与停放 <code>J2</code>／<code>J4</code> 插头，验证 25 mm 垂直无干涉抬升；合上上壳锁紧 <code>4 × M3×5</code> 螺钉＋薄垫片，装回 <code>J2</code>／<code>J4</code> 封盖与 SKUF 脚垫</td>
 </tr>
 </tbody>
 </table>
-<p><img src="images/interior.png" alt="主板隐藏后可见的 C5、电池和九根导线" /></p>
-<p>底壳图将主板隐藏，以便查看线束的安装位置。图中部分夹件实际固定在主板底面，请按理线件 STEP 确定其 Z 高度和粘接面。九根导线的中心线来自已检查的让位版坐合路线，直径使用规定的绝缘外径上限。</p>
-<p><img src="images/case-underside.png" alt="M05 底部，两块检修盖均已装上" /></p>
-<p>这是安装脚垫前的底部视图。图左较宽的是 J4 盖，较窄的是 J2 盖。两块盖上共装四颗低头螺钉。</p>
-<p><img src="images/pcb-underside.png" alt="主板背面元件" /></p>
-<p>图内 73 个主板位号采用三维模型，U1 和 SW100 采用设计包络。五个配对插头、电池外皮、NiZ 塑料件、胶碗、弹簧、键帽、卫星轴、垫条和螺纹细节为示意。<a href="../06-validation/assembly-render.json">来源清单</a>记录具体版本、模型覆盖及图像校验值。工具空间和线束动作见<a href="../06-validation/case-service.zh-CN.html">关壳装拆检查</a>。树脂和胶带性能、射频及实物电气仍待验收。</p>
+<hr />
+<h2 id="整机三维装配参考视图">整机三维装配参考视图</h2>
+<p>以下渲染图严格绑定当前 CORNER-07 原生 PCB（73 只原生器件模型＋<code>U1</code>／<code>SW100</code> 包络代理；详见 <a href="../06-validation/assembly-render.json"><code>renders/e73-corner-assembly/manifest.json</code></a>）、<code>M01</code> 不锈钢定位板、派生 FELK60 上壳以及 <strong>M05 让位试装底壳</strong>（含两块检修盖与 9 根成型导线），全部保持 <code>1:1</code> 毫米原始尺寸。</p>
+<h3 id="1-整机爆炸堆叠图自下而上">1. 整机爆炸堆叠图（自下而上）</h3>
+<p>阅读顺序：<code>J2</code>／<code>J4</code> 检修盖与 4 贴脚垫 → M05 底壳、C5 子板、保护电池包与底壳理线件 → 9 芯内部线束 → 主板 PCB → 28 套带绝缘圆片的黄铜支柱（<code>H26</code> 不装）→ 60 根锥簧与 45g 硅胶碗 → <code>1.60 mm</code> 304 不锈钢定位板（下 <code>2.0 mm</code>／上 <code>1.2 mm</code> 垫条）→ 3 组钢板卫星轴与 60 套 NiZ 轴座滑块 → 上壳 → 60 颗键帽。</p>
+<p><img src="images/exploded.png" alt="YETI60 整机爆炸图" /></p>
+<h3 id="2-底壳内部与-9-芯线束就位视图隐藏主板">2. 底壳内部与 9 芯线束就位视图（隐藏主板）</h3>
+<p>展示 C5 子板、<code>85 × 43 × 4.8 mm</code> 电池包络、16 件刚性理线件（含落入让位沉槽的前部加大 USB 理线件）以及 9 根导线的就位走向（注：悬空的 <code>PWR-*</code> 卡扣实际粘接在被隐藏的主板底面）。</p>
+<p><img src="images/interior.png" alt="安装主板前的底壳内部线束走向" /></p>
+<h3 id="3-m05-底壳背面与可拆检修盖">3. M05 底壳背面与可拆检修盖</h3>
+<p>展示用 4 颗低头 <code>M2 × 4 mm</code> 螺钉齐平锁紧的两块检修盖：左侧较宽的一块为 <code>J4</code> 盖（自带右后脚垫槽），右侧较窄的一块为 <code>J2</code> 盖。</p>
+<p><img src="images/case-underside.png" alt="安装两块检修盖后的 M05 底面视图" /></p>
+<h3 id="4-主板背面器件布局bcu-贴装面">4. 主板背面器件布局（<code>B.Cu</code> 贴装面）</h3>
+<p>除 <code>U1</code>（<code>E73-2G4M08S1C</code>）位于正面右下角外，其余全部 74 只实装元件（<code>U2–U8</code>、<code>L1</code>、<code>F1</code>、<code>J1</code>、<code>J2</code>、<code>J4</code>、<code>J5</code>、<code>SW1</code>、<code>SW100</code>、<code>D2</code> 及阻容）与 <code>J3</code> 6 触点 SWD 焊盘均位于主板背面。</p>
+<p><img src="images/pcb-underside.png" alt="主板背面实装器件视图" /></p>
 </main></html>

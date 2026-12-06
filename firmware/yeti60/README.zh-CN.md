@@ -1,28 +1,27 @@
-# YETI60 nRF52840 控制核心模拟
+[English](README.md) | 简体中文
 
-[英文](README.md) | 简体中文
+# YETI60 可移植 nRF52840 静电容控制核心
 
-`core.c` 是按当前 E73-2G4M08S1C 引脚设计的新可移植控制核心。`board_pins.h` 从原理图 XML 和模块引脚契约生成；扫描使用 P0.28/AIN4，电池测量使用 P0.05/AIN3。
+`core.c` 与 `calibration.c` 实现与硬件平台解耦的静电容矩阵扫描状态机、双帧滞回消抖、`6σ` 有界校准、模拟前端空闲门控（`yeti_afe()`）以及 USB／蓝牙切换清键逻辑。`board_pins.h` 从原理图 XML 与 E73-2G4M08S1C 引脚契约自动生成（扫描通道 `P0.28 / AIN4`，电池采样 `P0.05 / AIN3`）。
 
-在项目根目录运行：
+---
+
+## 主机 ASan/UBSan 模拟验证与覆盖面
+
+在仓库根目录校验 CORNER-07 引脚契约或执行完整隔离构建与 ASan／UBSan 主机测试：
 
 ```sh
-python3 scripts/generate_yeti60_pin_contract.py --check
-python3 scripts/simulate_yeti60_firmware.py
+python3 scripts/build_e73_corner_firmware.py --prepare-only
+python3 scripts/build_e73_corner_firmware.py --development-build
 ```
 
-测试将实际核心 C 源码编入主机程序，并启用 ASan/UBSan。覆盖全部 75 个扫描位置、多路选择器地址及分组、开漏充放电顺序、单行驱动、等待时序、滞回与两帧去抖、ADC 故障中止整帧及释放按键、模拟前端断电高阻、USB100/USB500/挂起控制、按住按键时 USB/BLE 报告切换、启动协议溢出、发送失败重试、重入排除和电池分压开启后 50 ms 等待。固定种子的 2000 帧噪声场景检查滞回带内的逻辑行为。
+主机测试（`tests/yeti60/sim.c`）在开启 AddressSanitizer 与 UndefinedBehaviorSanitizer 下编译真实 C 核心源码，覆盖：
+- 全部 75 个矩阵交叉点（`5 × 15`）、两片 `74HC4051` 地址与使能时序、单行激励及显式放电／建立／采样等待；
+- 双阈值滞回、两帧按下／释放消抖以及固定种子的 `2,000` 帧滞回带内噪声稳定性；
+- ADC 故障整帧原子中止与清键、`U8`（`AFE_3V3`）断电门控与唤醒等待、`USB100`／`USB500`／挂起控制、按住按键切换 USB↔BLE 时防卡键重试、6 键无冲上限、电池 `1 MΩ : 1 MΩ` 分压开启 `50 ms` 建立等待（`0.6 V` 基准、`1/6` 增益）以及同步回调重入拦截。
 
-核心还检查 HAL／配置自引用重新初始化、无效 USB 模式值，以及切换输出时旧主机清键失败后的重试。`yeti_afe()` 可在保持 `powered` 状态和按键矩阵的同时关断 U8／AFE_3V3；关断后 `yeti_scan()` 拒绝扫描，重新上电时等待配置的稳定时间。主机测试覆盖关断、拒绝扫描和恢复。成功扫描帧导出为 [CSV 轨迹](../../docs/audit/yeti60-firmware-trace.csv)，并提供[根据轨迹绘制的图表](../../renders/yeti60-firmware/README.zh-CN.md)。
+---
 
-## 限制
+## 边界说明与板级集成
 
-这是模拟 GPIO、ADC、HID 传输接口的主机执行，**不是** nRF52840 目标固件、寄存器／指令模拟、USB 枚举或蓝牙配对／无线测试。`usage[][]` 由调用者传入，测试键码不是完整 HHKB 键位。应用层、硬件 HAL 和真正 USB/BLE 栈仍需接入。
-
-阈值和等待时间均为示例配置，不能作为实物校准结果。电池换算假定 12 位 SAADC、0.6 V 参考、1/6 增益及 1M:1M 分压；硬件必须正确配置并串行使用共享 ADC。USB 电流限制须遵循枚举授权，NTC 保护由充电芯片硬件承担。
-
-结果与源码哈希见 [模拟报告](../../docs/audit/yeti60-firmware-simulation.json)。原 GPL EC60 源码保留在 `EC60` 子模块，重复历史测试不再进入当前流程。
-
-核心由单一执行上下文持有，其他线程或中断请求应排队。忙标记拒绝同步回调重入，并非原子线程锁。GPIO、等待和 HID 回调必须正常返回；初始化要求核心静止。测试覆盖初始化、供电、连接和扫描回调期间的重入拒绝，包括故障报告。
-
-[目标模块](../target/README.zh-CN.md)现通过 nRF GPIO／SAADC 驱动使用本核心，输出由 ZMK 处理。主机测试、目标构建与实物证据分别记录。
+主机模拟通过打桩回调检验 C 控制逻辑，真实 nRF52840 GPIO／SAADC 驱动与 ZMK USB／蓝牙协议栈由 [`../target/`](../target/README.zh-CN.md) 接入。CORNER-07 已发布的模拟结果与源码哈希保存在 [`hardware/e73-hhkb-corner/firmware/yeti60-firmware-simulation.json`](../../hardware/e73-hhkb-corner/firmware/yeti60-firmware-simulation.json)。

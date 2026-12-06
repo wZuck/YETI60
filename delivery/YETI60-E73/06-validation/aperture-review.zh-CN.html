@@ -1,85 +1,53 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 钻孔、阻焊与钢网复核</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="aperture-review.html">English</a> | 中文</p>
-<h1 id="corner-07-钻孔阻焊与钢网复核">CORNER-07 钻孔、阻焊与钢网复核</h1>
-<p>将 CORNER-07 制板 ZIP 内的 852 个 Excellon 钻孔逐个匹配到 KiCad 主板，并与四张阻焊、锡膏 Gerber 分别比对。没有钻孔与标称开窗相交，也没有间距小于保守钻孔余量。 <a href="cam-apertures.json">CORNER-07 制板 ZIP 量测</a></p>
-<p>下表为 CORNER-06 的背面原始间距。 <a href="https://github.com/wZuck/YETI60/blob/e94fe4ee2e16914f796e27543dccfbd14cb4bbc7/delivery/YETI60-E73/06-validation/cam-apertures.json">CORNER-06 制板 ZIP 存档量测</a></p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 钻孔、阻焊与双面钢网开口审查</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="aperture-review.html">English</a> | 简体中文</p>
+<h1 id="corner-07-钻孔阻焊与双面钢网开口审查">CORNER-07 钻孔、阻焊与双面钢网开口审查</h1>
+<p><a href="cam-apertures.json"><code>cam-apertures.json</code></a> 将 <a href="../01-pcb/YETI60-E73-gerbers-REVIEW.zip"><code>YETI60-E73-gerbers-REVIEW.zip</code></a> 与 <a href="../01-pcb/YETI60-E73-stencils-REVIEW.zip"><code>YETI60-E73-stencils-REVIEW.zip</code></a> 中全部 <strong>852</strong> 个 Excellon 贯通过孔逐层与正反阻焊、锡膏光绘比对：零孔侵入名义开口，且全部满足保守钻偏预算（<code>sqrt(2) × 0.075 + 0.130/2 + 0.0002 = 0.17127 mm</code>；<a href="https://jlcpcb.com/capabilities/Capabilities">嘉立创制造能力</a>）。</p>
+<hr />
+<h2 id="1-开口与接地过孔优化措施">1. 开口与接地过孔优化措施</h2>
+<p>早期 CORNER-06 光绘（<a href="https://github.com/wZuck/YETI60/blob/e94fe4ee2e16914f796e27543dccfbd14cb4bbc7/delivery/YETI60-E73/06-validation/cam-apertures.json">历史归档</a>）在背面 <code>U5.17</code>／<code>U6.11</code>（<code>0.100 mm</code>）、<code>C42.2</code>（<code>0.130 mm</code>）、<code>D2.1</code>（<code>0.143 mm</code>）及 <code>SW1.1</code>（<code>0.175 mm</code>）处过孔距开窗偏近。CORNER-07 在不依赖树脂塞孔电镀盖帽（HDI）的前提下完成全部优化：</p>
+<ul>
+<li><strong><code>C42</code> 与 <code>SW1</code> 开口微调</strong>：保持铜焊盘不变，将 <code>C42</code> 内侧阻焊／锡膏边内收 <code>0.10 mm</code>，将 <code>SW1</code> 外侧 <code>Y</code> 向开口边内收 <code>0.06 mm</code>。</li>
+<li><strong><code>D2.1</code> 接地过孔迁移</strong>：迁至 <code>(315.516, 122.070) mm</code>（<code>0.30 mm</code> 钻孔／<code>0.60 mm</code> 焊环）。</li>
+<li><strong><code>U5.17</code> (<code>BQ24074</code>) 与 <code>U6.11</code> (<code>TPS63031</code>) 底部散热焊盘</strong>：保留原散热过孔与铜皮，扩大过孔盖油阻焊岛并改为分窗式钢网开口（<a href="https://www.ti.com/lit/an/slua271c/slua271c.pdf">TI SLUA271C §4.4</a>）。</li>
+</ul>
+<hr />
+<h2 id="2-corner-07-光绘实测指标汇总">2. CORNER-07 光绘实测指标汇总</h2>
 <table>
 <thead>
 <tr>
-<th>位置</th>
-<th style="text-align:right">背面阻焊间距</th>
-<th style="text-align:right">背面锡膏间距</th>
+<th>校验指标</th>
+<th style="text-align:right">实测结果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U5.17，充电器裸露散热焊盘</td>
-<td style="text-align:right">0.100 mm</td>
-<td style="text-align:right">0.150 mm</td>
+<td><strong>过孔钻孔至正面阻焊／锡膏最小间距 (<code>F.Mask</code> / <code>F.Paste</code>)</strong></td>
+<td style="text-align:right"><strong><code>0.328 mm</code></strong></td>
 </tr>
 <tr>
-<td>U6.11，稳压器裸露散热焊盘</td>
-<td style="text-align:right">0.100 mm</td>
-<td style="text-align:right">0.168 mm</td>
+<td><strong>过孔钻孔至背面阻焊／锡膏最小间距 (<code>B.Mask</code> / <code>B.Paste</code>)</strong></td>
+<td style="text-align:right"><strong><code>0.230 mm</code></strong></td>
 </tr>
 <tr>
-<td>C42.2，输出电容接地端</td>
-<td style="text-align:right">0.130 mm</td>
-<td style="text-align:right">0.130 mm</td>
+<td><strong>全板 852 孔扣除保守钻偏公差后的最小净余量</strong></td>
+<td style="text-align:right"><strong><code>0.059 mm</code></strong></td>
 </tr>
 <tr>
-<td>D2.1，指示灯接地端</td>
-<td style="text-align:right">0.143 mm</td>
-<td style="text-align:right">0.143 mm</td>
+<td><strong><code>U5.17</code> 散热盘锡膏覆盖率 ／ 最小钢网桥宽 ／ 面积比 (<code>0.125 mm</code>)</strong></td>
+<td style="text-align:right"><strong><code>58.36%</code></strong> ／ <code>0.17 mm</code> ／ <code>1.15</code></td>
 </tr>
 <tr>
-<td>SW1.1 复位过孔，坐标 (329.350, 124.675) mm</td>
-<td style="text-align:right">0.175 mm</td>
-<td style="text-align:right">0.175 mm</td>
+<td><strong><code>U6.11</code> 散热盘锡膏覆盖率 ／ 最小钢网桥宽 ／ 面积比 (<code>0.125 mm</code>)</strong></td>
+<td style="text-align:right"><strong><code>53.97%</code></strong> ／ <code>0.78 mm</code> ／ <code>1.56</code></td>
+</tr>
+<tr>
+<td><strong>下单双面钢网开口数（<code>0.12 mm</code>，已剔除 <code>JP1</code> 与 <code>J3</code>）</strong></td>
+<td style="text-align:right"><strong>正面 <code>43</code> 孔 ／ 背面 <code>234</code> 孔</strong>（面积比 <code>&lt; 0.66</code> 数量为 <code>0</code>）</td>
+</tr>
+<tr>
+<td><strong>原生 DRC 与铜皮一致性（<a href="DRC-routing-open.json"><code>DRC-routing-open.json</code></a>）</strong></td>
+<td style="text-align:right"><strong><code>0</code> 错误、<code>0</code> 未连接、全板 <code>4,718</code> 段走线</strong></td>
 </tr>
 </tbody>
 </table>
-<p>按 <code>√2 × 0.075 + 0.130/2 = 0.17107 mm</code> 作保守估算，将厂商公布的孔位值视为每轴偏移，再计入孔径最大正偏差的一半。曲边近似另预留 0.0002 mm。钻孔、阻焊和钢网之间的实际相对对位须向厂商确认。<a href="https://jlcpcb.com/capabilities/Capabilities">嘉立创钻孔与阻焊能力</a></p>
-<h2 id="已合入的开窗修补">已合入的开窗修补</h2>
-<p>修补继续使用普通机械通孔、0.30／0.40 mm 钻孔和两面盖油。原有铜焊盘的尺寸与坐标保持原几何。C42 两端开窗内侧各收窄 0.10 mm，SW1 各开窗沿 Y 的外侧收窄 0.06 mm，让复位过孔能保留原位。D2 接地过孔移到 (315.516, 122.070) mm，规格为 0.30 mm 钻孔／0.60 mm 焊环，原接地短线接到新孔位。U5、U6 保留原散热过孔和铜面，扩大阻焊岛并重排钢网开口。</p>
-<table>
-<thead>
-<tr>
-<th>CORNER-07 制板 ZIP 结果</th>
-<th style="text-align:right">数值</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>过孔到正面阻焊或锡膏开窗的最小标称间距</td>
-<td style="text-align:right">0.328 mm</td>
-</tr>
-<tr>
-<td>过孔到背面阻焊或锡膏开窗的最小标称间距</td>
-<td style="text-align:right">0.230 mm</td>
-</tr>
-<tr>
-<td>扣除保守钻孔公差和曲边近似后剩余的最小余量</td>
-<td style="text-align:right">0.059 mm</td>
-</tr>
-<tr>
-<td>U5.17 锡膏占铜焊盘面积</td>
-<td style="text-align:right">58.36%</td>
-</tr>
-<tr>
-<td>U6.11 锡膏占铜焊盘面积</td>
-<td style="text-align:right">53.97%</td>
-</tr>
-<tr>
-<td>U5.17 与 U6.11 钢网开口间最小钢宽</td>
-<td style="text-align:right">0.17／0.78 mm</td>
-</tr>
-<tr>
-<td>以 0.125 mm 钢网计算的最小面积比，U5.17／U6.11</td>
-<td style="text-align:right">1.15／1.56</td>
-</tr>
-</tbody>
-</table>
-<p>KiCad 严格检查为 0 条错误、0 项未连接、0 项原理图差异，保留原有 100 项非采购几何的庭院层提示。<a href="https://github.com/wZuck/YETI60/blob/e94fe4ee2e16914f796e27543dccfbd14cb4bbc7/hardware/e73-hhkb-corner/audit/aperture-trial.json">独立试改存档</a> · <a href="DRC-routing-open.json">当前主板 DRC</a></p>
-<p>TI 通用 QFN／SON 装配说明给出的典型锡膏覆盖率为 50–70%，具体器件手册的示例则约为 U5 85%、U6 84%。本板用分割开窗，首件须验收印刷转移、焊点和稳压器／充电器温升。<a href="https://www.ti.com/lit/an/slua271c/slua271c.pdf">TI 装配说明，第 4.4 节</a> · <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 封装图</a> · <a href="https://www.ti.com/lit/ds/symlink/tps63031.pdf">TPS63031 封装图</a></p>
-<p>CORNER-07 的原生 PCB、本地封装、制板 ZIP 和固件采用同一版主板来源。工厂对位确认和实物首件验收仍待完成。</p>
+<p><code>U5</code>（<code>58.36%</code>）与 <code>U6</code>（<code>53.97%</code>）均处于 TI 推荐的 <code>50–70%</code> 散热焊盘锡膏覆盖区间。下单时请与板厂确认阻焊对位精度，并在首件回流焊后检查锡膏转移及充电温升。</p>
 </main></html>

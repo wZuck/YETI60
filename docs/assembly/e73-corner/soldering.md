@@ -202,7 +202,7 @@ Complete hot work and cleaning first. Follow the NiZ/steel-plate stabilizer guid
 
 ## Related instructions and sources
 
-[NiZ / plate](../../build/key-mechanism.md) · [Firmware](../../testing/e73-corner-firmware.md)
+[NiZ / plate](../../installation/04-switches-and-plate.md) · [Firmware](../../installation/02-firmware-and-calibration.md)
 
 [TI BQ24074](https://www.ti.com/lit/ds/symlink/bq24074.pdf)
 [TI TPS63031](https://www.ti.com/lit/ds/symlink/tps63031.pdf)

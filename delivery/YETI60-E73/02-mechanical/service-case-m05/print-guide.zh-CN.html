@@ -1,285 +1,104 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 的 M05 维修口试制件</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../../index.zh-CN.html">返回交付目录</a></header><p><a href="print-guide.html">English</a> | 中文</p>
-<h1 id="e73-的-m05-维修口试制件">E73 的 M05 维修口试制件</h1>
-<p>M05 为 CORNER-06 的装拆试验增加两个可拆盖。它保留 M04 的外形尺寸、脚垫位置及上壳、钢定位板和 C5 子板的安装基准。右后脚垫槽完整位于 J4 封盖上，拆盖时脚垫一起取下。CORNER-07 的首件装配使用这套 M05 配置。</p>
-<p><img src="../../06-validation/m05-access-exploded.png" alt="拆开 J2 与 J4 封盖后的 M05 底面" /></p>
-<h2 id="一套试制件需要的文件和材料">一套试制件需要的文件和材料</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 3 步：M05 外壳验收、冷粘嵌件与 9 芯线束制作</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../../index.zh-CN.html">返回交付目录</a></header><p><a href="print-guide.html">English</a> | 简体中文</p>
+<h1 id="第-3-步m05-外壳验收冷粘嵌件与-9-芯线束制作">第 3 步：M05 外壳验收、冷粘嵌件与 9 芯线束制作</h1>
+<p>本文档指导你对完全后固化的 <strong>M05</strong> SLA 外壳零件进行尺寸首检、精修盲孔并冷粘黄铜嵌件、压接双绞配套 <strong>9 芯 SH 线束</strong>，并在装入带电主板前使用惰性电池量规完成无电干试装。</p>
+<ul>
+<li><strong>SLA 打印文件与下单参数</strong>：<a href="../../01-pcb/ordering-and-printing.zh-CN.html#m05-%E8%AE%A9%E4%BD%8D%E7%89%88-stl-%E4%B8%8A%E4%BC%A0%E6%B8%85%E5%8D%95">PCB、钢网与 3D 打印下单指南</a></li>
+<li><strong>理线件连体毛坯精修与胶膜裁切</strong>：<a href="../../04-assembly/retainers.zh-CN.html">16 件刚性理线件与 17 片胶膜详解</a></li>
+</ul>
+<p><img src="../../06-validation/m05-access-exploded.png" alt="拆下 J2 与 J4 检修盖后的 M05 底壳视图" /></p>
+<hr />
+<h2 id="1-树脂壳体到货首检盲孔精修与冷粘黄铜嵌件">1. 树脂壳体到货首检、盲孔精修与冷粘黄铜嵌件</h2>
+<p>普通 SLA 公差（<code>100 mm</code> 内 <code>±0.20 mm</code>、超 <code>100 mm</code> <code>±0.30%</code>、孔径 <code>±0.30 mm</code>；<a href="https://jlc3dp.com/help/article/3d-printing-design-guideline">JLC3DP §10</a>）宽于本项目功能基准面要求的 <strong><code>±0.15 mm</code></strong>（<a href="../../06-validation/m05-print-fit.json"><code>m05-print-fit.json</code></a>）。粘接嵌件前，请先逐项核验全部四件后固化壳体（上壳、<code>bottom-m05</code> 或让位底壳、<code>cover-J2</code>、<code>cover-J4</code>）：</p>
 <table>
 <thead>
 <tr>
-<th>零件</th>
-<th style="text-align:right">数量</th>
-<th>文件或规格</th>
+<th>检查部位</th>
+<th>到货核验与底孔精修目标</th>
+<th>对应安装的紧固件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>FELK60 尺寸上壳</td>
-<td style="text-align:right">1</td>
-<td><a href="../top.stl">打印 STL</a> · <a href="../top.step">STEP</a></td>
+<td><strong>上下壳止口配合与 4 处 M3 合壳孔</strong></td>
+<td>标称孔距 <code>300 × 90 mm</code>，底壳通孔 <code>Ø3.40 mm</code>；徒手合壳核对两条对角线后，将上壳 4 处盲孔带限深精修至 <strong><code>Ø4.85 ±0.05 mm × 深 3.50 mm</code></strong></td>
+<td>冷粘 <code>4 × M3×0.5</code> 滚花黄铜嵌件（<code>OD 4.6 × 3.0 mm</code>）；合壳用 <code>4 × M3×5</code> 螺钉＋<code>0.30 mm</code> 平垫（<code>OD 5.5–5.8 mm</code>）</td>
 </tr>
 <tr>
-<td>M05 底壳</td>
-<td style="text-align:right">1</td>
-<td><a href="bottom-m05-REVIEW.stl">打印 STL</a> · <a href="bottom-m05-REVIEW.step">STEP</a></td>
+<td><strong>可选：M3 底壳通孔干涉扩孔精修</strong></td>
+<td>仅当上下壳止口徒手贴合良好、但 <code>M3×5</code> 螺钉穿过底壳通孔（原孔 <code>≤Ø3.70 mm</code>）别劲时：在空底壳上以原导孔定心同轴扩孔至通孔 <strong><code>Ø3.90 ±0.05 mm</code></strong>、沉头孔 <strong><code>Ø6.80 ±0.05 mm</code></strong>（保持 <code>Z = 2.59 mm</code> 座面深度不变）</td>
+<td>扩孔后外侧最小剩余树脂壁厚仍 <code>≥0.50 mm</code>，座面厚 <code>2.15 mm</code></td>
 </tr>
 <tr>
-<td>J2 封盖</td>
-<td style="text-align:right">1</td>
-<td><a href="cover-J2-REVIEW.stl">打印 STL</a> · <a href="cover-J2-REVIEW.step">STEP</a></td>
+<td><strong>C5 子板安装座与 USB-C 插口</strong></td>
+<td>核对 <code>14 × 12.5 mm</code> 孔距，断电试插外部 USB-C 数据线确认插到底不刮擦壳体；将 4 处盲孔精修至 <strong><code>Ø3.35 ±0.05 mm × 深 2.90 mm</code></strong></td>
+<td>冷粘 <code>4 × M2×0.4</code> 黄铜嵌件（<code>OD 3.2 × 2.5 mm</code>）；用 <code>4 × M2×4</code> 螺钉＋<code>0.30 mm</code> 绝缘垫片固定 C5</td>
 </tr>
 <tr>
-<td>J4 封盖</td>
-<td style="text-align:right">1</td>
-<td><a href="cover-J4-REVIEW.stl">打印 STL</a> · <a href="cover-J4-REVIEW.step">STEP</a></td>
-</tr>
-<tr>
-<td>电池试装量块</td>
-<td style="text-align:right">干试装用 1 个</td>
-<td><a href="pack-gauge/M05-inert-pack-gauge.stl">打印 STL</a> · <a href="pack-gauge/M05-inert-pack-gauge.step">STEP</a></td>
-</tr>
-<tr>
-<td>封盖螺钉</td>
-<td style="text-align:right">4</td>
-<td>M2 × 0.4，头下长度 4 mm，带平底承压面的低头内六角。头部直径 ≤3.90 mm，高度 ≤1.50 mm。SUNCO M2 低头系列的标称头部尺寸为 Ø3.8 × 1.3 mm。<a href="https://th.misumi-ec.com/en/vona2/detail/221005676582/?Tab=codeList">厂商尺寸表</a></td>
-</tr>
-<tr>
-<td>封盖螺纹嵌件</td>
-<td style="text-align:right">4</td>
-<td>M2 × 0.4，滚花黄铜，Ø3.2 × 2.5 mm，与 C5 规格相同。另备四枚，孔深按本页施工。</td>
-</tr>
-<tr>
-<td>胶和脚垫</td>
-<td style="text-align:right">按需</td>
-<td>用外壳规定的冷粘胶固定嵌件。使用整机清单中的四个脚垫，其中一个装在 J4 封盖上。</td>
-</tr>
-<tr>
-<td>平行夹头工具</td>
-<td style="text-align:right">每个端口 1 套</td>
-<td><a href="tool-guide.zh-CN.html">工具说明</a>提供握块打印文件、夹片下料图和试配步骤。</td>
-</tr>
-<tr>
-<td>停放支撑</td>
-<td style="text-align:right">每个端口 1 套</td>
-<td><a href="parking-guide.zh-CN.html">支撑说明</a>提供两套底座、托架、紧固件和停放顺序。</td>
+<td><strong><code>J2</code> 与 <code>J4</code> 两块底部检修盖</strong></td>
+<td>孔距分别为 <code>25.35 mm</code>（<code>J2</code>）与 <code>17.00 mm</code>（<code>J4</code>），四周间隙 <code>0.35 mm</code>/侧；以局部承靠台面为基准将 4 处盲孔精修至 <strong><code>Ø3.35 ±0.05 mm × 深 2.90 mm</code></strong></td>
+<td>冷粘 <code>4 × M2×0.4</code> 黄铜嵌件（<code>OD 3.2 × 2.5 mm</code>），嵌件外端面低于承靠面 <strong><code>0.30 mm</code></strong>；配 <code>4</code> 颗低头 <code>M2×4</code> 螺钉（<code>头径 ≤ 3.90, 头高 ≤ 1.50 mm</code>）。右后 SKUF 脚垫须完整贴在 <code>J4</code> 盖凹槽内且不遮挡两颗螺钉头</td>
 </tr>
 </tbody>
 </table>
-<p>使用韧性工程 SLA 树脂，按毫米、100% 比例打印四件外壳零件，每种各一件。每件从 STEP 和 STL 中选一个文件，两种格式使用同一壳体坐标。树脂完全后固化后复查承压面、脚垫槽和盲孔。避免在这些面上留打印支撑。</p>
-<h2 id="m05-让位版底壳试制">M05 让位版底壳试制</h2>
-<p>加大前端理线件通过壳外试片检查后，可用同一树脂及上述后处理要求，按 <strong>100% 毫米比例</strong>打印配套完整底壳。两处加宽支架座及前侧线束让位与壳底试片一致。支架座为 <strong>7.40 × 3.50 mm</strong>，比 M05 当地底面下沉 <strong>1.05 mm</strong>。<a href="relieved-trial/bottom-m05-relieved-REVIEW.stl">完整试制底壳 STL</a> · <a href="relieved-trial/bottom-m05-relieved-REVIEW.step">可编辑 STEP</a> · <a href="../../04-assembly/retainers.zh-CN.html">理线试片与修整说明</a></p>
+<blockquote>
+<p>[!CAUTION]
+<strong>严禁向热固性 SLA 树脂热压嵌件！</strong> 必须在未装入任何电子件的空壳上使用双组分结构环氧胶冷粘嵌件，严防溢胶进入内螺纹或走线槽，并等待完全固化后再进行后续试装。</p>
+</blockquote>
+<hr />
+<h2 id="2-惰性电池配合量规试装">2. 惰性电池配合量规试装</h2>
+<p>在放入真实锂电池前，先用绝缘树脂打印的惰性量规验证电池仓与出线余量（<a href="pack-gauge/M05-inert-pack-gauge.stl">STL</a> · <a href="pack-gauge/M05-inert-pack-gauge.step">STEP</a> · <a href="../../06-validation/m05-pack-gauge.json"><code>m05-pack-gauge.json</code></a>）：</p>
 <ol>
-<li>用一件让位版底壳搭配上表的上壳和 J2、J4 检修盖。STEP 已核对两处盖板座及 12 处螺丝接口的位置、直径和深度。打印件后固化后，实测支架座，并检查螺丝和检修盖的配合。</li>
-<li>前端四件使用连体打印后修整的加大件，其余 12 件刚性理线件来自两份连体毛坯，修整后使用。对应的 13 片胶膜按 M05 模板裁切。将前端接缝胶膜修齐到理线件端面以内。线束断电，按实测壳底配好粘接面后再固定。<a href="../../04-assembly/retainers.zh-CN.html#%E5%85%B6%E4%BD%99-12-%E4%BB%B6%E7%90%86%E7%BA%BF%E4%BB%B6%E7%9A%84%E8%BF%9E%E4%BD%93%E6%AF%9B%E5%9D%AF">其余理线件的连体毛坯与修整</a></li>
-<li>按配套自由长度表制作九根导线。数据绞对按表中等长目标制作，裁线时另加端子规定的剥线和压接余量。带无电量块检查线束、检修盖通道以及开壳后垂直抬板 25 mm，再做带电测试。<a href="relieved-trial/wire-lengths-relieved.zh-CN.csv">配套自由长度表</a> · <a href="../../06-validation/m05-relieved-bottom.json">整壳验证报告</a></li>
+<li>在量规表面醒目标注 <strong><code>仅限机械试装（MECHANICAL TEST ONLY）</code></strong>，用卡尺实测长宽高达到 <strong><code>85.00 × 43.00 × 4.80 mm</code></strong> 满尺寸上限（偏小打印件无法验证极限电池包配合）。</li>
+<li>用 <code>1 × SHR-03V-S</code>＋<code>3 × SSH-003T-P0.2-H</code>＋<code>3</code> 根 28 AWG 细线（<code>OD ≤ 0.65 mm</code>）按第 3 节自由线长压制一条专用假引线，将线尾粘固在量规顶面三道线槽内（局部 <code>X = 0, Z = 4.50 mm</code>，<code>1 / 2 / 3</code> 脚分别对应 <code>Y = 16 / 14 / 12 mm</code>）。</li>
+<li>线槽面朝上、出线端朝壳体 <code>−X</code>，在 <code>Z = −9.60 mm</code> 槽底三处支撑位垫入标称 <strong><code>0.20 mm</code></strong> 绝缘垫片，使量规下表面落在壳体 <strong><code>(228.5, −149.0, −9.40) mm</code></strong> 基准位。</li>
 </ol>
-<p>该试制版仍需验证实物配合和线束运动。两种底壳都按 M05 首件材料和电气验收步骤执行。</p>
-<h2 id="电池试装量块">电池试装量块</h2>
-<p>用绝缘塑料或树脂按毫米、100% 比例打印，标记 <strong>仅作机械试装</strong>，全过程断开电源。完全后固化或冷却后，按整包标称上限 <strong>85.00 × 43.00 × 4.80 mm</strong> 复核量块尺寸。量块偏小无法验证最大包络。顶面线槽和底面承压面不得留有支撑残渣。STEP 和 STL 均采用量块局部坐标。</p>
-<p>线槽面向上，出线端朝外壳 −X 方向。量块最小坐标角按壳体坐标 <strong>(228.5, −149.0, −9.40) mm</strong> 定位。三处检查支点的壳底建模高度为 <strong>Z = −9.60 mm</strong>，采用实测厚度的绝缘垫片支撑，标称 <strong>0.20 mm</strong>。装入实际外壳后，按电池槽和坐合线束复核位置。<a href="../../06-validation/m05-pack-gauge.json">量块几何与定位报告</a></p>
-<p>带线试装另备一只 SHR-03V-S 胶壳、三只 SSH-003T-P0.2-H 端子和三根同规格 AWG28 导线，绝缘外径不超过 0.65 mm。用绝缘胶将线尾固定在顶面的三个线槽内，固化后的胶留在槽内。出线点在量块局部坐标 <strong>X = 0、Z = 4.50 mm</strong>，对应 J2 的 1、2、3 号针，<strong>Y 分别为 16、14、12 mm</strong>。固化前核对线心，出线面以外的导线保持自由。按 <a href="harness/wire-lengths-m05.zh-CN.csv">M05 自由长度表</a>从量块出线面量到胶壳出口。该线束只用于验证走线、停放和拆卸，与电芯和外部电源隔离。</p>
-<h2 id="树脂打印公差与到货检查">树脂打印公差与到货检查</h2>
-<p>嘉立创公布的常规 SLA 尺寸公差为 <strong>100 mm 以内 ±0.20 mm</strong>、<strong>超过 100 mm 为 ±0.30%</strong>，孔径公差为 <strong>±0.30 mm</strong>。尺寸值以无变形、无翘曲且未喷涂为前提。<strong>325.70 mm</strong> 长的外壳按该规则约为 <strong>±0.98 mm</strong>。本项目的功能表面要求各轴 <strong>±0.15 mm</strong>。报价时和工厂确认哪些关键位置可在后固化后量测，按成品复核。<a href="https://jlc3dp.com/help/article/3d-printing-design-guideline">嘉立创打印设计指南第 10 节</a> · <a href="../../06-validation/m05-print-fit.json">四件 STEP 回读报告</a></p>
-<p>询价时注明四件按毫米、1:1 打印，避免在合壳台阶、USB 开口、检修盖承压面和螺钉／嵌件孔内布置支撑。功能面避免喷涂和重度打磨。确认后固化之后能否精加工嵌件孔。若采用预留小孔后加工，应在制件前确认小孔尺寸和工序。交付的 STEP 使用成品标称孔径。</p>
+<hr />
+<h2 id="3-压接与双绞配套-9-芯内部线束">3. 压接与双绞配套 9 芯内部线束</h2>
+<p>选用<strong>实测绝缘外径 <code>OD ≤ 0.65 mm</code></strong> 的 28 AWG 多股软铜线（推荐 <code>CnC Tech 10064-28-1-0500-0XX-1-TS</code>，<code>OD 0.60 ±0.05 mm</code>；<a href="../../06-validation/m05-wire-spec.json"><code>m05-wire-spec.json</code></a>）。</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>自由长度 ≠ 裁线总长</strong>：CSV 表中数值均为胶壳尾面至胶壳尾面（或电池出线面）之间的<strong>外露绝缘皮自由长度</strong>。裁线前请先在样线上实测两端端子压入胶壳的吃线余量并<strong>叠加到自由长度上</strong>！请严格按所打印的底壳版本选用对应表格：</p>
+<ul>
+<li><strong>M05 让位试装底壳＋加大前理线件</strong>：<a href="relieved-trial/wire-lengths-relieved.zh-CN.csv"><code>wire-lengths-relieved.zh-CN.csv</code></a></li>
+<li><strong>标准 M05 底壳＋标准理线件</strong>：<a href="harness/wire-lengths-m05.zh-CN.csv"><code>wire-lengths-m05.zh-CN.csv</code></a></li>
+</ul>
+</blockquote>
+<p><img src="../../06-validation/m05-harness-plan.zh-CN.png" alt="M05 内部线束路径与双绞工位图" /></p>
 <table>
 <thead>
 <tr>
-<th>粘嵌件前检查</th>
-<th>尺寸与试装方法</th>
+<th>线束分组</th>
+<th>两端连接器与胶壳</th>
+<th>脚位线序对照</th>
+<th>走向与双绞要求</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>上下壳定位与四颗 M3 螺钉</td>
-<td>标称孔距 <strong>300 × 90 mm</strong>，下壳通过孔 <strong>Ø3.40 mm</strong>。核对两条对角线，上下壳手动落位，暂时扶住未粘接的嵌件，用四颗实物螺钉试对位。上壳嵌件孔成品 <strong>Ø4.80–4.90 mm</strong>、深 <strong>3.50 mm</strong></td>
+<td><strong>USB 线束（4 芯）</strong></td>
+<td><code>J4</code>（<code>SHR-04V-S</code>）↔ <code>C5</code>（<code>SHR-04V-S</code>），<code>8</code> 枚端子</td>
+<td><code>1→1</code> VBUS（红）、<code>2→2</code> <code>D−</code>（白）、<code>3→3</code> <code>D+</code>（绿）、<code>4→4</code> GND（黑）</td>
+<td>白／绿数据对从 <code>J4</code> 向 <code>C5</code> 依次在 <strong>T1</strong>（<code>82.190 mm</code>，<code>3.060</code> 圈）、<strong>T2</strong>（<code>37.826 mm</code>，<code>0.613</code> 圈）、<strong>T3</strong>（<code>22.500 mm</code>，<code>0.327</code> 圈）完成双绞（<a href="harness/seated-wires-REFERENCE.step">就位参考 STEP</a>）</td>
 </tr>
 <tr>
-<td>C5 子板及外部 USB 插头</td>
-<td>用已经制作的 C5 核对 <strong>14 × 12.5 mm</strong> 安装孔距。子板按安装高度定位并断电，从外部插拔实际使用的 USB 线，确认可插到底，外壳不刮插头且子板不被顶动</td>
+<td><strong>电源桥（2 芯）</strong></td>
+<td><code>J5</code>（<code>SHR-02V-S</code>）↔ <code>J1</code>（<code>SHR-04V-S</code>），<code>4</code> 枚端子</td>
+<td><code>J5.1 → J1.1</code> VBUS（红）、<code>J5.2 → J1.4</code> GND（黑）；<strong><code>J1.2</code>／<code>J1.3</code> 空置</strong></td>
+<td>在 <code>X ≈ 193 mm</code> 交叉处从 USB 线束<strong>上方</strong>跨过</td>
 </tr>
 <tr>
-<td>C5 和检修盖的嵌件孔</td>
-<td>成品 <strong>Ø3.30–3.40 mm</strong>，从各孔的局部承压面量深 <strong>2.90 mm</strong>。固化后先量孔再粘。孔偏小且孔位正确可用限深工具精加工。偏大或偏位的孔标记后交供应商处理</td>
-</tr>
-<tr>
-<td>J2 与 J4 检修盖</td>
-<td>两颗螺钉孔距分别为 <strong>25.35 mm</strong> 和 <strong>17.00 mm</strong>。CAD 单边留缝 <strong>0.35 mm</strong>，螺钉末端标称余量 <strong>0.45 mm</strong>。用实物螺钉检查封盖齐平并能直向取出。J4 盖装好后，右后脚垫完整落在盖内，四个脚垫都能着地</td>
+<td><strong>电池引线（3 芯）</strong></td>
+<td><code>J2</code>（<code>SHR-03V-S</code>）↔ 电池包／量规，<code>3</code> 枚端子</td>
+<td><code>1</code> <code>PACK+</code>（红）、<code>2</code> <code>PACK−</code>（黑）、<code>3</code> <code>NTC</code>（黄）</td>
+<td>自由长度 <code>113.512 / 110.309 / 107.229 mm</code>；松弛弓形位于 <code>BAT-R1</code>／<code>BAT-R2</code>（<code>X = 186, 189 mm, Y = −106.60 mm</code>）前方</td>
 </tr>
 </tbody>
 </table>
-<p>M3 螺钉穿过下壳的标称单边余量为 <code>(3.40 − 3.00) / 2 = 0.20 mm</code>。两件单轴分别按 ±0.15 mm 和 ±0.05 mm 向相反方向偏移时，平面孔心偏差可达 <code>√2 × (0.15 + 0.05) = 0.283 mm</code>。追加打印之前先试配同一套上下壳，并在首件记录中写下成品尺寸、对位结果和实测使用的 USB 线。</p>
-<h3 id="m3-螺钉卡住时的可选后加工">M3 螺钉卡住时的可选后加工</h3>
-<p>如果后固化的上下壳能自然合拢，但螺钉卡在下壳通孔或头部沉孔，可让加工方用夹具沿四处现有通孔轴线加工。原 Ø5.80 mm 沉孔对 Ø5.60 mm 螺钉头仅留 <strong>0.10 mm</strong> 单边余量，方案同时扩大两级孔径。加工前核对原通孔不大于 Ø3.70 mm，原沉孔半径加它相对通孔的偏心量不大于 <strong>3.30 mm</strong>。用尚未装电子件的下壳加工。</p>
-<table>
-<thead>
-<tr>
-<th>位置</th>
-<th>成品要求</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>下壳 M3 通孔</td>
-<td><strong>Ø3.90 ±0.05 mm</strong>，与头部沉孔同轴</td>
-</tr>
-<tr>
-<td>下壳头部沉孔</td>
-<td><strong>Ø6.80 ±0.05 mm</strong>，保留承压面标称 Z = 2.59 mm。刀具相对原通孔每轴对中误差不超过 ±0.05 mm，承压面深度变化不超过 0.05 mm</td>
-</tr>
-<tr>
-<td>螺钉和垫片</td>
-<td>M3×5，头部 Ø ≤5.60 mm。平垫片厚 0.30 mm，内孔可穿过 M3，外径 <strong>5.50–5.80 mm</strong>，相对螺钉的偏心量不超过 <strong>0.10 mm</strong>。确认螺钉头和垫片能坐平</td>
-</tr>
-</tbody>
-</table>
-<p>按此处的尺寸和偏差取不利组合，螺钉杆单边余量为 <strong>0.071 mm</strong>，垫片到沉孔壁余量为 <strong>0.021 mm</strong>，垫片最窄承压宽度为 <strong>0.321 mm</strong>。四处 STEP 截面均保留连续 <strong>0.50 mm</strong> 的模拟外壁环和至少 <strong>2.15 mm</strong> 的模拟承压厚度。加工后检查树脂有无裂纹，量实际螺纹啮合，并重新试装螺钉和脚垫。<a href="../../06-validation/m05-print-fit.json">M3 余量计算和截面回读</a></p>
-<h2 id="制作-m05-配套线束">制作 M05 配套线束</h2>
-<p>九根导线均按 <a href="harness/wire-lengths-m05.zh-CN.csv">M05 自由长度表</a>制作。自由长度沿绝缘层测量，从一端胶壳出口量到另一端出口或保护包的应力释放面。裁线时按实际端子另计剥皮和压接的余量。试装使用 AWG28 多股铜线，成品绝缘外径最大 0.65 mm。</p>
-<h3 id="线材和端子采购">线材和端子采购</h3>
-<p>可按 <strong>CnC Tech 10064-28-1-0500-0XX-1-TS</strong> 采购短料。规格为 FEP 绝缘、镀锡铜 28 AWG、7 股每股 0.12 mm，按标称股径计算导体截面积约 0.0792 mm²，成品绝缘外径 <strong>0.60 ±0.05 mm</strong>，额定 30 V、105 °C。有库存时按图纸验证同规格即可使用。只标 UL10064 或 AWG28 的线材可能有不同的绝缘外径或股径。 <a href="https://www.cnctech.us/pdfs/10064-XX-1-0500-0XX-1-TS.pdf">CnC Tech 规格和颜色表</a> · <a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6791/Change%20Notice%20Hook-up-Wire%203-2025.pdf">CnC Tech 变更公告</a></p>
-<table>
-<thead>
-<tr>
-<th>颜色</th>
-<th>CnC Tech 料号</th>
-<th style="text-align:right">装机自由长度合计</th>
-<th style="text-align:right">含预留采购长度</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>红</td>
-<td><code>10064-28-1-0500-004-1-TS</code></td>
-<td style="text-align:right">541.14 mm</td>
-<td style="text-align:right">0.75 m</td>
-</tr>
-<tr>
-<td>黑</td>
-<td><code>10064-28-1-0500-001-1-TS</code></td>
-<td style="text-align:right">554.13 mm</td>
-<td style="text-align:right">0.75 m</td>
-</tr>
-<tr>
-<td>白，D−</td>
-<td><code>10064-28-1-0500-002-1-TS</code></td>
-<td style="text-align:right">285.19 mm</td>
-<td style="text-align:right">0.50 m</td>
-</tr>
-<tr>
-<td>绿，D+</td>
-<td><code>10064-28-1-0500-007-1-TS</code></td>
-<td style="text-align:right">285.19 mm</td>
-<td style="text-align:right">0.50 m</td>
-</tr>
-</tbody>
-</table>
-<p>上表只计 USB 线束和主板电源桥。另备 <strong>SHR-04V-S 胶壳 3 只、SHR-02V-S 胶壳 1 只、SSH-003T-P0.2-H 端子实装 12 只</strong>。自行压接可买 20 只，留 8 只试压和备用。红、黑、黄电池引线、SHR-03V-S 和 3 只端子计入完整保护包。 <a href="https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf">JST SH 尺寸和压接工具</a> · <a href="../../03-bom/battery-requirements.zh-CN.html">保护包采购规格</a></p>
-<p>裁线前先量到货绝缘外径。JST 端子适用 0.032–0.081 mm² 导体和 0.4–0.8 mm 绝缘外径，M05 自身上限为 0.65 mm。本候选线材的图纸尺寸符合两处限制。用 JST 端子对应工装或能核对该搭配的线束商，先试压到货样件。检查导体和绝缘两段压接，确认端子能在胶壳内卡牢。每端在试压件上量线芯端头到胶壳出口平面的距离。实际裁线长度等于表中自由长度加两端的这个预留量。 <a href="../../06-validation/m05-wire-spec.json">绑定本版的线材计算</a></p>
-<p>白、绿两根按指定路线绞成一对。FEP 单线的规格没有给出绞成后的阻抗。作为 M05 数据对前，按 <a href="../../06-validation/usb-signal.zh-CN.html">USB 全速验收</a>验证。</p>
-<p><img src="../../06-validation/m05-harness-plan.zh-CN.png" alt="M05 坐合状态的线束走向与绞线位置" /></p>
-<table>
-<thead>
-<tr>
-<th>项目</th>
-<th>材料与安装位置</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>J4 到 C5 的 USB 线束</td>
-<td>两只 SHR-04V-S 胶壳、八只 SSH-003T-P0.2-H 端子。1–4 号逐针直连，两根数据线的自由长度目标均为 285.189 mm。</td>
-</tr>
-<tr>
-<td>主板电源桥</td>
-<td>J5 用一只 SHR-02V-S，J1 用一只 SHR-04V-S，共四只端子。J5.1 接 J1.1，J5.2 接 J1.4，J1 中间两孔留空。交叉处两根电源桥导线都走 USB 线束上方。</td>
-</tr>
-<tr>
-<td>保护包到 J2</td>
-<td>主板端用一只 SHR-03V-S 和三只端子，针序为 PACK+、PACK−、NTC。实物须为符合规格的完整保护包，试配可用无电量块。</td>
-</tr>
-<tr>
-<td>电池理线件</td>
-<td>两件新打印件 <a href="harness/BAT-R1-M05.stl">BAT-R1</a> 和 <a href="harness/BAT-R2-M05.stl">BAT-R2</a>。中心分别位于外壳 X 186 mm 和 189 mm，两件的 Y 均为 −106.60 mm。<a href="harness/BAT-R1-M05.step">BAT-R1 定位 STEP</a>与 <a href="harness/BAT-R2-M05.step">BAT-R2 定位 STEP</a>保留装配坐标。</td>
-</tr>
-<tr>
-<td>其他理线件及胶膜</td>
-<td>其余 14 件刚性件和 17 片胶膜的下料形状沿用<a href="../../04-assembly/retainers.zh-CN.html">现有理线件套件</a>。两片电池胶膜装到新支架，可对照 <a href="harness/BAT-R1-film-M05.step">BAT-R1</a> 和 <a href="harness/BAT-R2-film-M05.step">BAT-R2</a> 的折后模型。</td>
-</tr>
-</tbody>
-</table>
-<h3 id="16-件理线件打印清单">16 件理线件打印清单</h3>
-<p>从 <a href="../retention/M05-retainer-STLs-REVIEW.zip">M05 理线件压缩包</a> 取出独立 STL，每种 1 件。胶膜按模板裁切，共 17 片。理线件尺寸低于嘉立创普通 SLA 的单件下限，打印前先确认能达到成品公差的工艺。<a href="../../04-assembly/retainers.zh-CN.html">理线件工艺要求</a></p>
-<table>
-<thead>
-<tr>
-<th>分组</th>
-<th style="text-align:right">数量</th>
-<th>STL</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>USB 后侧导槽</td>
-<td style="text-align:right">3</td>
-<td><a href="../retention/print/USB-R1.stl">USB-R1</a>, <a href="../retention/print/USB-R2.stl">USB-R2</a>, <a href="../retention/print/USB-R3.stl">USB-R3</a></td>
-</tr>
-<tr>
-<td>USB 前侧导槽</td>
-<td style="text-align:right">4</td>
-<td><a href="../retention/print/USB-F1-base.stl">USB-F1-base</a>, <a href="../retention/print/USB-F1-lid.stl">USB-F1-lid</a>, <a href="../retention/print/USB-F2-base.stl">USB-F2-base</a>, <a href="../retention/print/USB-F2-lid.stl">USB-F2-lid</a></td>
-</tr>
-<tr>
-<td>电源桥导槽</td>
-<td style="text-align:right">7</td>
-<td><a href="../retention/print/PWR-R1.stl">PWR-R1</a>, <a href="../retention/print/PWR-R2.stl">PWR-R2</a>, <a href="../retention/print/PWR-R3.stl">PWR-R3</a>, <a href="../retention/print/PWR-R4.stl">PWR-R4</a>, <a href="../retention/print/PWR-R5.stl">PWR-R5</a>, <a href="../retention/print/PWR-F-upper.stl">PWR-F-upper</a>, <a href="../retention/print/PWR-F-lower.stl">PWR-F-lower</a></td>
-</tr>
-<tr>
-<td>电池导槽</td>
-<td style="text-align:right">2</td>
-<td><a href="harness/BAT-R1-M05.stl">BAT-R1-M05</a>, <a href="harness/BAT-R2-M05.stl">BAT-R2-M05</a></td>
-</tr>
-</tbody>
-</table>
-<p>两件电池支架按其他理线件的比例和工艺打印。试配壳底时核查标称 0.10 mm 的胶层。线槽内避免溢胶，固定后导线仍需能沿槽轴向滑动。</p>
-<p>从 <strong>J4 向 C5</strong> 按下表布置数据对的绞合段。圈数对应 CAD 中心线几何。制作后可用<a href="harness/seated-wires-REFERENCE.step">坐合线束 STEP</a>核对完整走线形状。</p>
-<table>
-<thead>
-<tr>
-<th>标记</th>
-<th>位置</th>
-<th style="text-align:right">中心线段长</th>
-<th style="text-align:right">圈数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>T1</td>
-<td>后侧直段，X 从 312.190 到 230.000 mm，Y 为 −102.000 mm</td>
-<td style="text-align:right">82.190 mm</td>
-<td style="text-align:right">3.060</td>
-</tr>
-<tr>
-<td>T2</td>
-<td>向前直段，X 为 193.000 mm，Y 从 −126.674 到 −164.500 mm</td>
-<td style="text-align:right">37.826 mm</td>
-<td style="text-align:right">0.613</td>
-</tr>
-<tr>
-<td>T3</td>
-<td>回程直段，X 为 214.313 mm，Y 从 −164.500 到 −142.000 mm</td>
-<td style="text-align:right">22.500 mm</td>
-<td style="text-align:right">0.327</td>
-</tr>
-</tbody>
-</table>
-<p>按新线长，四根供电和回流导线合计 1.095 m。沿用<a href="../../06-validation/power-process.zh-CN.html">原充电模型</a>，60 °C 下纳入计算的串联电阻为 0.426 Ω，500 mA 时比 M04 多约 1.55 mV 压降。<a href="../../06-validation/m05-harness.json">M05 线束与试装报告</a>记录了计算前提、未计入的损耗，以及按 M05 实际壳体模型检查的三种板厚各七个插头姿态。</p>
-<h2 id="装电子件前试配封盖">装电子件前试配封盖</h2>
+<hr />
+<h2 id="4-通电前的理线件检修盖与整套干试装">4. 通电前的理线件、检修盖与整套干试装</h2>
 <ol>
-<li>先把两只盖分别放进对应的凹槽，确认可垂直向下取出。每侧标称留缝 0.35 mm，CAD 外表面齐平。修整时保持封盖与底壳齐平，也保留右后脚垫槽原有高度。</li>
-<li>四个嵌件盲孔按 <strong>Ø3.35 ±0.05 mm</strong> 修孔。从孔轴中心所在的承压台阶计算，盲孔深度为 <strong>2.90 mm</strong>。冷粘嵌件，外端面比该处台阶内缩 <strong>0.30 mm</strong>。待空壳上的胶固化后再装电池和 PCB。</li>
-<li>确认螺钉能压住封盖，末端与盲孔底留有间隙。CAD 中标称螺纹重叠 <strong>2.15 mm</strong>，螺钉末端距孔底 <strong>0.45 mm</strong>。实测头部尺寸和孔底余量，并检查封盖受力、树脂裂纹、嵌件松动及装脚垫后是否摇晃。</li>
-<li>将右后脚垫完整贴在 J4 封盖槽内，留出两只螺钉的位置。取下两只盖后可接近 J2 和 J4。试装用无电池尺寸量块代替电池，并保持线束断电。</li>
-<li>按上图试放 C5、临时定位的理线件、主板和断电线束。上电前测通断，并核对 J1 中间两孔留空。确认电池侧弯在两只理线件之前形成，USB 前侧回环能向前移动，电源桥留在其上方。拆卸顺序为先 J2、再 J4，最后垂直抬起主板和定位板。在永久固定理线件前，取下封盖验证实际工具空间和导线滑动。</li>
+<li>按<a href="../../04-assembly/retainers.zh-CN.html">理线件与胶膜详解</a>切分精修全部 <strong>16 件刚性理线件</strong>（<code>3</code> 件 <code>USB-R</code>、<code>4</code> 件 <code>USB-F</code> 底座／上盖、<code>7</code> 件 <code>PWR-*</code> 以及 <code>2</code> 件 M05 电池理线件 <a href="harness/BAT-R1-M05.step">BAT-R1-M05.step</a>／<a href="harness/BAT-R2-M05.step">BAT-R2-M05.step</a>），并用实测厚度 <code>≤0.075 mm</code> 的 <code>3M 5413</code> 胶带净裁 <strong>17 片保持胶膜</strong>（含折叠参考 <a href="harness/BAT-R1-film-M05.step">BAT-R1-film-M05.step</a>／<a href="harness/BAT-R2-film-M05.step">BAT-R2-film-M05.step</a>）。</li>
+<li>在<strong>不通电</strong>状态下，将 7 件底壳理线件与 6 件主板背面理线件临时定位，装入 C5 子板、惰性电池量规及 9 芯线束，用万用表复测每根针脚导通与极性。</li>
+<li>拆下 <code>J2</code>、<code>J4</code> 两块检修盖，按<a href="../../04-assembly/service-disassembly.zh-CN.html">第 5 步：底部检修与拆机</a>完整演练一次夹爪拔插、支架停放与 25 mm 垂直抬升无干涉后，方可正式粘固理线件。</li>
 </ol>
-<p><a href="../../06-validation/service-case-m05.json">CAD 报告</a>检查了外形尺寸、四处新增嵌件的支撑、八处原有螺孔保护区、封盖拆出行程，以及打开后 J2、J4 的通道。<a href="../../06-validation/case-service.zh-CN.html">关壳装拆检查</a>记录了配套的线束试验。M05 用于机械试配，仍需验证实际拔插工具、带线完整拆装、承载和反复拆装，之后才能用于正式装配。</p>
-<p>上壳和封盖已拆下且两个插头已停放时，<a href="../../06-validation/m05-lift.json">连续抬升报告</a>检查了三种板厚下 25 mm 的直线行程。模型中的电源桥与所检静止物体始终至少保有 0.15 mm 间隙。报告也核对了移动的 PCB 和刚体包络与全部七根静止导线之间的空间。实际插头拔出、导线随动和工具受力仍需用样件验证。</p>
 </main></html>

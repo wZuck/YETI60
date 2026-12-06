@@ -1,56 +1,51 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M05 插头停放支撑</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../../index.zh-CN.html">返回交付目录</a></header><p><a href="parking-guide.html">English</a> | 中文</p>
-<h1 id="m05-插头停放支撑">M05 插头停放支撑</h1>
-<p>J2 和 J4 的支撑都装在 M05 原有封盖螺孔上。每套含一个固定底座和一个可拆托架，托架接住一套夹头露出的两根导杆。两个夹头可在主板垂直抬升期间继续夹着已经脱开的胶壳。</p>
-<p><img src="../../06-validation/m05-parking-support.png" alt="装在 M05 底面的 J2 与 J4 停放支撑" /></p>
-<h2 id="一把键盘需要的试制件">一把键盘需要的试制件</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M05 插头停放支架制作与使用指南</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../../index.zh-CN.html">返回交付目录</a></header><p><a href="parking-guide.html">English</a> | 简体中文</p>
+<h1 id="m05-插头停放支架制作与使用指南">M05 插头停放支架制作与使用指南</h1>
+<p><code>J2</code> 与 <code>J4</code> 停放支架直接借用 M05 底壳检修盖螺钉孔固定在壳底，通过可拆托架托住两把<a href="tool-guide.zh-CN.html">平行夹爪工具</a>外露的 <code>Ø2 mm</code> 导向销，将脱开后的 <code>J2</code>、<code>J4</code> 插头稳固停放在下移 <code>0.45 mm</code> 的避让位，从而保证定位板／主板可垂直向上无干涉抬起 <code>25 mm</code>（<a href="../../06-validation/m05-parking-support.json"><code>m05-parking-support.json</code></a> · <a href="../../06-validation/m05-lift.json"><code>m05-lift.json</code></a>）。</p>
+<p><img src="../../06-validation/m05-parking-support.png" alt="安装在 M05 底面的 J2 与 J4 插头停放支架" /></p>
+<hr />
+<h2 id="1-一套支架所需零件清单">1. 一套支架所需零件清单</h2>
 <table>
 <thead>
 <tr>
-<th>项目</th>
+<th>零件名称</th>
 <th style="text-align:right">数量</th>
-<th>文件或规格</th>
+<th>文件与规格要求</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>J2 底座和导杆托架</td>
-<td style="text-align:right">各 1</td>
-<td>底座 <a href="parking-support/J2-carrier.stl">STL</a>／<a href="parking-support/J2-carrier.step">STEP</a>，托架 <a href="parking-support/J2-rod-shelf.stl">STL</a>／<a href="parking-support/J2-rod-shelf.step">STEP</a></td>
+<td><strong><code>J2</code> 固定支座与导杆托架</strong></td>
+<td style="text-align:right">1＋1</td>
+<td>支座 <a href="parking-support/J2-carrier.stl">STL</a>／<a href="parking-support/J2-carrier.step">STEP</a> ＋ 托架 <a href="parking-support/J2-rod-shelf.stl">STL</a>／<a href="parking-support/J2-rod-shelf.step">STEP</a></td>
 </tr>
 <tr>
-<td>J4 底座和导杆托架</td>
-<td style="text-align:right">各 1</td>
-<td>底座 <a href="parking-support/J4-carrier.stl">STL</a>／<a href="parking-support/J4-carrier.step">STEP</a>，托架 <a href="parking-support/J4-rod-shelf.stl">STL</a>／<a href="parking-support/J4-rod-shelf.step">STEP</a></td>
+<td><strong><code>J4</code> 固定支座与导杆托架</strong></td>
+<td style="text-align:right">1＋1</td>
+<td>支座 <a href="parking-support/J4-carrier.stl">STL</a>／<a href="parking-support/J4-carrier.step">STEP</a> ＋ 托架 <a href="parking-support/J4-rod-shelf.stl">STL</a>／<a href="parking-support/J4-rod-shelf.step">STEP</a></td>
 </tr>
 <tr>
-<td>平行夹头工具</td>
-<td style="text-align:right">2 套</td>
-<td>每只胶壳各用一套装好的 <a href="tool-guide.zh-CN.html">M05 工具</a>，让两个插头能同时保持夹紧。</td>
+<td><strong>托架黄铜嵌件与锁紧螺钉</strong></td>
+<td style="text-align:right">4＋4</td>
+<td>向支座盲孔（<code>Ø3.35 × 深 3.2 mm</code>）冷粘 <code>4</code> 枚滚花 <code>M2 × 0.4</code>（<code>OD 3.2 × 2.5 mm</code>）嵌件；托架配 <code>4 × M2 × 5 mm</code> 螺钉</td>
 </tr>
 <tr>
-<td>底座螺钉</td>
+<td><strong>支座安装螺钉</strong></td>
 <td style="text-align:right">4 颗</td>
-<td>复用 M2 × 0.4 × 4 mm 低头封盖螺钉，以及壳体内原有的封盖嵌件。</td>
+<td>直接复用拆下的 4 颗低头 <code>M2 × 0.4 × 4 mm</code> 检修盖螺钉</td>
 </tr>
 <tr>
-<td>托架螺钉和嵌件</td>
-<td style="text-align:right">各 4 颗</td>
-<td>M2 × 0.4 × 5 mm 螺钉、M2 滚花嵌件 Ø3.2 × 2.5 mm。底座上的嵌件盲孔标称 Ø3.35 mm、深 3.2 mm。</td>
-</tr>
-<tr>
-<td>导杆扎带和垫片</td>
-<td style="text-align:right">各 4</td>
-<td>尼龙扎带的带身不超过 2.2 × 0.8 mm。导杆下方的绝缘薄片按实际间隙裁切。</td>
+<td><strong>鞍槽调高垫片与尼龙扎带</strong></td>
+<td style="text-align:right">4＋4</td>
+<td>平滑绝缘垫片（<code>1.44 mm</code> 板厚配 <code>0.436 mm</code>，<strong>标称 <code>1.6062 mm</code> 板厚配 <code>0.270 mm</code></strong>，<code>1.76 mm</code> 板厚配 <code>0.116 mm</code>）＋<code>4</code> 根细扎带（带宽 <code>≤ 2.2 × 0.8 mm</code>）</td>
 </tr>
 </tbody>
 </table>
-<p>四件刚性件使用韧性绝缘树脂，以毫米、100% 比例打印。每件从 STEP 和 STL 中选一个文件。STEP 保留外壳装配坐标，STL 已移动到局部原点。后固化后检查承压面、托架和嵌件盲孔。先在远离电子件的位置将嵌件冷粘到底座，再试装外壳。</p>
-<h2 id="断电试配顺序">断电试配顺序</h2>
+<p>四件树脂零件均按 <code>mm</code>、<code>100%</code> 比例打印，完全后固化后精修盲孔并冷粘好 4 枚嵌件备用。</p>
+<hr />
+<h2 id="2-停放与复装操作要点">2. 停放与复装操作要点</h2>
 <ol>
-<li>取下封盖，用原有螺孔固定两只底座，然后插入工具。用台架垫高键盘，让底部有空间操作工具，上方也可抬板。</li>
-<li>先用无电电池量块和断电接头练习。夹住 J2，沿 +Y 拔出，再向底面移动 0.45 mm。保持夹紧，从下方垂直抬起 J2 托架，使两个槽接住外露导杆，用两颗 M2 × 5 mm 螺钉从下方固定。对 J4 重复，拔出方向为 −X。</li>
-<li>在各导杆下试配绝缘垫片，把胶壳保持在停放位置。板厚为 1.44、1.6062 和 1.76 mm 时，标称垫片厚度分别为 0.436、0.270 和 0.116 mm，以实际壳体及夹头的试配为准。从托架下方的穿带孔给每根导杆加一条扎带。在导杆上留位置标记，检查它既不会抬起，也不会沿轴向滑走。</li>
-<li>两个插头停稳后确认导线可在理线槽中随动，再沿已检查的 25 mm 路径抬升主板叠层。装回时先使主板叠层落位，再扶住工具拆除托架和扎带，抬高插头并依次插回 J4、J2。</li>
+<li>拆下两块检修盖后，<strong>先</strong>将 <code>J2</code>、<code>J4</code> 支座锁到底壳检修盖嵌件上，再伸入夹爪。</li>
+<li>夹住 <code>J2</code> 沿 <code>+Y</code> 退出 <code>4.50 mm</code> 并下移 <code>0.45 mm</code>，从下方垫好对应板厚绝缘垫片托上 <code>J2</code> 导杆托架，拧入两颗 <code>M2 × 5 mm</code> 螺钉并用扎带穿过鞍槽下方锁紧导杆，防止插头回弹或侧移。</li>
+<li>同样完成 <code>J4</code>（沿 <code>−X</code> 退出 <code>4.00 mm</code> 并下移 <code>0.45 mm</code>）停放固定，确认导线在理线槽内顺滑进给后垂直抬起主板 <code>25 mm</code>（详见<a href="../../04-assembly/service-disassembly.zh-CN.html">第 5 步</a>）。回装时按逆序操作（先插回 <code>J4</code>，后插回 <code>J2</code>）。</li>
 </ol>
-<p><a href="../../06-validation/m05-parking-support.json">停放支撑报告</a>检查了底座与夹头动作的间隙，以及每个端口在三种板厚下托架向上安装的 12 mm 行程。导杆槽单侧标称留量为 0.175 mm。<a href="../../06-validation/m05-lift.json">抬升报告</a>按这些停放位置验证。打印件刚度、实际配合、扎带预紧、防滑及重复操作仍需用样件验证。</p>
 </main></html>

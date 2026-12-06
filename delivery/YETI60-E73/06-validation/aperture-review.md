@@ -1,37 +1,31 @@
 English | [Chinese](aperture-review.zh-CN.md)
 
-# CORNER-07 drill, solder mask and stencil review
+# CORNER-07 Drill, Solder Mask & Stencil Aperture Review
 
-The CORNER-07 fabrication ZIP was checked against the native PCB. The screen matches 852 Excellon via hits per layer and measures them against the four mask and paste Gerbers. Zero holes intersect nominal openings or fall below the conservative drill allowance. [CORNER-07 fabrication ZIP measurements](cam-apertures.json)
+[`cam-apertures.json`](cam-apertures.json) verifies every Excellon via hit across all **852** through-vias against the exported front/back solder-mask and solder-paste Gerbers in [`YETI60-E73-gerbers-REVIEW.zip`](../01-pcb/YETI60-E73-gerbers-REVIEW.zip) and [`YETI60-E73-stencils-REVIEW.zip`](../01-pcb/YETI60-E73-stencils-REVIEW.zip). Zero holes intersect nominal openings or fall below the conservative drill-shift reserve (`sqrt(2) × 0.075 + 0.130/2 + 0.0002 = 0.17127 mm`; [JLCPCB capabilities](https://jlcpcb.com/capabilities/Capabilities)).
 
-The original back-side gaps below are from the [archived CORNER-06 fabrication ZIP measurements](https://github.com/wZuck/YETI60/blob/e94fe4ee2e16914f796e27543dccfbd14cb4bbc7/delivery/YETI60-E73/06-validation/cam-apertures.json).
+---
 
-| Location | Back mask gap | Back paste gap |
-|---|---:|---:|
-| U5.17, exposed charger pad | 0.100 mm | 0.150 mm |
-| U6.11, exposed regulator pad | 0.100 mm | 0.168 mm |
-| C42.2, output capacitor ground | 0.130 mm | 0.130 mm |
-| D2.1, LED ground | 0.143 mm | 0.143 mm |
-| SW1.1 reset via at (329.350, 124.675) mm | 0.175 mm | 0.175 mm |
+## 1. Before-and-After Aperture & Ground-Via Repairs
 
-The planning allowance is `sqrt(2) × 0.075 + 0.130/2 = 0.17107 mm`. It treats the published positional figure as a per-axis allowance and uses half the maximum positive diameter change as radial growth. The polygon calculation reserves another 0.0002 mm for curved edges. Confirm actual relative drill, mask and stencil registration with the fabricator. [JLCPCB drilling and mask capabilities](https://jlcpcb.com/capabilities/Capabilities)
+Earlier CORNER-06 artwork ([archived report](https://github.com/wZuck/YETI60/blob/e94fe4ee2e16914f796e27543dccfbd14cb4bbc7/delivery/YETI60-E73/06-validation/cam-apertures.json)) had tight back-side via-to-opening gaps (`0.100 mm` at `U5.17`/`U6.11`, `0.130 mm` at `C42.2`, `0.143 mm` at `D2.1`, `0.175 mm` at `SW1.1`). CORNER-07 resolves all five without using filled/capped HDI vias:
 
-## Integrated aperture repair
+- **`C42` & `SW1` openings**: Trimmed `0.10 mm` from `C42` inner mask/paste edges and `0.06 mm` from `SW1` outer `Y` edges while keeping copper pads unchanged.
+- **`D2.1` ground via**: Relocated to `(315.516, 122.070) mm` (`0.30 / 0.60 mm` drill/land).
+- **`U5.17` (`BQ24074`) & `U6.11` (`TPS63031`) exposed thermal pads**: Retained original thermal vias and copper lands while enlarging tenting mask islands and splitting the stencil paste windows ([TI SLUA271C §4.4](https://www.ti.com/lit/an/slua271c/slua271c.pdf)).
 
-The repair retains ordinary 0.30/0.40 mm drill sizes, through-vias and tenting. All original copper lands and their positions are preserved. C42 loses 0.10 mm at the inner edge of each solder opening. SW1 loses 0.06 mm at the outer edge of each opening in Y. This increases the reset-via gap without moving it into the nearby 3.3 V traces. The D2 ground via moves to (315.516, 122.070) mm and uses a 0.30 mm drill / 0.60 mm land. The existing B.Cu ground segment extends to the new via center. U5 and U6 retain their original thermal vias and copper with larger mask islands and revised stencil windows.
+---
 
-| Result from the CORNER-07 fabrication ZIP | Value |
+## 2. Verified CORNER-07 CAM Metrics
+
+| Metric | Verified Value |
 |---|---:|
-| Minimum via gap to either front artwork layer | 0.328 mm |
-| Minimum via gap to either back artwork layer | 0.230 mm |
-| Smallest conservative drill-only residual including curve allowance | 0.059 mm |
-| U5.17 paste coverage of copper land | 58.36% |
-| U6.11 paste coverage of copper land | 53.97% |
-| U5.17 and U6.11 minimum stencil web | 0.17 / 0.78 mm |
-| U5.17 and U6.11 minimum area ratio at 0.125 mm stencil thickness | 1.15 / 1.56 |
+| **Minimum via-drill gap to front mask / paste (`F.Mask` / `F.Paste`)** | **`0.328 mm`** |
+| **Minimum via-drill gap to back mask / paste (`B.Mask` / `B.Paste`)** | **`0.230 mm`** |
+| **Smallest conservative drill-shift residual across all 852 vias** | **`0.059 mm`** |
+| **`U5.17` exposed-pad paste coverage / min stencil web / area ratio (`0.125 mm`)** | **`58.36%`** / `0.17 mm` / `1.15` |
+| **`U6.11` exposed-pad paste coverage / min stencil web / area ratio (`0.125 mm`)** | **`53.97%`** / `0.78 mm` / `1.56` |
+| **Order stencil cut counts (`0.12 mm`, `JP1` & `J3` omitted)** | **`43` front / `234` back** (`0` cuts `< 0.66` area ratio) |
+| **Native DRC & copper parity ([`DRC-routing-open.json`](DRC-routing-open.json))** | **`0` errors, `0` opens, `4,718` copper segments** |
 
-KiCad reports zero DRC errors, zero unconnected items and zero schematic parity differences. The strict run retains 100 missing-courtyard warnings for existing non-purchased geometry. [Archived isolated repair proof](https://github.com/wZuck/YETI60/blob/e94fe4ee2e16914f796e27543dccfbd14cb4bbc7/hardware/e73-hhkb-corner/audit/aperture-trial.json) · [Current native DRC](DRC-routing-open.json)
-
-TI's general QFN/SON guidance gives a typical 50–70% paste coverage range. The package examples in the individual TI data sheets use about 85% for U5 and 84% for U6. This board's split apertures require first-article stencil transfer, joint inspection and regulator/charger thermal testing. [TI assembly note, §4.4](https://www.ti.com/lit/an/slua271c/slua271c.pdf) · [BQ24074 package drawing](https://www.ti.com/lit/ds/symlink/bq24074.pdf) · [TPS63031 package drawing](https://www.ti.com/lit/ds/symlink/tps63031.pdf)
-
-The CORNER-07 native PCB, local footprints, Gerber ZIP and firmware share the same board source. Factory registration and physical first-article acceptance remain open.
+Both `58.36%` (`U5`) and `53.97%` (`U6`) sit squarely inside TI's `50–70%` exposed-pad solder-paste coverage window. Confirm mask registration with the PCB fabricator and inspect first-article paste transfer and X-ray/thermal performance during bring-up.

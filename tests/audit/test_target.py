@@ -3,10 +3,12 @@
 import importlib.util,unittest,sys,struct
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
+ELF_NORMAL=ROOT/'firmware/releases/normal/yeti60-e73.elf'
 sys.path.insert(0,str(ROOT/'scripts'))
 spec=importlib.util.spec_from_file_location('target',ROOT/'scripts/check_yeti60_target.py');target=importlib.util.module_from_spec(spec);spec.loader.exec_module(target)
 from yeti60_hid_contract import Elf32,input_items,linked_hid_layout,verify_summary
 
+@unittest.skipUnless(ELF_NORMAL.is_file(),'Runs inside isolated firmware-build ELF workspace')
 class LinkedHidLayout(unittest.TestCase):
  def images(self):
   for variant in ['normal','calibrator']:
@@ -79,6 +81,7 @@ class LinkedHidLayout(unittest.TestCase):
     input_items(b'\x75')
 
 class LinkedUsbPower(unittest.TestCase):
+ @unittest.skipUnless(ELF_NORMAL.is_file(),'Runs inside isolated firmware-build ELF workspace')
  def test_reject_USB_initialization_without_callback_wrapper(self):
   for variant in ['normal','calibrator']:
    with self.subTest(variant=variant):
@@ -104,6 +107,7 @@ class LinkedUsbPower(unittest.TestCase):
    with self.subTest(image=image),self.assertRaisesRegex(AssertionError,'release both NFC pins'):
     target.verify_nfc_gpio(image)
   target.verify_nfc_gpio({0x1000120c:0xfe})
+ @unittest.skipUnless(ELF_NORMAL.is_file(),'Runs inside isolated firmware-build ELF workspace')
  def test_reject_descriptor_requesting_only_100mA(self):
   for variant in ['normal','calibrator']:
    with self.subTest(variant=variant):

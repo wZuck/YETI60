@@ -1,13 +1,17 @@
 English | [Chinese](README.zh-CN.md)
 
-# YETI60 firmware
+# YETI60 Firmware Overview
 
-The current [nRF52840 control core](yeti60/README.md) and [host simulation](../docs/audit/yeti60-firmware-simulation.json) use the schematic-derived GPIO, SAADC and mux contract. Run `python3 scripts/simulate_yeti60_firmware.py` from the repository root.
+This directory contains the shared electrocapacitive firmware sources for **YETI60**:
 
-Only the current core and its tests are maintained here. Original EC60 QMK sources remain in the attributed `EC60` submodule; duplicate legacy firmware and tests have been removed. The GPL license is retained.
+- **`firmware/yeti60/` ([Portable C Scan Core](yeti60/README.md))**: Hardware-independent C99 state machine (`core.c`), `6σ` guarded calibration engine (`calibration.c`), and schematic-derived GPIO/SAADC/mux pin contract (`board_pins.h`). Exercised on the host under AddressSanitizer and UndefinedBehaviorSanitizer via `tests/yeti60/`.
+- **`firmware/target/` ([ZMK nRF52840 Target Module](target/README.md))**: Custom `yeti60` ZMK board, nRF52840 GPIO/SAADC driver (`scanner.c`, including single-ended negative-floor noise clamping and one-time offset calibration), USB/BLE PowerPath charger state policy (`usb_policy.c`), guarded single-slot bond clear, and 60-key HHKB keymap.
+- **Published E73 CORNER-07 Images**: Pre-built `normal` and `calibrator` `.hex`/`.bin` binaries and 12 host/target verification reports live in [`hardware/e73-hhkb-corner/firmware/`](../hardware/e73-hhkb-corner/firmware/manifest.json) (and `delivery/YETI60-E73/05-firmware/`). Verify them anytime with `python3 scripts/check_e73_corner_firmware.py`.
 
-The target module supplies a flashable SWD application, GPIO/ADC driver, USB/BLE stacks and HHKB keymap. Physical calibration and on-device operation require a sample. Host sanitizer tests establish logic behavior with mocked hardware, not on-device operation.
+---
 
-[Buildable target firmware](target/README.md) now supplies a custom YETI60 board, the same portable core, ZMK USB/BLE HID, persistent calibration and normal/calibrator HEX files. On-device verification remains pending.
+## Where to Go Next
 
-The [plate/copper/firmware check](../docs/audit/yeti60-key-geometry.json) matches all 60 opening centers to actual ROW/COL copper, including the alternate lands inside SW60/SW62. Right Shift is ROW3/COL13 and Fn is ROW3/COL14; the former ROW3/COL12 and ROW4/COL14 choices were corrected in both the target transform and calibration mask, and both target variants were rebuilt. Geometric coverage does not replace physical key calibration. Follow the [illustrated programming and installation guide](https://github.com/wZuck/YETI60/blob/55e544c34cd60b2066ff665839c5c3e544cc7021/docs/assembly/build-guide.md).
+- **Flash SWD images, calibrate all 60 keys, or switch BLE profiles**: [Stage 2: SWD Flashing, 60-Key Calibration & BLE Operation](../docs/installation/02-firmware-and-calibration.md)
+- **Rebuild firmware from source or run host ASan/UBSan tests**: [Developer Guide — Firmware Build](../docs/development/README.md#3-rebuilding-firmware--running-host-sanitizer-tests)
+- **Original upstream QMK attribution**: Retained in the `EC60` Git submodule under [GPL-2.0](LICENSE.GPL-2.0).

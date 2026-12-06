@@ -202,7 +202,7 @@
 
 ## 关联说明与资料
 
-[NiZ / plate](../../build/key-mechanism.zh-CN.md) · [Firmware](../../testing/e73-corner-firmware.zh-CN.md)
+[NiZ / plate](../../installation/04-switches-and-plate.zh-CN.md) · [Firmware](../../installation/02-firmware-and-calibration.zh-CN.md)
 
 [TI BQ24074](https://www.ti.com/lit/ds/symlink/bq24074.pdf)
 [TI TPS63031](https://www.ti.com/lit/ds/symlink/tps63031.pdf)

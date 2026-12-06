@@ -1,42 +1,61 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>打开正确的 E73 PCB 工程</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="project-files.html">English</a> | 中文</p>
-<h1 id="打开正确的-e73-pcb-工程">打开正确的 E73 PCB 工程</h1>
-<p>当前右下角、正面安装 E73 的版本是 <strong>CORNER-07</strong>。受控来源为<a href="source/EC60-nRF52840.kicad_pro">右下角工程</a>，<a href="source/EC60-nRF52840.kicad_pcb">PCB 文件</a>在同一目录。用 KiCad 打开该工程，再进入 PCB 编辑器。交付快照的 <code>01-pcb/source/</code> 包含工程、全部原理图子页、本地符号／封装库和本地模型。</p>
-<p>不能只凭 <code>EC60-nRF52840</code> 这个共同文件名判断版本：几个历史候选都使用该名称。<code>hardware/ec60-nrf52840</code> 是旧基线，<code>hardware/e73-usb-repair</code> 是中间来源，<code>variants/raytac</code> 是另一模组方案；这些都不是当前右下角板。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>打开并核对正确的 E73 KiCad 工程</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="project-files.html">English</a> | 简体中文</p>
+<h1 id="打开并核对正确的-e73-kicad-工程">打开并核对正确的 E73 KiCad 工程</h1>
+<p>当前选定的正面右下角 E73 主板版本为 <strong>CORNER-07</strong>：</p>
+<ul>
+<li><strong>可编辑 KiCad 工程文件</strong>：<a href="source/EC60-nRF52840.kicad_pro"><code>hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pro</code></a></li>
+<li><strong>可编辑 KiCad PCB 文件</strong>：<a href="source/EC60-nRF52840.kicad_pcb"><code>hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb</code></a></li>
+<li><strong>离线交付包内源码副本</strong>：<code>delivery/YETI60-E73/01-pcb/source/</code>（包含全部原理图分页、<code>YAECKB.kicad_sym</code>、<code>YAECKB.pretty/</code> 封装库及本地 3D STEP 模型）</li>
+</ul>
+<blockquote>
+<p>[!WARNING]
+<strong>切勿仅凭文件名 <code>EC60-nRF52840</code> 区分版本</strong>：为保留上游开源署名，多套分支共用该文件名（其中 <code>hardware/e73-usb-repair/EC60-nRF52840.kicad_pcb</code> 仅为只读中间比对基线，<code>variants/raytac/</code> 为另一套 Raytac 模组工程）。请务必打开 <code>hardware/e73-hhkb-corner/</code>（或 <code>delivery/YETI60-E73/01-pcb/source/</code>）并核对下表特征坐标。</p>
+</blockquote>
+<hr />
+<h2 id="1-kicad-pcb-编辑器快速特征核对表">1. KiCad PCB 编辑器快速特征核对表</h2>
 <table>
 <thead>
 <tr>
-<th>原生 PCB 核对项</th>
-<th>当前版本应有的内容</th>
+<th>检查项</th>
+<th>当前选定 <code>CORNER-07</code> 主板的预期特征</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U1 模组</td>
-<td>正面，原点 X332／Y195 mm、0°；本体位于 PCB X332–350／Y182–195 mm</td>
+<td><strong><code>U1</code> (<code>E73-2G4M08S1C</code>)</strong></td>
+<td><strong>正面 (<code>F.Cu</code>)</strong>，封装原点 <code>(332.0, 195.0) mm</code>，角度 <code>0°</code>（本体范围 <code>X 332–350, Y 182–195 mm</code>）</td>
 </tr>
 <tr>
-<td>J5 电源桥接口</td>
-<td>背面，X335.5／Y117.5 mm、180°</td>
+<td><strong><code>C30</code> (<code>10 µF</code> 0603 退耦电容)</strong></td>
+<td><strong>背面 (<code>B.Cu</code>)</strong>，<code>(327.8, 187.8) mm</code>，<code>180°</code>（紧邻 <code>U1.19</code> 供电出口与 <code>(329.0, 189.7) mm</code> 处的 <code>C31</code>）</td>
 </tr>
 <tr>
-<td>J4 USB 接口</td>
-<td>背面，X346.1／Y110.7 mm、90°</td>
+<td><strong><code>J5</code> (<code>2</code> 针电源桥母座)</strong></td>
+<td><strong>背面 (<code>B.Cu</code>)</strong>，<code>(335.5, 117.5) mm</code>，<strong><code>180°</code></strong>（朝前旋转以避让 M05 USB 线束）</td>
 </tr>
 <tr>
-<td>板框</td>
-<td>285.0 ×94.6 mm，已去掉原右上凸出部分</td>
+<td><strong><code>J4</code> (<code>4</code> 针 USB 输入座)</strong></td>
+<td><strong>背面 (<code>B.Cu</code>)</strong>，<code>(346.1, 110.7) mm</code>，<code>90°</code></td>
 </tr>
 <tr>
-<td>按键排列</td>
-<td>60 个有效 HHKB 感应位置；去掉未用 SW72／SW73 电极</td>
+<td><strong>板框外轮廓 (<code>Edge.Cuts</code>)</strong></td>
+<td><strong><code>285.0 × 94.6 mm</code></strong> 右侧平直板边（已去除旧右上天线侧翼）</td>
 </tr>
 <tr>
-<td>制造</td>
-<td>普通四层 FR-4、标称 1.6 mm、机械贯通过孔</td>
+<td><strong>有效感应电极数</strong></td>
+<td><strong>60</strong> 个 HHKB 有效键位（右下角未用的 <code>SW72</code>／<code>SW73</code> 铜箔电极已移除）</td>
+</tr>
+<tr>
+<td><strong>叠层与过孔走线统计</strong></td>
+<td>普通四层 FR-4（<code>1.6 mm</code>），<strong>852</strong> 个机械贯通过孔，<strong>4,718</strong> 段铜箔走线与圆弧</td>
 </tr>
 </tbody>
 </table>
-<p>2026 年 11 月 14 日的 <code>b523e60</code> 新增右下角 PCB，<code>7d8b826</code> 完成布线及参考地修补，<code>91aa2f1</code> 清理残余铜线，11 月 17 日的 <code>d8c1bf0</code> 提交 J5 反向及局部走线修补。CORNER-05 重布了三段 USB 供电走线，并移开 C42、C48 地过孔。CORNER-06 将 SW1.2 接地过孔移到 X322.220／Y122.370 mm，并重接这段短地线。2026 年 11 月 20 日的 <a href="https://github.com/wZuck/YETI60/commit/a438425eafe2025567b94026e67d0d46d415579b"><code>a438425</code></a> 将 PCB 更新至 CORNER-07，调整了 U5、U6、C42、SW1 的开窗，并移动 D2 接地过孔。见<a href="../06-validation/power-process.zh-CN.html">电源和工艺复核</a>。</p>
-<p><code>.kicad_pro</code> 保存工程配置，它的修改时间不会跟随每一次封装或走线编辑变化；实际 PCB 几何保存在 <code>.kicad_pcb</code>。请通过 Git 内容／历史及交付 <code>manifest.json</code> 内的 SHA-256 判断版本，不以 Finder 时间为准。交付 PCB 与固件清单中的板文件摘要必须一致。</p>
-<p>PCB 历史轴体三维链接不是当前 NiZ 机构，部分还依赖旧版 KiCad 本机模型路径。原生三维预览不等于完整装配证据。请配套使用当前<a href="../04-assembly/key-mechanism.zh-CN.html">机构</a>、<a href="../04-assembly/harness-routing.zh-CN.html">线束</a>及<a href="../04-assembly/retainers.zh-CN.html">理线件</a>文档；整机叠层见<a href="../04-assembly/assembly-views.zh-CN.html">当前装配图</a>。拆修仍待验收。</p>
+<hr />
+<h2 id="2-corner-系列关键演进节点与哈希校验">2. CORNER 系列关键演进节点与哈希校验</h2>
+<ul>
+<li><strong>CORNER-01..04（<code>b523e60</code> → <code>d8c1bf0</code>）</strong>：将 <code>U1</code> 迁至正面右下角，完成普通四层通孔全连通布线（零 DRC 错误、零未连接），清理残桩并将 <code>J5</code> 旋转至 <code>180°</code>。</li>
+<li><strong>CORNER-05..06</strong>：加宽三段 USB 正极供电走线（<code>20 °C</code> 铜皮总阻降至 <code>0.133 Ω</code>），加大 <code>C42</code>、<code>C48</code>、<code>SW1.2</code> 接地过孔间距。</li>
+<li><strong>CORNER-07（<code>a438425</code> → <code>8e448f8</code>）</strong>：扩大 <code>U5</code>／<code>U6</code> 散热盘阻焊桥并采用分窗锡膏口，内收 <code>C42</code>／<code>SW1</code> 开口并外移 <code>D2</code> 地孔（全板 852 孔距开口均 <code>≥0.230 mm</code>）；将 <code>C30</code> 从旧右上残桩迁至 <code>(327.8, 187.8) mm</code>（全板共 <code>4,718</code> 段走线），并配套正反双面 <code>0.12 mm</code> 钢网（正面 <code>43</code> 孔／背面 <code>234</code> 孔）。</li>
+</ul>
+<p>注意 <code>.kicad_pro</code> 修改时间不反映每次走线调整——请始终通过 <a href="https://github.com/wZuck/YETI60/blob/master/delivery/YETI60-E73/manifest.json"><code>delivery/YETI60-E73/manifest.json</code></a> 与 <a href="../05-firmware/manifest.json"><code>hardware/e73-hhkb-corner/firmware/manifest.json</code></a> 中的 <code>source_PCB_sha256</code>（运行 <code>python3 scripts/check_e73_delivery.py</code>）确认板图与固件严格同源。PCB 内继承的上游 MX 轴体 3D 路径仅作占位，真实 NiZ／M05 装配关系以<a href="../04-assembly/assembly-views.zh-CN.html">三维装配视图</a>为准。</p>
 </main></html>

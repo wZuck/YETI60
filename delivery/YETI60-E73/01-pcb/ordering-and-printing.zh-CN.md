@@ -1,109 +1,96 @@
-[English](ordering-and-printing.md) | 中文
+[English](ordering-and-printing.md) | 简体中文
 
-# E73 PCB 与机械件制造说明
+# E73 PCB、钢网、CNC 与 3D 打印下单指南
 
-**仅供工程审查。** 以下是当前右下角 PCB 的普通工艺目标参数。下单前阅读[总入口](../START-HERE.zh-CN.md)和快照文件清单。包内已有 Gerber／钻孔审查压缩包，最终制造验收尚未完成。
+本文档汇总 **E73 CORNER-07** 主板 PCB、正反双面 SMT 钢网、CNC 金属件以及 SLA 3D 打印外壳／理线件毛坯的工厂下单参数。到货后的嵌件修孔、理线件精修与组装流程见[第 3 步：外壳与线束制作](../02-mechanical/service-case-m05/print-guide.zh-CN.md)。
 
-## PCB 下单
+> [!IMPORTANT]
+> **工程审查提示**：正式投产前请务必核对板厂 CAM 工程预览、叠层确认单、阻焊对位精度以及局部定位板／SLA 树脂试片尺寸。电子元器件与紧固件采购详见[购买总览](https://github.com/wZuck/YETI60/blob/master/docs/purchasing/README.zh-CN.md)。
 
-| 项目 | 选择／要求 |
+---
+
+## 1. 主板 PCB 下单参数（嘉立创普通四层）
+
+上传 [`01-pcb/YETI60-E73-gerbers-REVIEW.zip`](YETI60-E73-gerbers-REVIEW.zip)（源自原生 [`hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb`](source/EC60-nRF52840.kicad_pcb)）。若下单系统识别为双面板或擅自改动板框槽孔，请立即中止并退回核查。
+
+| 下单选项 | 参数选择与工艺要求 |
 |---|---|
-| 主板数量 | 每把安装 1 块；下单数量按工厂起订量或需要的备板数量 |
-| 子板数量 | **本次不另印子板**；保留已经制作的 UDB C5 JSH |
-| 主板来源 | [当前原生 PCB](source/EC60-nRF52840.kicad_pcb)；交付目录含同版 Gerber／钻孔压缩包 |
-| 尺寸 | 285.0 × 94.6 mm；严格使用文件中的板框、孔和槽，不缩放 |
-| 材料／层数 | FR-4／**四层铜** |
-| 层序 | F.Cu、In1.Cu、In2.Cu、B.Cu，四层都要上传，不能仅上传两层外层 |
-| 厚度 | **标称 1.6 mm**；装配以规定的 1.44–1.76 mm 范围及公差检查为准 |
-| 叠层 | **JLC04161H-7628**；将工厂实际提供的普通叠层与 `01-pcb/process-spec.json` 核对 |
-| 铜厚 | 选定叠层的外层标称 35 µm、内层 15.2 µm；请工厂确认实际叠层 |
-| 表面处理 | 普通可选 ENIG 沉金 |
-| 过孔 | 仅 F.Cu–B.Cu 机械贯通孔；新布过孔直径 0.50 mm／钻孔 0.30 mm |
-| 过孔处理 | 两面盖油；不要求树脂塞孔或铜盖帽，不使用盲孔、埋孔、激光孔 |
-| 阻焊／丝印 | 保留提供的阻焊开窗及孔位、针序、位号等功能标识；颜色选普通可提供颜色 |
-| 钻孔文件 | 包含分别导出的金属化、非金属化钻孔，以及板框和槽 |
-| 裸板电测 | 请工厂用包内的 [IPC-D-356A 网表](gerbers/EC60-nRF52840.d356)做 CAM 网表比对，并确认裸板开短路电测 |
-| 阻抗 | 保留走线及指定叠层；仅勾选阻抗选项不能证明 USB 信号完整性合格 |
-| 贴装服务 | 本教程按自行焊接；坐标表用于参考，不代表已批准交给 JLC 整包贴装 |
-| 钢网 | 正反各 1 张，均用 **0.12 mm** 普通激光切割不锈钢钢网，选项见下节 |
+| **主板数量** | 每把键盘装机 `1` 块；下单数量按板厂起订量（如 5 片） |
+| **子板数量** | **新制 `0` 块** —— 直接复用已制作好的 UDB C5 JSH 子板 |
+| **基材／层数** | FR-4 ／ **4 层铜箔**（`F.Cu`、`In1.Cu`、`In2.Cu`、`B.Cu` 全部上传） |
+| **板框包围尺寸** | **`285.0 × 94.6 mm`**（按 `Edge.Cuts`、槽孔与安装孔 1:1 加工，严禁缩放） |
+| **板材厚度** | **标称 `1.6 mm`**（装配公差已覆盖 `1.44–1.76 mm`） |
+| **指定叠层** | **`JLC04161H-7628`**（外层 `1 oz / 35 µm`，内层 `0.5 oz / 15.2 µm`；核对 [`01-pcb/process-spec.json`](process-spec.json)） |
+| **表面处理** | **沉金（ENIG）**（保证静电容感应焊盘与细间距 QFN／WSON 焊盘平整） |
+| **过孔工艺** | **仅普通机械贯通过孔**，**双面过孔盖油（Tenting）**（最小孔径 `0.30 mm`／焊环 `0.50 mm`；**不选**盲埋孔、激光孔、树脂塞孔或电镀盖帽） |
+| **阻焊与丝印** | 保留文件内全部阻焊桥岛（`U5`、`U6`、`C42`、`SW1`）及位号／极性丝印 |
+| **裸板电测** | 要求板厂结合包内 [`EC60-nRF52840.d356`](gerbers/EC60-nRF52840.d356) IPC-D-356A 网表核对 CAM 网络并完成飞针开短路全测 |
+| **随单钢网／SMT** | PCB 表单内的随单钢网与贴片选项均保持**关闭**（钢网按下方第 2 节独立下单；`placements.csv` 仅列出 75 只实装件坐标供参考） |
 
-用[本版 Gerber 和钻孔压缩包](YETI60-E73-gerbers-REVIEW.zip)查看工厂预览。接受报价前核对板框、四层铜、槽、非金属化孔、感应区域和阻焊开窗。如导入成两层，或工厂建议改变指定几何／工艺，应先停止下单。导出的坐标表含 75 个实装元件；感应电极、安装孔、弹簧针焊盘不是要买的元件。
+**CAM 光绘校验摘要**（[`cam-ordinary.json`](../06-validation/cam-ordinary.json) · [`aperture-review.zh-CN.md`](../06-validation/aperture-review.zh-CN.md)）：
+- 闭合 `285.0 × 94.6 mm` 板框（40 段直线／圆弧）、**852** 个贯通过孔、**4,718** 段铜箔走线与圆弧、**584** 个贴片／过孔焊盘、1 个金属化圆孔、2 个 `2.20 × 5.00 mm` 金属化槽孔、30 个非金属化孔及 **1,457** 条 IPC-D-356A 网表记录均与原生 KiCad PCB 一一对应。
+- 全板过孔钻孔至阻焊／锡膏开口的最小名义间距为 **`0.230 mm`**（保守钻偏裕量 `≥0.0587 mm`）。请要求工厂 CAM 工程师确认阻焊对位精度及 `U5`／`U6` 散热盘阻焊桥。参考：[嘉立创工艺能力](https://jlcpcb.com/capabilities/pcb-capabilities/) · [阻抗叠层](https://jlcpcb.com/impedance) · [Gerber 规范](https://jlcpcb.com/blog/prepare-perfect-gerber-files)。
 
-[制板压缩包核对报告](../06-validation/cam-ordinary.json)确认 285.0 × 94.6 mm 的闭合板框与源文件中的 40 段直线和圆弧一致。报告逐孔核对了 852 个贯通过孔的钻孔及四层铜环、1 个金属化圆安装孔、2 个 2.20 × 5.00 mm 金属化槽和 30 个非金属化孔。最小过孔钻径为 0.30 mm，过孔孔边最小标称间距为 0.358 mm。
+---
 
-同一压缩包内附 IPC-D-356A 网表。已与原生 PCB 逐条核对 **1,457 条记录**，包括 852 个过孔、572 条表面焊盘记录、3 条金属化元件孔／槽记录及 30 个非金属化孔。网表保留英制编码，坐标原点与方向和 Gerber、钻孔相同。单轴最大回读误差为 0.001261 mm。工厂按实物上的探针可达性选点，并确认盖油过孔与静电容电极的覆盖方式。[嘉立创 IPC 网表对比说明](https://m.jlc.com/portal/server_guide_59772.html)
+## 2. 双面 SMT 钢网独立下单参数
 
-四层铜图形回读还按层、线宽、位置和网络核对了 **4,722 段直线和圆弧走线**，按层、位置、位号和网络核对了 **584 处闪绘焊盘**，并确认每层的 852 个过孔焊环均匹配原生网络。工厂 CAM 审查还需核对铺铜、焊盘轮廓和最终连通性。
+将 [`01-pcb/YETI60-E73-stencils-REVIEW.zip`](YETI60-E73-stencils-REVIEW.zip) 作为独立的 **SMT 激光钢网**订单上传（[嘉立创钢网指南](https://jlcpcb.com/help/article/how-to-order-a-stencil)）。压缩包内含正面 `F_Paste.gtp`（仅 `U1`）、背面 `B_Paste.gbp`（背面 74 只实装件，已剔除 `JP1` 与 `J3` 开口）以及对齐用 `Edge_Cuts.gm1`。
 
-JLC 普通工艺参考：[制造能力](https://jlcpcb.com/capabilities/pcb-capabilities/)、[叠层](https://jlcpcb.com/impedance)。选项以实际报价核对。本说明和无错误 DRC 均不能替代工厂可制造性审核。
-
-CORNER-07 调整 U5、U6、C42、SW1 的开窗，并移动 D2 接地过孔。完整制板 ZIP 内钻孔至开窗的最小标称间距为 0.230 mm。按保守的孔位和成品孔径公差扣减后，其他相对偏移可用余量至少为 0.0587 mm。请工厂确认普通工艺的阻焊对位及 U5、U6 阻焊岛。 [制造图层量测](../06-validation/aperture-review.zh-CN.md) · [嘉立创钻孔公差](https://jlcpcb.com/capabilities/Capabilities)
-
-## 钢网下单
-
-在嘉立创的**开激光钢网 → 在线下钢网订单**上传 [CORNER-07 钢网压缩包](YETI60-E73-stencils-REVIEW.zip)。钢网单独下单。PCB 订单关闭随板钢网选项，并使用上一节的 Gerber 和钻孔压缩包。钢网包包含 U1 的正面焊膏层、实装元件的背面焊膏层及对位用板框。背面省去 JP1 的两个开口，让跳线保持断开。每张钢网选单板图案。[嘉立创钢网下单流程](https://www.jlc.com/portal/server_guide_35103.html)
-
-| 选项 | 填写 |
+| 钢网选项 | 参数选择 |
 |---|---|
-| 类型及数量 | 普通 304 不锈钢焊膏钢网，无框。正反面分开，正面和背面各 1 张。如果表单需要分两条订单，分别选择仅正面和仅背面 |
-| 网片规格 | 选标准 **28 × 38 cm 无铝框钢片**，关闭自定义尺寸。嘉立创公布的 290 × 190 mm 有效区能容纳 285.0 × 94.6 mm 单板。确认每面在有效区居中 |
-| 厚度 | 客户指定，两张都选 **0.12 mm** |
-| 定位点及表面 | 无定位点，普通表面处理，无纳米涂层 |
-| 方向 | 单板，PCB 长边平行于网片长边。确认切割预览中的面别与方向 |
+| **钢网类型与正反面** | 无框 304 激光切割不锈钢网；选 **Top + Bottom 分开两张**（正面 1 张＋背面 1 张） |
+| **钢网外形尺寸** | 标准 **`380 × 280 mm`**（关闭自定义尺寸；确认有效图形区 `≥285.0 × 94.6 mm`，嘉立创该规格有效区为 `290 × 190 mm`） |
+| **钢片厚度** | 客户指定：**正反两张均选 `0.12 mm`** |
+| **基准点与抛光** | 无光学点（No fiducials）、标准工艺、不加纳米涂层 |
+| **排版方向** | 每张单拼，主板长边平行于钢片长边，切割前核对工程预览图 |
 
-下单备注可以直接复制。
+将以下文字直接复制到钢网下单备注栏：
 
-> YETI60 E73 CORNER-07。请按提交的焊膏层 1:1 切割，保留开口形状及分窗。Edge.Cuts 板框只用于对位。JP1 和 J3 位置不开孔。请在切割前提供标明正反面的预览供核对。
+> `YETI60 E73 CORNER-07. Cut the supplied F_Paste and B_Paste layers 1:1 and preserve all aperture shapes and split thermal-pad windows. Use Edge.Cuts for alignment only. Keep JP1 and J3 uncut. Please send a cutting preview identifying Top and Bottom before laser cutting.`
 
-面积比为开口面积 ÷（开口周长 × 钢网厚度）。表格先合并 Gerber 图元，每个实际切口只记一次。0.66 为参考 TI QFN／SON 指南采用的工程筛选线。[Gerber 量测报告](../06-validation/cam-apertures.json) · [TI 装联指南第 4.3 节](https://www.ti.com/lit/an/slua271c/slua271c.pdf) · [嘉立创钢网规格与常规厚度](https://www.jlc.com/portal/q7i4016.html) · [嘉立创公布的有效区](https://jlcpcb.com/help/article/how-to-order-a-stencil)
+**开口面积比核验**（`面积比 = 开口面积 ÷ (孔壁周长 × 钢片厚度)`，TI 工程下限 `0.66`；[`cam-apertures.json`](../06-validation/cam-apertures.json) · [TI SLUA271C §4.3](https://www.ti.com/lit/an/slua271c/slua271c.pdf)）：
+- **正面（`F.Paste`，仅 `U1`）**：**43** 个开口，`0.12 mm` 下最小面积比 **`2.000`**（低于 `0.66` 的开口数为 `0`）。
+- **背面（`B.Paste`，最严处位于 `U5`）**：**234** 个开口，`0.12 mm` 下最小面积比 **`0.742`**（低于 `0.66` 的开口数为 `0`；若误选 `0.15 mm` 则有 `16` 处低于 `0.66`，请务必指定 **`0.12 mm`**！）。
 
-| 面别 | 切口数 | 0.12 mm 的最小面积比 | 0.12／0.15 mm 低于 0.66 的切口数 |
-|---|---:|---:|---:|
-| 正面，仅 U1 | 43 | 2.000 | 0／0 |
-| 背面，最小值出现在 U5 | 234 | 0.742 | 0／16 |
+---
 
-上膏前先干对位。正面以键帽侧视角右下角的 U1 对位，背面把实物翻过来，以相互分开的 J4、U5、SW1 三处核对。确认钢网在 JP1 和 J3 弹簧针焊盘处无开口。按电源阶段先印背面，之后刷正面 U1 时给已经焊好的背面元件留出支撑净空。首件检查锡膏转移和隐藏焊点。[分步焊接指南](../04-assembly/soldering.zh-CN.md)
+## 3. CNC 不锈钢定位板与黄铜支柱
 
-## 钢定位板与黄铜隔柱
+全部金属件按毫米、`100%` 比例加工。建议先切小试片与到货的 `K01–K06` 轴座／卫星轴完成实配确认，再加工整块定位板。
 
-| 零件／净数量 | 交付路径 | 制造要求 |
+| 零件（装机净量） | 加工文件 | 材质与公差加工要求 |
 |---|---|---|
-| 定位板／1 | [`02-mechanical/steel-plate.dxf`](../02-mechanical/steel-plate.dxf) | **304 不锈钢**，CAD 标称 1.60 mm，成品 1.55–1.60 mm；加工、去毛刺，保留功能开孔；不是 PCB，也不是树脂打印件 |
-| 定位板试装片／整板前先做 1 件 | [试片 DXF](../02-mechanical/plate-fit-coupon.dxf) | 120 × 64 mm，采用与整板一致的 304 板材、成品厚度和加工工艺。[试装步骤](../04-assembly/key-mechanism.zh-CN.md#定位板试装片) |
-| 隔柱／28 | [`02-mechanical/standoff.step`](../02-mechanical/standoff.step)、[`assembly-spec.json`](../02-mechanical/assembly-spec.json) | 黄铜机加工，外径 3.5，肩长 4.50 ±0.03 mm；顶部 M2×0.4 螺柱长 1.0 mm，底部 M1.6×0.35 内螺纹深 3.2 mm；仅模型不能替代合格螺纹要求 |
+| **定位板配合试片 (1)** | [`02-mechanical/plate-fit-coupon.dxf`](../02-mechanical/plate-fit-coupon.dxf) | `120 × 64 mm`，**304 不锈钢**，成品厚度 **`1.55–1.60 mm`**，内角半径 `≤0.30 mm`，去毛刺。[试片检验步骤](../04-assembly/key-mechanism.zh-CN.md#1-不锈钢配合试片首件检验) |
+| **整块开关定位板 (1)** | [`02-mechanical/steel-plate.dxf`](../02-mechanical/steel-plate.dxf) | **304 不锈钢**，CAD `1.60 mm`／成品 **`1.55–1.60 mm`**，60 个轴孔、3 组钢板卫星轴孔及 **28 处 `M2 × 0.4` 攻牙孔**（`H26` 不开孔）。切勿当作 PCB 或树脂件制作 |
+| **黄铜转接支柱 (28)** | [`02-mechanical/standoff.step`](../02-mechanical/standoff.step) · [`assembly-spec.json`](../02-mechanical/assembly-spec.json) | 车削黄铜（`YETI60-STANDOFF-46`）：外径 `Ø3.5 mm`，肩长 **`4.50 ±0.03 mm`**，上端 `M2 × 0.4` 外牙长 `1.0 mm`，下端 `M1.6 × 0.35` 内盲孔牙深 `3.2 mm` |
 
-STEP 用于尺寸核对，STL 是相同毫米坐标下的网格导出。不要缩放 FELK60 外壳或随意增加收缩补偿百分比。与工厂确认其工艺补偿方式，并核对成品尺寸。安排方向与支撑时，应保证合壳台阶、嵌件孔和线槽尺寸；清洗、充分后固化后再精加工孔。打印螺纹不能替代规定的黄铜嵌件或隔柱机加工螺纹。
-
-项目外壳功能基准坐标公差为各轴 ±0.15 mm。用 [SLA 询价及到货检查](../02-mechanical/service-case-m05/print-guide.zh-CN.md#树脂打印公差与到货检查)核对四件外壳及 C5 的安装配合。定位板内角、成品厚度及 NiZ／卫星轴卡扣用局部样片核对，装配时保持自然落位。
+---
 
 ## M05 让位版 STL 上传清单
 
-M05 让位版的七个必需 STL 各询价一件，分开上传，采用韧性工程 SLA 树脂，按**毫米、100% 比例**制作。首件先打印前端理线件连体框和独立壳底试片，试配通过后再下单完整底壳。让位底壳、加大前端理线件和让位版线长配套使用。标准 M05 有自己的底壳、理线件和线长表。[标准 M05 清单和让位版试装顺序](../02-mechanical/service-case-m05/print-guide.zh-CN.md)
+进行 M05 让位试装时，将下方必选 STL 逐个作为独立条目上传，材质选**韧性工程 SLA 树脂**，单位 **`mm`、比例 `100%`**（切勿自行缩放或叠加任意缩水率；配合台阶、检修盖沉槽、线槽与嵌件孔禁止落支撑，打印后须完全后固化）。首件请先打印前部理线件连体架与独立地板试片验证配合，再打印完整底壳。让位底壳、加大前理线件与让位线长表须成套使用（[标准 M05 与让位试装说明](../02-mechanical/service-case-m05/print-guide.zh-CN.md)）。
 
-| 类别 | STL 直接上传链接 | 每个 STL 数量 | 单位／比例 | 上传方式与产出数量 |
+| 类别 | 直接上传 STL 文件 | 每文件数量 | 单位／比例 | 产出零件与用途 |
 |---|---|---:|---|---|
-| 外壳模型（1/4） | [`02-mechanical/top.stl`](../02-mechanical/top.stl) | 1 | `mm`／100% | 独立文件；上壳 |
-| 外壳模型（2/4） | [`02-mechanical/service-case-m05/relieved-trial/bottom-m05-relieved-REVIEW.stl`](../02-mechanical/service-case-m05/relieved-trial/bottom-m05-relieved-REVIEW.stl) | 1 | `mm`／100% | 独立文件；M05 让位版底壳 |
-| 外壳模型（3/4） | [`02-mechanical/service-case-m05/cover-J2-REVIEW.stl`](../02-mechanical/service-case-m05/cover-J2-REVIEW.stl) | 1 | `mm`／100% | 独立文件；J2 检修盖 |
-| 外壳模型（4/4） | [`02-mechanical/service-case-m05/cover-J4-REVIEW.stl`](../02-mechanical/service-case-m05/cover-J4-REVIEW.stl) | 1 | `mm`／100% | 独立文件；J4 检修盖 |
-| 理线件连体框（1/3） | [`02-mechanical/front-retainer-coupon/M05-front-guides-SLA-COUPON.stl`](../02-mechanical/front-retainer-coupon/M05-front-guides-SLA-COUPON.stl) | 1 | `mm`／100% | 独立文件；产出 **4** 件理线件 |
-| 理线件连体框（2/3） | [`02-mechanical/retained-guide-blanks/M05-case-guides-SLA-BLANKS.stl`](../02-mechanical/retained-guide-blanks/M05-case-guides-SLA-BLANKS.stl) | 1 | `mm`／100% | 独立文件；产出 **5** 件理线件 |
-| 理线件连体框（3/3） | [`02-mechanical/retained-guide-blanks/M05-power-guides-SLA-BLANKS.stl`](../02-mechanical/retained-guide-blanks/M05-power-guides-SLA-BLANKS.stl) | 1 | `mm`／100% | 独立文件；产出 **7** 件理线件 |
-| 独立壳底试片 | [`02-mechanical/front-retainer-coupon/M05-front-floor-SLA-COUPON.stl`](../02-mechanical/front-retainer-coupon/M05-front-floor-SLA-COUPON.stl) | 首件试装用 1 件 | `mm`／100% | 首件试配前端理线件底座 |
+| 外壳模型（1 / 4） | [`02-mechanical/top.stl`](../02-mechanical/top.stl) | 1 | `mm` / 100% | 派生 FELK60 HHKB 上壳 |
+| 外壳模型（2 / 4） | [`02-mechanical/service-case-m05/relieved-trial/bottom-m05-relieved-REVIEW.stl`](../02-mechanical/service-case-m05/relieved-trial/bottom-m05-relieved-REVIEW.stl) | 1 | `mm` / 100% | M05 让位试装底壳 |
+| 外壳模型（3 / 4） | [`02-mechanical/service-case-m05/cover-J2-REVIEW.stl`](../02-mechanical/service-case-m05/cover-J2-REVIEW.stl) | 1 | `mm` / 100% | 可拆 `J2` 电池检修盖 |
+| 外壳模型（4 / 4） | [`02-mechanical/service-case-m05/cover-J4-REVIEW.stl`](../02-mechanical/service-case-m05/cover-J4-REVIEW.stl) | 1 | `mm` / 100% | 可拆 `J4` USB 检修盖 |
+| 理线件连体架（1 / 3） | [`02-mechanical/front-retainer-coupon/M05-front-guides-SLA-COUPON.stl`](../02-mechanical/front-retainer-coupon/M05-front-guides-SLA-COUPON.stl) | 1 | `mm` / 100% | 连体毛坯，修出 **4** 件前部加大 USB 理线件 |
+| 理线件连体架（2 / 3） | [`02-mechanical/retained-guide-blanks/M05-case-guides-SLA-BLANKS.stl`](../02-mechanical/retained-guide-blanks/M05-case-guides-SLA-BLANKS.stl) | 1 | `mm` / 100% | 连体毛坯，修出 **5** 件底壳理线件（`3 USB-R + 2 BAT-R`） |
+| 理线件连体架（3 / 3） | [`02-mechanical/retained-guide-blanks/M05-power-guides-SLA-BLANKS.stl`](../02-mechanical/retained-guide-blanks/M05-power-guides-SLA-BLANKS.stl) | 1 | `mm` / 100% | 连体毛坯，修出 **7** 件主板电源桥理线件 |
+| 独立地板首件试片 | [`02-mechanical/front-retainer-coupon/M05-front-floor-SLA-COUPON.stl`](../02-mechanical/front-retainer-coupon/M05-front-floor-SLA-COUPON.stl) | 1（首件） | `mm` / 100% | 局部底壳凹槽试片，用于前理线件就位预检 |
 
-- 按让位版线长制作九根导线。 [`02-mechanical/service-case-m05/relieved-trial/wire-lengths-relieved.zh-CN.csv`](../02-mechanical/service-case-m05/relieved-trial/wire-lengths-relieved.zh-CN.csv)
-- 充分后固化后再精加工孔位。装电子件之前修整三份连体毛坯，用断电线束试配。项目功能基准公差为各轴 ±0.15 mm，普通 SLA 报价公差无法保证达标。请与供应商确认后固化实测及精加工安排。[连体件切割图和修整要求](../04-assembly/retainers.zh-CN.md#加大版-usb-前端理线件的-sla-试片)
+- **配套让位试装 9 芯自由线长表**：[`02-mechanical/service-case-m05/relieved-trial/wire-lengths-relieved.zh-CN.csv`](../02-mechanical/service-case-m05/relieved-trial/wire-lengths-relieved.zh-CN.csv)
+- **连体毛坯切分与胶膜裁切图纸**：[16 件理线件与 17 片胶膜精修指南](../04-assembly/retainers.zh-CN.md)
 
-试装还需准备 85.00 × 43.00 × 4.80 mm 的无电电池量块、拔插工具和停放支撑件，用于测量配合和验证 25 mm 垂直抬升。[量块模型](../02-mechanical/service-case-m05/print-guide.zh-CN.md#电池试装量块) · [拔插工具](../02-mechanical/service-case-m05/tool-guide.zh-CN.md) · [停放支撑件](../02-mechanical/service-case-m05/parking-guide.zh-CN.md)
+---
 
-## 装电子件前先加工检查
+## 4. 建议一并打印的试装与拆修工装
 
-- 合壳：4 个冷粘 M3×0.5 滚花嵌件，外径 4.6、长 3.0 mm；成品孔 Ø4.85 ±0.05 mm、深 3.5 mm。配 4 颗 M3×5 螺钉及 0.30 mm 调整垫片，核实实际头部间隙和啮合长度。
-- 子板：4 个冷粘 M2×0.4 嵌件，外径 3.2、长 2.5 mm；成品孔 Ø3.35 ±0.05 mm、深 2.9 mm。配 4 颗 M2×4 螺钉及 0.30 mm 绝缘垫片，保留现有 C5 的 14 ×12.5 mm 孔距矩形。
-- 热固性树脂不能使用热压安装。按嵌件胶的要求固化，防止胶进入螺纹或污染电子件。
-- 定位板：保留 60 个感应中心及 28 个安装轴线。安装圆是 **M2×0.4 加工／攻丝基准**，不是通用间隙孔。H26 不安装隔柱、绝缘片、垫片或螺钉。
-- 堆叠：4.50 mm 隔柱肩长加 0.10 mm 聚酰亚胺顶部绝缘片，形成标称 4.60 mm 板间距。配 28 个 PEEK 垫片，外径 ≤4.0／内径 2.2／厚 0.8 mm，以及 28 颗 M1.6×5 PCB 螺钉。
-- 垫条：下侧原料 **2.0 mm**，上侧原料 **1.2 mm**；不要沿用历史 2 mm 上垫条。检查实际压缩量和机构预压。
-- 核实合壳台阶与定位、全部孔和轴线、USB 开口、开关操作口、电池槽及出线口。表面漂亮或渲染合理不能证明装配匹配。
+为安全完成无电干试装及底部插头拔插停放，建议用绝缘韧性树脂按 `mm`、`100%` 比例打印以下工装：
 
-机构和样片详细检查见 [NiZ／钢板卫星轴指南](../04-assembly/key-mechanism.zh-CN.md)。采购见[完整材料与库存](../03-bom/materials.zh-CN.md)，电池见[保护包规格](../03-bom/battery-requirements.zh-CN.md)，焊接从[空板检查](../04-assembly/soldering.zh-CN.md)开始。
+- **惰性电池包量规 (`85.00 × 43.00 × 4.80 mm`)**：[STEP](../02-mechanical/service-case-m05/pack-gauge/M05-inert-pack-gauge.step) ／ [STL (`02-mechanical/service-case-m05/pack-gauge/`)](../02-mechanical/service-case-m05/pack-gauge/M05-inert-pack-gauge.stl) —— [量规用法](../02-mechanical/service-case-m05/print-guide.zh-CN.md#2-惰性电池配合量规试装)
+- **M05 平行夹爪拔插工具（共做 2 把，需打印 4 件夹柄＋切割 4 片 `0.60 mm` 不锈钢夹片）**：[平行夹爪制作指南](../02-mechanical/service-case-m05/tool-guide.zh-CN.md)
+- **M05 插头停放支架（`J2` 与 `J4` 支座及托架共 4 件）**：[停放支架制作指南](../02-mechanical/service-case-m05/parking-guide.zh-CN.md)

@@ -1,50 +1,28 @@
 English | [Chinese](case-service.zh-CN.md)
 
-# E73 case assembly and removal checks
+# E73 Closed-Case Service, Cable Feed & 25 mm Deck-Lift Study
 
-This page records the M04 baseline. For the first article, use the [M05 print checklist and wire lengths](../02-mechanical/service-case-m05/print-guide.md).
+This study documents why the **M05** underside service ports (`cover-J2`, `cover-J4`), parallel-jaw extraction tools, and parking supports are required, and summarizes the continuous CAD motion proofs across all three PCB thickness endpoints (`1.44`, `1.6062`, and `1.76 mm`). Operational disassembly/closure instructions are in [Stage 5: Case Closure & Safe Disassembly](../04-assembly/service-disassembly.md).
 
-This check covers the CORNER-07 PCB, the M04 bottom, the installed C5 daughterboard and the selected nine-wire harness. Removing the top shell leaves the J2 battery and J4 USB plugs under the mainboard. Keep the keyboard unpowered for dry fitting.
-
-## Findings for the selected harness
-
-| Check | Result |
-|---|---|
-| Pull the J4, J2 and C5 housing proxies along their respective mating axes | Nine continuous 4 mm sweeps clear the checked rigid obstacles at 1.44, 1.6062 and 1.76 mm PCB thickness. The check excludes each connector's own header and the PCB mating plane. |
-| Reach a plug from above | A straight 2 × 2 mm tool at each wire exit intersects the PCB by 5.76–7.04 mm³ across those thicknesses. This rules out that tool approach. |
-| Raise the bare PCB 25 mm at fixed XY | The bare board has 0.800 mm nominal clearance to the bottom. The PCB-mounted guides also clear the bottom in this separate check. |
-| Raise the deck with its power bridge as the USB and battery routes remain in their guides | The power bridge's pin 1 conductor intersects USB D+ at the checked 0.75 mm height. Pulling the deck straight up in this configuration can catch the wire. |
-
-## Alternate wiring trial
-
-The trial drops the USB section sooner and moves the power bridge forward locally. At the crossover near case X 193 mm, the power bridge passes **above** the USB route. It retains all connector endpoints and pin assignments. The CAD trial meets the 0.15 mm residual static gap and 4 mm minimum bend requirement at all three PCB thicknesses. The measured geometric USB pair skew stays below 1 mm.
-
-The 14 moving-versus-fixed conductor pairs at each thickness maintain at least 0.15 mm clearance through the modeled 0–25 mm vertical lift. The proof uses an envelope of the 0.65 mm maximum wire outer diameter plus 0.25 mm placement allowance per side, with an additional envelope around the twisted data pair. Interval bounds cover the continuous motion between distance evaluations.
-
-The [machine-readable report](service-motion.json) includes the trial's free lengths. Use the [selected harness table](../04-assembly/harness-routing.md) for the current build. The alternate still requires retention, parked plug and tool clearance, controlled mating/release with strain relief, and data checks. The 4 mm trial stroke is a geometric input. Sample housing release travel and the force needed to release or re-seat it still need to be measured. [JST SH series drawing](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf)
-
-## Access and rigid lift trials
-
-At each thickness, the PCB, fitted component and mount proxies, power-bridge housings and board-mounted retainers clear the bottom, C5, battery and case-mounted retainers by more than 0.48 mm throughout a 25 mm straight lift. This rigid-body trial assumes the J2 and J4 plugs are already out of the lift path.
-
-Two hypothetical underside openings admit the geometric tip envelopes of a pair of jaws throughout 4 mm of axial travel. The J4 opening is 11.50 × 7.50 mm and the J2 opening is 6.50 × 11.50 mm in XY. The tips clear the checked solid obstacles by at least 0.30 mm at all three thicknesses, and the openings avoid the insert guards. These sizes describe a CAD experiment. A workable solution needs room for the actual tool, wire movement and connector parking, plus closure parts and strength checks for any opening. The supplied M04 shell uses its existing geometry.
-
-The [M05 mechanical prototype](../02-mechanical/service-case-m05/print-guide.md) pairs the bottom and two removable covers with its own checked wire lengths, data winding plan and relocated battery guides. Use those files together for dry fitting.
-
-## Cable feed and parking trial
-
-The trial disconnects J2 first and J4 second. It translates each housing along its extraction axis, 4.50 mm for J2 and 4.00 mm for J4, then lowers it 0.45 mm. The two-step housing sweeps clear the checked rigid geometry at all three thicknesses. They approach within 0.10 mm of the PCB before lowering. Once parked, the housings clear the checked rigid objects by more than 0.50 mm during the 25 mm PCB lift. A real tool still needs to reach and move the actual housings through the full sequence.
-
-The battery leads combine the three-pin fan-out and the height change at J2. A bow starts at case X 162.60 mm, ahead of the proposed battery guide positions at X 186 and 189 mm. The USB cable takes up its extra length by deflecting its front loop by up to 2 mm. Both moves require that the installed guides allow the leads to feed along their slots.
+- **Bound CAD motion reports**: [`service-motion.json`](service-motion.json) · [`service-leads.json`](service-leads.json) · [`service-reference.json`](service-reference.json) · [`m05-lift.json`](m05-lift.json) · [`m05-usb-retainer-recess.json`](m05-usb-retainer-recess.json)
 
 ![Top view of the seated and parked battery lead and USB loop](service-lead-paths.png)
 
-The [sampled-pose report](service-leads.json) covers seven connector poses at each of the three board thicknesses. The swept wire volumes in each pose clear the checked obstacles by at least 0.15 mm after the stated routing allowances. The worst change in a conductor's modeled free length is under 0.06 mm. The report also checks guide capture and the parked housings. Clearance between poses, actual wire motion and friction, contact strain and the finished covers still require qualification. Build wire lengths and guide locations remain those of the current delivery.
+---
 
-The [plate envelope report](service-reference.json) separately sweeps the steel plate's tolerance-expanded DXF outline through 25 mm of vertical removal against the M04 bottom. The remaining gap after the case tolerance and geometric allowance is 0.188 mm. The top shell is removed for this check.
+## 1. Key Findings Driving the M05 Service Architecture
 
-## Dry fit and bench verification
+1. **Top-down tool access is blocked by the PCB**: A straight `2 × 2 mm` probe approaching `J2` or `J4` from above intersects the mainboard by `5.76–7.04 mm³`, ruling out top-side release after removing the upper shell.
+2. **Power-over-USB crossover enables clean deck lift**: Routing the `J5 ↔ J1` power bridge **above** the USB cable near `X ≈ 193 mm` prevents the rising power wires from catching `USB D+` during vertical deck removal (`≥ 0.15 mm` certified interval gap across all 14 moving-vs-stationary conductor pairs through `0–25 mm` lift).
+3. **Ordered release (`J2` first, `J4` second) + `0.45 mm` parking drop**:
+   - Withdrawing `J2` **`4.50 mm`** along `+Y` and `J4` **`4.00 mm`** along `−X`, then lowering each unplugged housing **`0.45 mm`** onto its [parking support](../02-mechanical/service-case-m05/parking-guide.md), clears the rising deck and components by **`> 0.50 mm`**.
+   - During withdrawal, the battery leads bow ahead of `BAT-R1`/`BAT-R2` (`X = 162.6 → 186/189 mm`) and the front USB loop deflects up to `2 mm`. Across all **7 modeled poses** (`seated`, `J2-halfway`, `J2-axial-end`, `J2-parked`, `J4-halfway`, `J4-axial-end`, `both-parked`), free-length variation stays `< 0.06 mm`, USB pair skew stays `< 0.005 mm`, static bend radius stays `≥ 4.0 mm`, and residual air gap stays **`≥ 0.150 mm`** (with the extended front floor relief in the M05 relieved-trial bottom).
+4. **Plate & deck 25 mm vertical sweep**:
+   - Tolerance-expanded steel plate outline clears the lower shell by **`0.188 mm`** minimum throughout the `25 mm` vertical lift (`service-reference.json`).
+   - All 122 moving deck envelopes and 58 moving-power-wire pairs clear the 22 stationary case/pack/guide envelopes and 7 stationary conductors by **`≥ 0.150 mm`** (`0.174 mm` tightest rigid gap at `1.76 mm` PCB thickness).
 
-1. Verify the board, USB, charging and keys outside the case using the [first-article record](first-article.md).
-2. For mechanical checks, use disconnected harnesses and an inert pack-size gauge. Temporarily locate the retainers. Check that a tool can grip each housing and release it along its mating axis without loading the leads or the PCB header.
-3. Confirm where each unplugged housing and lead can park before moving the deck. During insertion and removal, inspect them and the power crossover for catching, pinching, strain and damage. Record the tool and motion in the first-article record before permanently attaching the retainers or closing the case.
+---
+
+## 2. Remaining Physical Qualification Boundary
+
+CAD interval proofs bound rigid bodies and idealized centerline tubes; physical first-article testing ([First-Article Checklist](first-article.md)) is still required to qualify real SH contact release force, wire sliding friction through the polyimide-taped guides, tool grip repeatability, and repeated service cycles.

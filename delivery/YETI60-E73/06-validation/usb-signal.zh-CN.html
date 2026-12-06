@@ -1,48 +1,20 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 CORNER-07 USB 全速链路</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="usb-signal.html">English</a> | 中文</p>
-<h1 id="e73-corner-07-usb-全速链路">E73 CORNER-07 USB 全速链路</h1>
-<p>信号从电脑经外接 USB 线、已制作的 C5 JSH 子板、M05 双绞线和 J4，进入 CORNER-07 主板 U1。nRF52840 使用 12 Mb/s 的 USB 全速模式。J4.2 为 D−，J4.3 为 D+。 <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/usbd.html">Nordic USB 规格</a> · <a href="../02-mechanical/service-case-m05/print-guide.zh-CN.html">M05 打印和布线</a></p>
-<h2 id="模型结果">模型结果</h2>
-<p>主板两条 PCB 数据线中较长的一条为 101.29 mm，未计垂直过孔。大部分线路在 B.Cu，标称线宽 0.30 mm、铜边间距 0.20 mm，参考 In2.Cu 地铜。M05 数据导线在装配几何算例中的最长值为 285.29 mm，从插头出线口量到另一端。 <a href="USB-reference.json">原生走线和回流检查</a> · <a href="usb-signal.json">绑定本版的计算及仿真数据</a></p>
-<p>主板直线段用 0.2104 mm 参考层距离、35 µm 铜厚、7628 介电常数 4.4 和嘉立创的代表性阻焊参数。横截面静电模型给差分线分别施加 ±0.5 V，求有介质电容 <code>C</code> 和真空电容 <code>C0</code>，再按 <code>Zdiff = 1 / (c × sqrt(C × C0))</code> 算阻抗。细网格结果为 <strong>88.26 Ω</strong>，与粗网格相差 0.17 Ω。将线宽设为 0.27–0.33 mm、反向改变线间距、将介质厚度设为 0.18–0.24 mm、Dk 设为 4.2–4.6，两个敏感性算例分别得到 <strong>76.19 Ω 和 100.91 Ω</strong>。普通工艺实际公差以工厂报价确认。 <a href="https://jlcpcb.com/impedance">嘉立创叠层与材料数据</a></p>
-<p>标称模型的主板传播延迟为 0.59 ns。M05 导线按传播速度 0.65c 估算为 1.46 ns，两段合计约 <strong>2.05 ns</strong>。ngspice 将主板走线等效为一段均匀线。参考场景使用 3 米、90 Ω、延迟 15 ns 的外接 USB 线，90 Ω 差分源，15 pF 负载和 15 kΩ 差分直流负载，源的 10–90% 边沿为 4 ns。C5 的每根数据线并接两个 TPD4E05U06 通道，每根线对地典型 1.0 pF，折算为 0.5 pF 差分电容。 <a href="https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf">TI 保护二极管数据</a> · <a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Electrical">USB-IF 全速电气说明</a></p>
-<table>
-<thead>
-<tr>
-<th>假设 M05 数据对阻抗，主板为标称值</th>
-<th style="text-align:right">上升沿越过零点后最大回落，电脑 → U1</th>
-<th style="text-align:right">U1 → 电脑</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>75 Ω</td>
-<td style="text-align:right">&lt;0.01 V</td>
-<td style="text-align:right">0.38 V</td>
-</tr>
-<tr>
-<td>90 Ω</td>
-<td style="text-align:right">&lt;0.01 V</td>
-<td style="text-align:right">0.04 V</td>
-</tr>
-<tr>
-<td>120 Ω</td>
-<td style="text-align:right">0.43 V</td>
-<td style="text-align:right">0.48 V</td>
-</tr>
-<tr>
-<td>150 Ω</td>
-<td style="text-align:right">0.91 V</td>
-<td style="text-align:right">0.88 V</td>
-</tr>
-</tbody>
-</table>
-<p>表中量的是差分电压越过零点后 60 ns 内相对之前峰值的最大回落。把线束固定在 90 Ω、改用两个主板几何边界算例时，最大回落约 0.15 V。首件优先测成品线束阻抗。理想传输线未建模连接器和过孔过渡、端点回流缺口、线材损耗及共模转换。实际收发器特性也待验证。正式信号验收使用成品、配套外接线和 USB-IF 测试方法。 <a href="https://www.usb.org/sites/default/files/USB-IFTestProc1_3.pdf">USB-IF 信号质量流程</a></p>
-<h2 id="首件测试">首件测试</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 CORNER-07 USB 全速（12 Mb/s）信号路径模型与实测规程</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="usb-signal.html">English</a> | 简体中文</p>
+<h1 id="e73-corner-07-usb-全速12-mbs信号路径模型与实测规程">E73 CORNER-07 USB 全速（12 Mb/s）信号路径模型与实测规程</h1>
+<p>USB 2.0 全速（<code>12 Mb/s</code>）信号链依次经过：外部主机数据线 → 复用的 <strong>C5 JSH</strong> 子板（含 <code>TPD4E05U06</code> ESD 阵列）→ M05 内部双绞线对（自由线长 <code>285.19–285.29 mm</code>）→ <code>J4</code>（<code>2 脚 = D−</code>、<code>3 脚 = D+</code>）→ <strong>CORNER-07</strong> 背面成对 <code>B.Cu</code> 差分走线（较长中心线 <code>101.29 mm</code>）→ 普通换层通孔 → <code>U1</code>（<code>E73-2G4M08S1C</code>）。</p>
+<ul>
+<li><strong>绑定阻抗与 SPICE 扫描数据</strong>：<a href="USB-reference.json"><code>USB-reference.json</code></a> · <a href="usb-signal.json"><code>usb-signal.json</code></a></li>
+</ul>
+<hr />
+<h2 id="1-板级差分阻抗与-ngspice-线束敏感度结论">1. 板级差分阻抗与 ngspice 线束敏感度结论</h2>
+<ul>
+<li><strong>主板 <code>B.Cu</code> 差分对（<code>JLC04161H-7628</code> 叠层）</strong>：线宽 <code>0.30 mm</code>、线距 <code>0.20 mm</code>、铜厚 <code>35 µm</code>，距连续 <code>In2.Cu</code> 参考地面介质厚 <code>0.2104 mm</code>（<code>7628</code> 半固化片 <code>Dk = 4.4</code>）。二维静电场求解得名义差分阻抗 <strong><code>Z_diff = 88.26 Ω</code></strong>（叠加蚀刻／板厚／介电常数极端拉偏角为 <code>76.19–100.91 Ω</code>，匹配 <code>90 Ω</code> 目标）。</li>
+<li><strong>传输延迟与线束阻抗反射扫描</strong>：板级名义延迟 <code>0.59 ns</code>＋M05 线束延迟 <code>1.46 ns</code>（按 <code>0.65c</code>）合计约 <strong><code>2.05 ns</code></strong>。串联 <code>3 m</code> <code>90 Ω</code> 外部线缆并在 <code>4 ns</code>（<code>10–90%</code>）全速边沿下做 ngspice 扫描显示：当内部双绞线特征阻抗接近 <strong><code>90 Ω</code></strong> 时过零后反向回沟仅 <strong><code>≤ 0.04 V</code></strong>，若松散失配至 <code>120 Ω</code>／<code>150 Ω</code> 则升至 <code>0.48 V</code>／<code>0.91 V</code>——因此制作线束时必须严格按<a href="../02-mechanical/service-case-m05/print-guide.zh-CN.html#3-%E5%8E%8B%E6%8E%A5%E4%B8%8E%E5%8F%8C%E7%BB%9E%E9%85%8D%E5%A5%97-9-%E8%8A%AF%E5%86%85%E9%83%A8%E7%BA%BF%E6%9D%9F">第 3 步</a>在 T1–T3 工位保持紧密双绞。</li>
+</ul>
+<hr />
+<h2 id="2-首件信号实测步骤">2. 首件信号实测步骤</h2>
 <ol>
-<li>断电核对 C5 JSH 的 2 脚到 J4.2、3 脚到 J4.3，检查 4 脚接地和各脚无短路。使用已经验证过的数据线。保持 M05 数据对成对，安装导线夹前核对绝缘外径。</li>
-<li>壳外分别运行两份 HEX，做充电测试时接电池模拟器。观察全速枚举、键盘报告或校准数据，并测复位、挂起、恢复、拔插。USB-C 插头的两个方向都测，使用计划日常使用的外接线。按<a href="bench-power.zh-CN.html">台架流程</a>验证充电时 USB 输入。</li>
-<li>安装 M05 理线件及外壳后复测。记录数据线、主机端口、枚举速度、充电状态、是否掉线或出现协议错误，以及按键的预期与实收结果。</li>
-<li>若壳外与合壳结果不同，在同一 C5 和主板上，用已知正常的短数据对与 M05 线束对照。保持地线和针序一致。正式电气验收时，对成品数据对或等效端接样件测差分时域反射，并用 USB-IF 夹具测成品全速信号。选线时以 <strong>90 Ω 差分</strong>为匹配目标，同时满足 M05 所需的绝缘外径及端子规格。</li>
+<li><strong>上电前导通检查</strong>：在装入理线件前用万用表确认 <code>C5.2 ↔ J4.2</code>（<code>D−</code>）、<code>C5.3 ↔ J4.3</code>（<code>D+</code>）、<code>C5.4 ↔ J4.4</code>（<code>GND</code>）导通且线间无短路。</li>
+<li><strong>开放台架双面插拔枚举测试</strong>：配合电池模拟器（<a href="bench-power.zh-CN.html">台架电源测试</a>），用实际日常 USB 数据线正反翻转 USB-C 插头分别测试 <code>calibrator.hex</code> 与 <code>normal.hex</code>，确认稳定枚举为 <code>12 Mb/s</code> Full-Speed、系统日志无总线复位或 CRC 错误、挂起唤醒及边充边打正常。</li>
+<li><strong>合壳复测与对比排查</strong>：装入全部 M05 理线件并合壳后复测；若长线束与裸板短跳线表现存在差异，使用差分 TDR 实测线对特征阻抗（目标 <code>90 Ω</code>），将结果记入<a href="first-article.zh-CN.html">首件逐项验收表</a>。</li>
 </ol>
-<p>把结果填入<a href="first-article.zh-CN.html">首件验收表</a>。一根外接线通过功能测试时，记录该次使用的主机、线材和配置。</p>
 </main></html>

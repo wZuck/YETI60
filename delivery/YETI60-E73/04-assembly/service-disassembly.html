@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage 5: Case Closure, Access Covers &amp; Safe Disassembly</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="service-disassembly.zh-CN.html">Chinese</a></p>
+<h1 id="stage-5-case-closure-access-covers-safe-disassembly">Stage 5: Case Closure, Access Covers &amp; Safe Disassembly</h1>
+<p>Because the mainboard headers <code>J2</code> (battery) and <code>J4</code> (USB) sit on the underside of the PCB inside the lower shell, pulling the plate/PCB deck straight up while those plugs are mated would shear the connectors or catch the harness. <strong>M05</strong> solves this with two removable bottom access covers (<code>cover-J2</code>, <code>cover-J4</code>), parallel-jaw extraction tools, and screw-mounted parking supports.</p>
+<ul>
+<li><strong>Tool fabrication</strong>: <a href="../02-mechanical/service-case-m05/tool-guide.html">Parallel-Jaw Service Tool Guide</a> (build <strong>2</strong> tools, one for <code>J2</code> and one for <code>J4</code>)</li>
+<li><strong>Support fabrication</strong>: <a href="../02-mechanical/service-case-m05/parking-guide.html">Plug Parking Supports Guide</a> (<code>J2</code> &amp; <code>J4</code> carriers + rod shelves)</li>
+<li><strong>Engineering clearance proofs</strong>: <a href="../06-validation/case-service.html">Closed-Case Service Study</a></li>
+</ul>
+<p><img src="../06-validation/m05-parking-support.png" alt="J2 and J4 parking supports fitted to the M05 underside" /></p>
+<hr />
+<h2 id="1-safe-disassembly-opening-a-closed-keyboard">1. Safe Disassembly (Opening a Closed Keyboard)</h2>
+<blockquote>
+<p>[!WARNING]
+<strong>Power Note</strong>: Turning <code>SW100</code> OFF disables the <code>3.3 V</code> regulator, <strong>not</strong> battery voltage at <code>J2</code>! Always unplug the external USB cable first, use insulated tool blades (<code>≤0.80 mm</code> insulated thickness), and release <strong><code>J2</code> (battery) before <code>J4</code> (USB)</strong>.</p>
+</blockquote>
+<ol>
+<li><strong>Unplug USB &amp; switch <code>SW100</code> OFF</strong> via the underside slot with an insulated pick.</li>
+<li><strong>Remove the top shell</strong>: Invert the keyboard onto a soft pad protecting the keycaps (or remove the four <code>M3 × 5 mm</code> closure screws + <code>0.30 mm</code> shims from below), turn right-side up, and lift the top shell straight off.</li>
+<li><strong>Open both underside service ports &amp; attach carriers</strong>:
+<ul>
+<li>Support the lower shell on an elevated open frame so tools can enter from underneath while the deck remains free above.</li>
+<li>Remove the four low-head <code>M2 × 4 mm</code> cover screws, lift off <code>cover-J2</code> and <code>cover-J4</code> (with its attached right-rear footpad), and fasten the <code>J2</code> and <code>J4</code> parking carriers onto those same four <code>M2</code> cover inserts.</li>
+</ul>
+</li>
+<li><strong>Release &amp; park <code>J2</code> FIRST, then <code>J4</code></strong>:
+<ul>
+<li><strong><code>J2</code> (battery)</strong>: Approach <code>SHR-03V-S</code> from below with Tool #1, grip the housing sides (never pull on the wires!), withdraw <strong><code>4.50 mm</code></strong> straight along <strong><code>+Y</code></strong>, lower <strong><code>0.45 mm</code></strong> toward the underside, bolt on the <code>J2</code> rod shelf (<code>2 × M2×5</code>) with the board-thickness shim (<code>0.270 mm</code> nominal for <code>1.60 mm</code> PCB), and secure the guide pins with nylon ties.</li>
+<li><strong><code>J4</code> (USB)</strong>: Repeat with Tool #2 at <code>SHR-04V-S</code>, withdrawing <strong><code>4.00 mm</code></strong> straight along <strong><code>−X</code></strong>, lowering <strong><code>0.45 mm</code></strong>, and securing the <code>J4</code> rod shelf and ties.</li>
+</ul>
+</li>
+<li><strong>Lift the plate/PCB deck straight up (<code>25 mm</code>)</strong>:
+<ul>
+<li>Supervise the battery bow and front USB loop to ensure smooth wire feed through the guide slots, and lift the plate + PCB assembly (with its attached <code>J5 ↔ J1</code> power bridge) straight up <code>25 mm</code> clear of the parked plugs.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="2-final-closure-sequence-putting-everything-together">2. Final Closure Sequence (Putting Everything Together)</h2>
+<ol>
+<li><strong>Verify open-case wiring</strong>: Seat C5, the qualified protected pack (or inert gauge during dry-fit), and case-mounted retainers in the M05 lower shell with <code>J2</code> and <code>J4</code> covers removed and both plugs held in their parked poses on the supports.</li>
+<li><strong>Lower the calibrated plate/PCB deck</strong>: Lower the deck (<code>2.0 mm</code> lower and <code>1.2 mm</code> upper gaskets installed) vertically onto the lower-shell ledges without pinching any wire.</li>
+<li><strong>Mate <code>J4</code> FIRST, then <code>J2</code></strong>:
+<ul>
+<li>Support Tool #2, remove the <code>J4</code> ties and shelf, raise and push <code>SHR-04V-S</code> straight into <code>J4</code> until fully seated, and remove Tool #2.</li>
+<li>Repeat with Tool #1 to seat <code>SHR-03V-S</code> into <code>J2</code>, then unbolt both parking carriers.</li>
+</ul>
+</li>
+<li><strong>Fasten covers, close top shell &amp; run closed-case checks</strong>:
+<ul>
+<li>Install <code>cover-J2</code> and <code>cover-J4</code> using the four low-head <code>M2 × 4 mm</code> screws and confirm the keyboard sits level without rocking on all four SKUF feet.</li>
+<li>Seat the top shell and tighten the four <code>M3 × 5 mm</code> closure screws + <code>0.30 mm</code> shims evenly.</li>
+<li>Toggle <code>SW100</code> ON and complete the closed-case USB charging, BLE 2–3 m range, and 60-key checks in the <a href="../06-validation/first-article.html">First-Article Checklist</a>.</li>
+</ul>
+</li>
+</ol>
+</main></html>

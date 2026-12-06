@@ -1,42 +1,61 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open the correct E73 PCB project</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="project-files.zh-CN.html">Chinese</a></p>
-<h1 id="open-the-correct-e73-pcb-project">Open the correct E73 PCB project</h1>
-<p>The current lower-right, front-mounted E73 board is <strong>CORNER-07</strong>. Its controlled source is <a href="source/EC60-nRF52840.kicad_pro">the corner project</a>, with the <a href="source/EC60-nRF52840.kicad_pcb">PCB</a> in the same directory. Open that project in KiCad, then its PCB editor. The delivery snapshot includes the project, all schematic sheets, local symbol/footprint libraries and local models under <code>01-pcb/source/</code>.</p>
-<p>Do not identify revisions from the common filename <code>EC60-nRF52840</code>: several historical candidates use it. <code>hardware/ec60-nrf52840</code> is the old baseline, <code>hardware/e73-usb-repair</code> is the intermediate source, and <code>variants/raytac</code> is the other module option. They are not the selected corner board.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open &amp; Verify the Correct E73 KiCad Project</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="project-files.zh-CN.html">Chinese</a></p>
+<h1 id="open-verify-the-correct-e73-kicad-project">Open &amp; Verify the Correct E73 KiCad Project</h1>
+<p>The active lower-right, front-mounted E73 mainboard is <strong>CORNER-07</strong>:</p>
+<ul>
+<li><strong>Editable KiCad project</strong>: <a href="source/EC60-nRF52840.kicad_pro"><code>hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pro</code></a></li>
+<li><strong>Editable KiCad PCB</strong>: <a href="source/EC60-nRF52840.kicad_pcb"><code>hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pcb</code></a></li>
+<li><strong>Bundled offline copy</strong>: <code>01-pcb/source/</code> inside <code>delivery/YETI60-E73/</code> (includes all schematic sheets, <code>YAECKB.kicad_sym</code>, <code>YAECKB.pretty/</code>, and local 3D STEP models)</li>
+</ul>
+<blockquote>
+<p>[!WARNING]
+<strong>Do Not Identify Boards by Filename Alone</strong>: Upstream attribution retains the shared stem <code>EC60-nRF52840</code> across variants (<code>hardware/e73-usb-repair/EC60-nRF52840.kicad_pcb</code> is a read-only intermediate comparison baseline, and <code>variants/raytac/</code> is the separate Raytac MDBT50Q module tree). Always open <code>hardware/e73-hhkb-corner/</code> (or <code>delivery/YETI60-E73/01-pcb/source/</code>) and verify the coordinates below.</p>
+</blockquote>
+<hr />
+<h2 id="1-visual-coordinate-checks-in-kicad-pcb-editor">1. Visual &amp; Coordinate Checks in KiCad PCB Editor</h2>
 <table>
 <thead>
 <tr>
-<th>Native-board check</th>
-<th>Expected selected revision</th>
+<th>Feature</th>
+<th>Expected Value on Selected <code>CORNER-07</code> Board</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U1 module</td>
-<td>Front, origin X332 / Y195 mm, angle 0°; body at PCB X332–350 / Y182–195 mm</td>
+<td><strong><code>U1</code> (<code>E73-2G4M08S1C</code>)</strong></td>
+<td><strong>Front (<code>F.Cu</code>)</strong>, footprint origin <code>(332.0, 195.0) mm</code>, <code>0°</code> (<code>X 332–350, Y 182–195 mm</code>)</td>
 </tr>
 <tr>
-<td>J5 power bridge header</td>
-<td>Back, X335.5 / Y117.5 mm, angle 180°</td>
+<td><strong><code>C30</code> (<code>10 µF</code> 0603 bulk decoupling)</strong></td>
+<td><strong>Back (<code>B.Cu</code>)</strong>, <code>(327.8, 187.8) mm</code>, <code>180°</code> (beside <code>C31</code> at <code>(329.0, 189.7) mm</code> near <code>U1.19</code>)</td>
 </tr>
 <tr>
-<td>J4 USB header</td>
-<td>Back, X346.1 / Y110.7 mm, angle 90°</td>
+<td><strong><code>J5</code> (<code>2</code>-pin power bridge)</strong></td>
+<td><strong>Back (<code>B.Cu</code>)</strong>, <code>(335.5, 117.5) mm</code>, <strong><code>180°</code></strong> (rotated forward for M05 cable clearance)</td>
 </tr>
 <tr>
-<td>Outline</td>
-<td>285.0 ×94.6 mm, removed old upper-right wing</td>
+<td><strong><code>J4</code> (<code>4</code>-pin USB input)</strong></td>
+<td><strong>Back (<code>B.Cu</code>)</strong>, <code>(346.1, 110.7) mm</code>, <code>90°</code></td>
 </tr>
 <tr>
-<td>Key layout</td>
-<td>60 active HHKB sensing positions; unused SW72/SW73 electrodes removed</td>
+<td><strong>Board outline (<code>Edge.Cuts</code>)</strong></td>
+<td><strong><code>285.0 × 94.6 mm</code></strong> straight right edge (upper-right RF wing removed)</td>
 </tr>
 <tr>
-<td>Fabrication</td>
-<td>Ordinary 4-layer FR-4, nominal 1.6 mm; mechanical through vias</td>
+<td><strong>Active key electrodes</strong></td>
+<td><strong>60</strong> HHKB sensing positions (<code>SW72</code>/<code>SW73</code> corner electrodes removed)</td>
+</tr>
+<tr>
+<td><strong>Stack &amp; vias</strong></td>
+<td>Ordinary 4-layer FR-4 (<code>1.6 mm</code>), <strong>852</strong> mechanical through-vias, <strong>4,718</strong> copper trace/arc segments</td>
 </tr>
 </tbody>
 </table>
-<p><code>b523e60</code> introduced the corner PCB on 2026-11-14. <code>7d8b826</code> completed routing/reference repair, <code>91aa2f1</code> removed copper stubs, and <code>d8c1bf0</code> committed the reversed J5 and its local routing repair on 2026-11-17. CORNER-05 added three lower-resistance USB supply spans and relocated the C42/C48 drills. CORNER-06 relocated the SW1.2 ground via to X322.220 / Y122.370 mm and reconnected its short ground trace. Commit <a href="https://github.com/wZuck/YETI60/commit/a438425eafe2025567b94026e67d0d46d415579b"><code>a438425</code></a> updated the PCB to CORNER-07 on 2026-11-20. It adjusts the U5, U6, C42 and SW1 openings and moves the D2 ground via. See the <a href="../06-validation/power-process.html">power and process report</a>.</p>
-<p>The <code>.kicad_pro</code> file stores project configuration. Its modification time does not track every footprint or trace edit; the actual PCB geometry is in <code>.kicad_pcb</code>. Identify the snapshot using Git file history and the SHA-256 entries in the delivery <code>manifest.json</code>. The copied PCB and the firmware manifest must share the same board digest.</p>
-<p>The PCB's historic switch 3D model links are not the selected NiZ mechanism, and some depend on old local KiCad model paths. A native 3D preview is not complete assembly evidence. Use the current <a href="../04-assembly/key-mechanism.html">mechanism</a>, <a href="../04-assembly/harness-routing.html">harness</a> and <a href="../04-assembly/retainers.html">retainer</a> documents; see the <a href="../04-assembly/assembly-views.html">current assembly views</a> for the complete stack. Service qualification remains open.</p>
+<hr />
+<h2 id="2-corner-revision-milestones-digest-verification">2. CORNER Revision Milestones &amp; Digest Verification</h2>
+<ul>
+<li><strong>CORNER-01..04 (<code>b523e60</code> → <code>d8c1bf0</code>)</strong>: Relocated <code>U1</code> to the lower-right HHKB corner, completed 4-layer ordinary-via routing with zero DRC/unconnected errors, removed copper stubs, and rotated <code>J5</code> to <code>180°</code>.</li>
+<li><strong>CORNER-05..06</strong>: Widened three USB supply spans (<code>0.133 Ω</code> total positive PCB trace resistance at <code>20 °C</code>) and increased <code>C42</code>, <code>C48</code>, and <code>SW1.2</code> ground-via clearances.</li>
+<li><strong>CORNER-07 (<code>a438425</code> → <code>8e448f8</code>)</strong>: Enlarged <code>U5</code>/<code>U6</code> exposed-pad mask islands with split stencil windows, trimmed <code>C42</code>/<code>SW1</code> mask openings, moved the <code>D2</code> ground via (<code>≥0.230 mm</code> drill-to-opening gap across all 852 vias), relocated <code>C30</code> from the legacy top-right stub to <code>(327.8, 187.8) mm</code> (<code>4,718</code> total copper segments), and paired two-sided <code>0.12 mm</code> stencils (<code>43</code> front / <code>234</code> back cuts).</li>
+</ul>
+<p>Note that <code>.kicad_pro</code> does not change on every trace edit—always verify board identity via <code>source_PCB_sha256</code> in <a href="https://github.com/wZuck/YETI60/blob/master/delivery/YETI60-E73/manifest.json"><code>delivery/YETI60-E73/manifest.json</code></a> and <a href="../05-firmware/manifest.json"><code>hardware/e73-hhkb-corner/firmware/manifest.json</code></a> (<code>python3 scripts/check_e73_delivery.py</code>). Historic MX switch 3D references inside <code>.kicad_pcb</code> are upstream placeholders; use the <a href="../04-assembly/assembly-views.html">Installation Assembly Views</a> for the actual NiZ/M05 mechanical stack.</p>
 </main></html>

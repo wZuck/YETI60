@@ -1,1191 +1,819 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>materials</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="materials.zh-CN.html">Chinese</a></p>
-<h2 id="complete-materials-for-one-keyboard">Complete materials for one keyboard</h2>
-<p><strong>E73 design hold:</strong> the list below now uses NiZ, a 1.6 mm plate and 28 mounting sets. Native USB routing and the SH3 battery landing are repaired; complete harness, power/battery and manufacturing review remain open. Read the <a href="https://github.com/wZuck/YETI60/blob/master/BUILD.md">current E73 entry</a> first; use the <a href="https://github.com/wZuck/YETI60/blob/master/variants/raytac/BUILD.md">separate Raytac list</a> for that candidate. Retain the already-made C5 daughterboard.</p>
-<p>Quantities below are <strong>net installed quantities for one complete keyboard, without spares</strong>. Buy populated mainboard/daughterboard assemblies or their loose parts; do not count the same components twice. Unselected suppliers/MPNs are identified explicitly. A known quantity does not constitute procurement release.</p>
-<p><strong>Fabrication constraint: JLC ordinary four-layer FR-4 only. The previous blind-via/filled-and-capped design has been converted to mechanically drilled through vias; do not order the old HDI files.</strong> Use the latest fabrication review after conversion. No second controller, per-key diodes or MX hot-swap sockets are required.</p>
-<h3 id="use-existing-inventory-first">Use existing inventory first</h3>
-<p>The supplied order-derived inventory covers <strong>8</strong> of the 75 current corner mainboard parts by nominal value/package, leaving <strong>67</strong> to purchase for one keyboard. Count the actual unused stock and qualify capacitor effective capacitance before assembly. In-transit items are excluded. The original workbook is unchanged and is not published.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 Electronic BOM, Mechanical Hardware &amp; Inventory Plan</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="materials.zh-CN.html">Chinese</a></p>
+<h1 id="e73-electronic-bom-mechanical-hardware-inventory-plan">E73 Electronic BOM, Mechanical Hardware &amp; Inventory Plan</h1>
+<p>This document lists every electronic component, cable, switch-mechanism item, fastener, consumable, and shared tool required for <strong>one YETI60 E73 (CORNER-07)</strong> keyboard, along with the current inventory deduction plan.</p>
+<ul>
+<li><strong>Machine-readable mainboard purchase table</strong>: <a href="mainboard-purchase.csv"><code>hardware/e73-hhkb-corner/mainboard-purchase.csv</code></a> (75 fitted parts across 70 BOM rows: <strong>8</strong> from stock, <strong>67</strong> net purchases)</li>
+<li><strong>Pinned component &amp; pin contract</strong>: <a href="components.json"><code>hardware/e73-hhkb-corner/components.json</code></a></li>
+<li><strong>Inventory snapshot data</strong>: <a href="https://github.com/wZuck/YETI60/blob/master/hardware/bom/inventory-allocation.json"><code>hardware/bom/inventory-allocation.json</code></a></li>
+</ul>
+<blockquote>
+<p>[!NOTE]
+Quantities below are <strong>net installed counts for one keyboard, excluding spares</strong> unless explicitly noted in the buy column. <code>JP1</code> remains unpopulated (open) and <code>J3</code> is a bare 6-pad SWD pogo footprint, so neither requires a purchased part.</p>
+</blockquote>
+<hr />
+<h2 id="1-electronic-assemblies-cables-and-battery">1. Electronic Assemblies, Cables, and Battery</h2>
 <table>
 <thead>
 <tr>
-<th>Stock MPN</th>
-<th>References</th>
-<th style="text-align:right">Planned use</th>
+<th>Item</th>
+<th style="text-align:right">Net Qty</th>
+<th>Specification &amp; Included Parts</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Samsung CL05B104KO5NNNC, 100 nF / 16 V / X7R / 0402</td>
-<td>C9, C11, C12, C31</td>
-<td style="text-align:right">4</td>
-</tr>
-<tr>
-<td>Samsung CL05A105KA5NQNC, 1 uF / 25 V / X5R / 0402</td>
-<td>C13, C48</td>
-<td style="text-align:right">2</td>
-</tr>
-<tr>
-<td>Uniroyal 0402WGF1001TCE, 1 kohm / 1% / 0402</td>
-<td>R17</td>
+<td><strong>Mainboard PCB</strong></td>
 <td style="text-align:right">1</td>
+<td>YETI60 E73 CORNER-07 (<code>285.0 × 94.6 mm</code>), ordinary 4-layer FR-4, nominal <code>1.6 mm</code> (<code>1.6062 mm</code> CAD envelope), mechanical through-vias only. <a href="../01-pcb/ordering-and-printing.html">Order settings</a></td>
 </tr>
 <tr>
-<td>Uniroyal 0402WGF1002TCE, 10 kohm / 1% / 0402</td>
-<td>R26</td>
-<td style="text-align:right">1</td>
-</tr>
-</tbody>
-</table>
-<p>Use the <a href="mainboard-purchase.csv">stock-adjusted mainboard purchase CSV</a> and <a href="https://github.com/wZuck/YETI60/blob/master/docs/engineering/inventory-allocation.md">inventory decisions</a> alongside the full preparation list below. Other assemblies and mechanical materials still require procurement or compatibility confirmation. A populated C5 includes its seven parts; if self-assembling a bare C5 instead, two stocked 5.1 kohm resistors can supply C5 R1/R2. The stock nice!nano, 110 mAh cell, 0805 capacitors and short PCB screws do not directly replace the specified parts. No board or case dimensions change for this allocation.</p>
-<h3 id="which-pcbs-to-fabricate">Which PCBs to fabricate</h3>
-<p>The build uses <strong>one mainboard and the existing C5 JSH</strong>. The fabricator sets the minimum order quantity. The C5 files below are for replacement or self-assembly if required.</p>
-<table>
-<thead>
-<tr>
-<th>PCB</th>
-<th style="text-align:right">Quantity</th>
-<th>Specification</th>
-<th>Files</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>YETI60 E73 mainboard</td>
-<td style="text-align:right">1</td>
-<td>285.0 × 94.6 mm restored straight-edge outline; JLC ordinary four-layer FR-4, nominal 1.6 mm, through vias only</td>
-<td><a href="../01-pcb/source/EC60-nRF52840.kicad_pcb">Current KiCad PCB</a>, <a href="../01-pcb/YETI60-E73-gerbers-REVIEW.zip">CORNER-07 Gerber and drill review ZIP</a></td>
-</tr>
-<tr>
-<td>Unified Daughterboard C5 JSH</td>
-<td style="text-align:right">0 new boards with the existing C5</td>
-<td>18.0 x 16.5 mm; <strong>four layers</strong>, nominal 1.6 mm, ordinary through vias; 14 x 12.5 mm mounting rectangle</td>
-<td><a href="https://github.com/Unified-Daughterboard/UDB-C-JSH/blob/2b6c52aa2de6f9f60ca99c6250e4bdf01e8f4eea/UDB.kicad_pcb">Pinned upstream KiCad PCB</a>, <a href="https://raw.githubusercontent.com/Unified-Daughterboard/UDB-C-JSH/2b6c52aa2de6f9f60ca99c6250e4bdf01e8f4eea/production/UDB-C-JSH_5.0_gerbers.zip">download pinned Gerber/drill ZIP</a>, <a href="https://github.com/wZuck/YETI60/blob/master/hardware/bom/daughterboard.csv">seven loose parts</a></td>
-</tr>
-</tbody>
-</table>
-<p>Use the <a href="../01-pcb/YETI60-E73-gerbers-REVIEW.zip">CORNER-07 Gerber and drill review ZIP</a> for the ordinary four-layer factory review. Mask registration and stencil transfer need first-article checks. Reuse the already-made C5 JSH daughterboard. For the mainboard reflow, use <strong>F.Paste</strong> for E73 and <strong>B.Paste</strong> for the other fitted parts. J3 uses a pogo fixture on the mainboard. Order the stainless plate, resin shells and cable retainers as mechanical parts. <a href="../01-pcb/ordering-and-printing.html">Fabrication options</a></p>
-<h3 id="electronic-assemblies-battery-and-cables">Electronic assemblies, battery and cables</h3>
-<table>
-<thead>
-<tr>
-<th>Material</th>
-<th style="text-align:right">Quantity</th>
-<th>Detailed specification and included items</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mainboard PCB</td>
-<td style="text-align:right">1</td>
-<td>Current YETI60 native PCB; ordinary four-layer FR-4, target nominal thickness 1.6 mm; preserve EC electrodes and mounting centers; use the restored straight right edge; CAD envelope 1.6062 mm; wait for this revision to be released with matching fabrication files</td>
-</tr>
-<tr>
-<td>Mainboard fitted parts</td>
+<td><strong>Mainboard fitted parts</strong></td>
 <td style="text-align:right">75</td>
-<td>Every reference, value, package and specified/candidate MPN is listed below; included if buying a populated mainboard</td>
+<td>Listed in Section 2 below (<code>8</code> planned stock + <code>67</code> net purchases). Included if ordering a populated mainboard</td>
 </tr>
 <tr>
-<td>USB daughterboard</td>
+<td><strong>USB-C daughterboard</strong></td>
 <td style="text-align:right">1 populated</td>
-<td>Unified Daughterboard C5 JSH, commit <code>2b6c52a</code>; seven fitted components including USB-C receptacle and SH header; retain C rather than S</td>
+<td>Reuse existing <strong>Unified Daughterboard C5 JSH</strong> (<code>2b6c52a</code>, <code>18.0 × 16.5 mm</code> 4-layer <code>1.6 mm</code>, 7 fitted parts). Use <strong>C</strong> (center), never S</td>
 </tr>
 <tr>
-<td>Internal USB harness</td>
-<td style="text-align:right">1 four-wire</td>
-<td>AWG28 stranded copper, insulation OD ≤0.65 mm. Two SHR-04V-S housings and eight SSH-003T-P0.2-H contacts. Match pins 1–4 directly. <a href="../02-mechanical/service-case-m05/print-guide.html">M05 wire part numbers, purchase amounts and free lengths</a></td>
+<td><strong>Internal USB harness (<code>C5 ↔ J4</code>)</strong></td>
+<td style="text-align:right">1 (4-wire)</td>
+<td><code>2 × SHR-04V-S</code> housings + <code>8 × SSH-003T-P0.2-H</code> contacts + 28 AWG FEP wire (<code>OD ≤ 0.65 mm</code>). Direct 1–4 pin mapping; twist <code>D−</code>/<code>D+</code> (<code>285.189 mm</code> M05 or relieved-trial length)</td>
 </tr>
 <tr>
-<td>J5-to-J1 power bridge</td>
-<td style="text-align:right">1 two-wire</td>
-<td>AWG28, insulation OD ≤0.65 mm. One SHR-02V-S, one SHR-04V-S and four SSH-003T-P0.2-H contacts. J5.1→J1.1 and J5.2→J1.4, J1.2/J1.3 empty. <a href="../02-mechanical/service-case-m05/print-guide.html">M05 lengths and routing</a></td>
+<td><strong>Power bridge (<code>J5 ↔ J1</code>)</strong></td>
+<td style="text-align:right">1 (2-wire)</td>
+<td><code>1 × SHR-02V-S</code> (<code>J5</code>) + <code>1 × SHR-04V-S</code> (<code>J1</code>) + <code>4 × SSH-003T-P0.2-H</code> contacts + 28 AWG FEP wire (<code>OD ≤ 0.65 mm</code>). <code>J5.1 → J1.1</code> (VBUS), <code>J5.2 → J1.4</code> (GND), leave <code>J1.2</code>/<code>J1.3</code> empty</td>
 </tr>
 <tr>
-<td>Battery assembly</td>
+<td><strong>Wire spool candidate (for USB + bridge)</strong></td>
+<td style="text-align:right">4 colours</td>
+<td><code>CnC Tech 10064-28-1-0500-0XX-1-TS</code> (28 AWG, 7/0.12 mm tinned copper, FEP <code>OD 0.60 ±0.05 mm</code>): Red <code>-004-</code> (<code>0.75 m</code>), Black <code>-001-</code> (<code>0.75 m</code>), White <code>-002-</code> (<code>0.50 m</code>), Green <code>-007-</code> (<code>0.50 m</code>)</td>
+</tr>
+<tr>
+<td><strong>Protected 1S battery pack (<code>J2</code>)</strong></td>
 <td style="text-align:right">1 pack</td>
-<td>Custom single-cell YETI60-BAT-1600-1S, target minimum 1600 mAh; complete pack &lt;=85 x 43 x 4.8 mm including PCM, sensors, wrap, tabs and growth; independent thermal interruption, actual charging window within 15–43 C; supplier must accept &gt;=500 mA continuous charging capability and the 4.16–4.23 V regulation range</td>
+<td>Custom <code>YETI60-BAT-1600-1S</code> (<code>≥1600 mAh</code>, complete aged/cycled envelope <code>≤85 × 43 × 4.8 mm</code>), independent <code>15–43 °C</code> thermal interruption, <code>≥500 mA</code> charge rating across <code>4.16–4.23 V</code>, includes 3-wire <code>SHR-03V-S</code> pigtail (<code>1</code> Red PACK+, <code>2</code> Black PACK−, <code>3</code> Yellow separate <code>10k</code> NTC). <a href="battery-requirements.html">RFQ guide</a></td>
 </tr>
 <tr>
-<td>Battery leads and plug</td>
-<td style="text-align:right">1 three-wire set, included in pack</td>
-<td>AWG28, OD &lt;=0.65 mm; one SHR-03V-S housing and three SSH-003T-P0.2-H contacts, mating with SM03B-SRSS-TB at 1.00 mm pitch; pin 1 red positive, 2 black negative, 3 yellow separate 10k NTC. Independent thermal protection and third-wire NTC feedback are separate requirements; supplier-signed envelope/lead-exit drawing required</td>
-</tr>
-<tr>
-<td>External USB data cable</td>
+<td><strong>External USB data cable</strong></td>
 <td style="text-align:right">1</td>
-<td>USB-C at keyboard; USB-A or USB-C at host as appropriate; data capable, not charge-only</td>
+<td>USB-C at keyboard to host USB-C/USB-A; must carry USB 2.0 data (not charge-only)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="every-fitted-mainboard-component">Every fitted mainboard component</h3>
-<p>0402 resistors: 1%, &gt;=50 mW; fit 0-ohm links where specified. The 220 pF capacitor is C0G; others X5R/X7R, 10% or better, &gt;=10 V (16 V where specified), with effective DC-biased capacitance to be qualified. Values below are current circuit requirements; unselected MPNs are not frozen parts.</p>
+<hr />
+<h2 id="2-mainboard-75-part-bom-inventory-deduction">2. Mainboard 75-Part BOM &amp; Inventory Deduction</h2>
+<h3 id="21-allocated-existing-stock-8-parts-used-leaving-67-to-buy">2.1 Allocated Existing Stock (8 Parts Used, Leaving 67 to Buy)</h3>
+<p>Count actual unused parts on hand before ordering and verify capacitor effective capacitance under DC bias. In-transit items are excluded (<code>0</code> credit).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Inventory Row</th>
+<th>Stock MPN &amp; Nominal Rating</th>
+<th style="text-align:right">Recorded Pool</th>
+<th>Assigned CORNER-07 References</th>
+<th style="text-align:right">Planned Use</th>
+<th style="text-align:right">Remaining Pool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">48</td>
+<td><code>Samsung CL05B104KO5NNNC</code> (<code>100 nF</code>, <code>16 V</code>, <code>X7R</code>, <code>0402</code>)</td>
+<td style="text-align:right">100</td>
+<td><code>C9, C11, C12, C31</code></td>
+<td style="text-align:right"><strong>4</strong></td>
+<td style="text-align:right">96</td>
+</tr>
+<tr>
+<td style="text-align:right">57</td>
+<td><code>Samsung CL05A105KA5NQNC</code> (<code>1 µF</code>, <code>25 V</code>, <code>X5R</code>, <code>0402</code>)</td>
+<td style="text-align:right">50</td>
+<td><code>C13, C48</code></td>
+<td style="text-align:right"><strong>2</strong></td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td style="text-align:right">51</td>
+<td><code>Uniroyal 0402WGF1001TCE</code> (<code>1 kΩ</code>, <code>1%</code>, <code>62.5 mW</code>, <code>0402</code>)</td>
+<td style="text-align:right">100</td>
+<td><code>R17</code></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right">99</td>
+</tr>
+<tr>
+<td style="text-align:right">52</td>
+<td><code>Uniroyal 0402WGF1002TCE</code> (<code>10 kΩ</code>, <code>1%</code>, <code>62.5 mW</code>, <code>0402</code>)</td>
+<td style="text-align:right">100</td>
+<td><code>R26</code></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right">99</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-complete-75-part-mainboard-table-grouped-by-value-package">2.2 Complete 75-Part Mainboard Table (Grouped by Value &amp; Package)</h3>
+<p>General passive rules:</p>
+<ul>
+<li><strong>0402 resistors</strong>: <code>±1%</code>, <code>≥50 mW</code>.</li>
+<li><strong>Ceramic capacitors</strong>: <code>C10</code> (<code>220 pF</code>) must be <strong>C0G/NP0</strong>; all other capacitors are <strong>X5R/X7R</strong>, <code>±10%</code> or better, rated <code>≥10 V</code> (<code>16 V</code> / <code>25 V</code> where specified).</li>
+<li><strong>Local mechanical height &amp; XY growth</strong>: Components in the lower power/connector zones carry explicit maximum installed heights below the local PCB underside (including solder fillet) and <code>≤0.10 mm</code> per-side XY body/placement growth limits.</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th>References</th>
-<th style="text-align:right">Quantity</th>
-<th>Value/function</th>
+<th style="text-align:right">Qty</th>
+<th>Design Value / Role</th>
+<th>Footprint / Package</th>
+<th>Specified or Candidate MPN</th>
+<th style="text-align:right">Stock</th>
+<th style="text-align:right">Buy</th>
+<th>Electrical &amp; Mechanical Qualification Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>U1</code></td>
+<td style="text-align:right">1</td>
+<td><code>E73-2G4M08S1C</code></td>
+<td><code>E73-2G4M08S1C</code> (Front)</td>
+<td><strong>Ebyte E73-2G4M08S1C</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Front-mounted nRF52840 module; height above front PCB <code>≤3.2 mm</code></td>
+</tr>
+<tr>
+<td><code>U2, U4</code></td>
+<td style="text-align:right">2</td>
+<td><code>74HC4051</code></td>
+<td><code>TSSOP-16</code></td>
+<td><strong>Nexperia 74HC4051PW,118</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td>8-channel analog multiplexers</td>
+</tr>
+<tr>
+<td><code>U3</code></td>
+<td style="text-align:right">1</td>
+<td><code>OPA350</code></td>
+<td><code>SOIC-8</code> (<code>3.9×4.9 mm</code>)</td>
+<td><strong>TI OPA350UA</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Rail-to-rail EC analog front-end op-amp</td>
+</tr>
+<tr>
+<td><code>U5</code></td>
+<td style="text-align:right">1</td>
+<td><code>BQ24074RGT</code></td>
+<td><code>VQFN-16-1EP</code> (<code>3×3 mm</code>)</td>
+<td><strong>TI BQ24074RGTR</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>PowerPath charger; underside height <code>≤1.2 mm</code>, XY growth <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>U6</code></td>
+<td style="text-align:right">1</td>
+<td><code>TPS63031DSK</code></td>
+<td><code>WSON-10-1EP</code> (<code>2.5×2.5 mm</code>)</td>
+<td><strong>TI TPS63031DSKR</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>3.3 V buck-boost regulator; underside height <code>≤1.0 mm</code>, XY growth <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>U7, U8</code></td>
+<td style="text-align:right">2</td>
+<td><code>TPS22919DCK</code></td>
+<td><code>SOT-363</code> (<code>SC-70-6</code>)</td>
+<td><strong>TI TPS22919DCKR</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td>Load switches (<code>AFE_EN</code> &amp; divider gating)</td>
+</tr>
+<tr>
+<td><code>L1</code></td>
+<td style="text-align:right">1</td>
+<td><code>1.5 µH</code> inductor</td>
+<td><code>WE-MAPI 3020</code> (<code>3×3×2 mm</code>)</td>
+<td><strong>Wurth 74438336015</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Shielded power inductor; underside height <code>≤2.2 mm</code>, XY growth <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>F1</code></td>
+<td style="text-align:right">1</td>
+<td><code>1 A</code> fast fuse</td>
+<td><code>1206</code> (<code>Littelfuse 0466</code>)</td>
+<td><strong>Littelfuse 0466001.NRHF</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Non-resettable fast-acting fuse; underside height <code>≤1.2 mm</code>, XY growth <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>D2</code></td>
+<td style="text-align:right">1</td>
+<td>Status LED</td>
+<td><code>LED_0603_1608Metric</code></td>
+<td>Generic <code>0603</code> LED (unselected)</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Polarity-matched <code>0603</code> SMD indicator LED</td>
+</tr>
+<tr>
+<td><code>SW1</code></td>
+<td style="text-align:right">1</td>
+<td>Reset switch</td>
+<td><code>Panasonic EVQPUL/EVQPUC</code></td>
+<td><strong>Panasonic EVQPUC02K</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Side-actuated SMD tactile reset switch</td>
+</tr>
+<tr>
+<td><code>SW100</code></td>
+<td style="text-align:right">1</td>
+<td>Power slider</td>
+<td><code>C&amp;K JS102011SAQN</code></td>
+<td><strong>C&amp;K JS102011SAQN</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>SPDT power switch (isolates 3.3 V converter)</td>
+</tr>
+<tr>
+<td><code>J1</code></td>
+<td style="text-align:right">1</td>
+<td><code>USB_POWER_IN</code></td>
+<td><code>JST-SR-4</code> (<code>1.0 mm</code> 4-pin)</td>
+<td><strong>JST SM04B-SRSS-TB(LF)(SN)</strong> (cand.)</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Verify pad layout &amp; orientation against JST SH datasheet</td>
+</tr>
+<tr>
+<td><code>J2</code></td>
+<td style="text-align:right">1</td>
+<td><code>PROTECTED_1S_4V2_NTC10K</code></td>
+<td><code>JST SH</code> 3-pin side-entry</td>
+<td><strong>JST SM03B-SRSS-TB(LF)(SN)</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td><code>1</code> PACK+, <code>2</code> PACK−, <code>3</code> NTC; height <code>≤3.2 mm</code>, XY growth <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>J4</code></td>
+<td style="text-align:right">1</td>
+<td><code>USB_C5_INPUT</code></td>
+<td><code>JST SH</code> 4-pin side-entry</td>
+<td><strong>JST SM04B-SRSS-TB(LF)(SN)</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>CORNER-07 USB header from C5; height <code>≤3.2 mm</code>, XY growth <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>J5</code></td>
+<td style="text-align:right">1</td>
+<td><code>USB_POWER_OUT</code></td>
+<td><code>JST SH</code> 2-pin side-entry</td>
+<td><strong>JST SM02B-SRSS-TB(LF)(SN)</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>CORNER-07 power-bridge header to <code>J1</code>; height <code>≤3.2 mm</code>, XY growth <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>C9, C11, C12, C31</code></td>
+<td style="text-align:right">4</td>
+<td><code>100 nF / 16 V</code></td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td><strong>Samsung CL05B104KO5NNNC</strong></td>
+<td style="text-align:right"><strong>4</strong></td>
+<td style="text-align:right">0</td>
+<td>Planned from inventory row 48; qualify effective capacitance at 3.3 V</td>
+</tr>
+<tr>
+<td><code>C13, C48</code></td>
+<td style="text-align:right">2</td>
+<td><code>1 µF / 10–25 V</code></td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td><strong>Samsung CL05A105KA5NQNC</strong></td>
+<td style="text-align:right"><strong>2</strong></td>
+<td style="text-align:right">0</td>
+<td>Planned from inventory row 57; qualify effective capacitance</td>
+</tr>
+<tr>
+<td><code>C10</code></td>
+<td style="text-align:right">1</td>
+<td><code>220 pF</code></td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <strong>C0G/NP0</strong> <code>≥10 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Must be C0G/NP0 dielectric for AFE integrator stability</td>
+</tr>
+<tr>
+<td><code>C47</code></td>
+<td style="text-align:right">1</td>
+<td><code>10 nF</code></td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> X7R <code>≥10 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Purchase required</td>
+</tr>
+<tr>
+<td><code>C30</code></td>
+<td style="text-align:right">1</td>
+<td><code>10 µF / 10 V</code></td>
+<td><code>0603</code> (<code>1608Metric</code>)</td>
+<td>Generic <code>0603</code> X5R/X7R <code>≥10 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Relocated beside <code>U1.19</code> (<code>327.8, 187.8 mm</code>); height <code>≤1.0 mm</code></td>
+</tr>
+<tr>
+<td><code>C32</code></td>
+<td style="text-align:right">1</td>
+<td><code>4.7 µF / 16 V</code></td>
+<td><code>0603</code> (<code>1608Metric</code>)</td>
+<td>Generic <code>0603</code> X5R/X7R <code>16 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Effective C <code>≥2.2 µF</code> at <code>5.25 V</code> DC bias; height <code>≤1.0 mm</code>, XY <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>C44</code></td>
+<td style="text-align:right">1</td>
+<td><code>100 nF / 16 V</code></td>
+<td><code>0603</code> (<code>1608Metric</code>)</td>
+<td>Generic <code>0603</code> X7R <code>16 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Underside height <code>≤1.0 mm</code>, XY growth <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>C40</code></td>
+<td style="text-align:right">1</td>
+<td><code>2.2 µF / 25 V</code></td>
+<td><code>0805</code> (<code>2012Metric</code>)</td>
+<td>Generic <code>0805</code> X5R/X7R <code>25 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Effective C <code>≥1.0 µF</code> at <code>5.25 V</code> DC bias; height <code>≤1.6 mm</code>, XY <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>C41</code></td>
+<td style="text-align:right">1</td>
+<td><code>22 µF / 10 V</code></td>
+<td><code>0805</code> (<code>2012Metric</code>)</td>
+<td>Generic <code>0805</code> X5R/X7R <code>≥10 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Effective C <code>≥4.7 µF</code> at <code>4.23 V</code> DC bias; height <code>≤1.6 mm</code>, XY <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>C42, C43</code></td>
+<td style="text-align:right">2</td>
+<td><code>22 µF / 10 V</code></td>
+<td><code>0805</code> (<code>2012Metric</code>)</td>
+<td>Generic <code>0805</code> X5R/X7R <code>≥10 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td>Effective C <code>≥4.7 µF</code> at <code>4.50 V</code> DC bias; height <code>≤1.6 mm</code>, XY <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>C45, C46</code></td>
+<td style="text-align:right">2</td>
+<td><code>22 µF / 10 V</code></td>
+<td><code>0805</code> (<code>2012Metric</code>)</td>
+<td>Generic <code>0805</code> X5R/X7R <code>≥10 V</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td>Effective C <code>≥5.0 µF</code> at <code>3.60 V</code> DC bias; height <code>≤1.6 mm</code>, XY <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>R17</code></td>
+<td style="text-align:right">1</td>
+<td><code>1 kΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td><strong>Uniroyal 0402WGF1001TCE</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right">0</td>
+<td>Planned from inventory row 51 (sets AFE gain 101 with <code>R16</code>)</td>
+</tr>
+<tr>
+<td><code>R26</code></td>
+<td style="text-align:right">1</td>
+<td><code>10 kΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td><strong>Uniroyal 0402WGF1002TCE</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right">0</td>
+<td>Planned from inventory row 52</td>
+</tr>
+<tr>
+<td><code>R3–R7, R47, R53, R54</code></td>
+<td style="text-align:right">8</td>
+<td><code>100 Ω</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <code>100 Ω ±1%</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+<td>Row drive / damping; <code>R47</code> height <code>≤0.6 mm</code>, XY <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>R8–R16, R18–R21, R23–R25, R42–R46, R48–R50</code></td>
+<td style="text-align:right">24</td>
+<td><code>100 kΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <code>100 kΩ ±1%</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">24</td>
+<td>Column/control pull-downs &amp; AFE feedback; <code>R45, R46</code> height <code>≤0.6 mm</code>, XY <code>≤0.1 mm</code></td>
+</tr>
+<tr>
+<td><code>R32</code></td>
+<td style="text-align:right">1</td>
+<td><code>2.2 kΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <code>2.2 kΩ ±1%</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>Status LED current-limiting resistor</td>
+</tr>
+<tr>
+<td><code>R40</code></td>
+<td style="text-align:right">1</td>
+<td><code>2.21 kΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <code>2.21 kΩ ±1%</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>BQ24074 <code>ISET</code> (<code>357.06 / 402.71 / 445.63 mA</code> fast charge)</td>
+</tr>
+<tr>
+<td><code>R41</code></td>
+<td style="text-align:right">1</td>
+<td><code>7.50 kΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <code>7.50 kΩ ±1%</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>BQ24074 <code>ILIM</code> backup resistor</td>
+</tr>
+<tr>
+<td><code>R51, R52</code></td>
+<td style="text-align:right">2</td>
+<td><code>1 MΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <code>1 MΩ ±1%</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td>Switched battery-voltage sense divider</td>
+</tr>
+<tr>
+<td><code>R55</code></td>
+<td style="text-align:right">1</td>
+<td><code>69.8 kΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <code>69.8 kΩ ±1%</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>BQ24074 <code>TMR</code> (<code>6.91 / 9.31 / 11.75 h</code> fast-charge timer)</td>
+</tr>
+<tr>
+<td><code>R56</code></td>
+<td style="text-align:right">1</td>
+<td><code>1.69 kΩ</code> (<code>1%</code>)</td>
+<td><code>0402</code> (<code>1005Metric</code>)</td>
+<td>Generic <code>0402</code> <code>1.69 kΩ ±1%</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>BQ24074 <code>ITERM</code> (<code>16.87 / 22.94 / 29.26 mA</code> USB500 termination)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>75</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td style="text-align:right"><strong>8</strong></td>
+<td style="text-align:right"><strong>67</strong></td>
+<td>Matches <a href="mainboard-purchase.csv"><code>mainboard-purchase.csv</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-stock-items-explicitly-excluded-from-substitution">2.3 Stock Items Explicitly Excluded from Substitution</h3>
+<p>The recorded order inventory contains several items that <strong>must not</strong> be substituted into CORNER-07 without a formal redesign:</p>
+<ul>
+<li><strong><code>CL21A106KAYNNNE</code> (<code>10 µF / 25 V / 0805</code>)</strong>: Does not satisfy <code>C30</code> (<code>0603</code> footprint) or <code>C41–C43, C45, C46</code> (<code>22 µF</code> nominal with qualified <code>≥4.7–5.0 µF</code> effective capacitance under bias).</li>
+<li><strong><code>Uniroyal 0402WGF0000TCE</code> (<code>0 Ω / 0402</code>)</strong>: Unused in CORNER-07 because legacy <code>R30/R31</code> links were retired by direct paired USB routing.</li>
+<li><strong><code>301230</code> (<code>110 mAh</code> cell)</strong>: Unsafe for the <code>~403 mA</code> (<code>~3.66C</code>) charger setting and lacks independent <code>15–43 °C</code> protection and a 3-wire NTC interface.</li>
+<li><strong><code>nice!nano</code> / <code>RP2040</code>, <code>MF-MSMF075-2</code> (<code>1812</code> polyfuse), <code>USBLC6-2SC6</code>, <code>SK6812</code> RGB LEDs, <code>M1.6 × 2 mm</code> short screws (cannot reach through washer + PCB), <code>M2</code> 6/18 mm hex standoffs, <code>7U</code> stab wires, and <code>K-704N</code> RTV silicone</strong>: Incompatible footprints, ratings, or reach.</li>
+</ul>
+<h3 id="optional-bare-c5-jsh-daughterboard-bom">Optional: Bare C5 JSH Daughterboard BOM</h3>
+<p>Skip this table if reusing your populated C5 JSH board. If soldering a spare bare C5 PCB (<a href="https://raw.githubusercontent.com/Unified-Daughterboard/UDB-C-JSH/2b6c52aa2de6f9f60ca99c6250e4bdf01e8f4eea/production/UDB-C-JSH_5.0_gerbers.zip">upstream Gerbers</a> · <a href="https://github.com/wZuck/YETI60/blob/master/hardware/bom/daughterboard.csv">local CSV</a>), two stocked <code>5.1 kΩ</code> resistors cover <code>R1/R2</code>, leaving <strong>5 loose parts + 1 bare C5 PCB</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>C5 Ref</th>
+<th style="text-align:right">Qty</th>
+<th>Manufacturer &amp; Specified MPN</th>
 <th>Package</th>
-<th>Specified/candidate MPN</th>
-<th style="text-align:right">Planned stock</th>
-<th style="text-align:right">To buy</th>
-<th>Stock and qualification notes</th>
+<th>LCSC Ref</th>
+<th style="text-align:right">Stock</th>
+<th style="text-align:right">Buy</th>
+<th>Note</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>C9, C11, C12</td>
-<td style="text-align:right">3</td>
-<td>100n</td>
-<td>C_0402_1005Metric</td>
-<td>Samsung CL05B104KO5NNNC</td>
-<td style="text-align:right">3</td>
-<td style="text-align:right">0</td>
-<td>In inventory: Samsung CL05B104KO5NNNC; recorded received pool 100 (shared by source row, do not sum per BOM row); count before assembly; qualify effective capacitance</td>
-</tr>
-<tr>
-<td>C10</td>
+<td><code>D1</code></td>
 <td style="text-align:right">1</td>
-<td>220p</td>
-<td>C_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
+<td>FTR <code>SMF6.0A</code></td>
+<td><code>SOD-123FL</code></td>
+<td><code>C708002</code></td>
 <td style="text-align:right">0</td>
 <td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
+<td>VBUS TVS diode</td>
 </tr>
 <tr>
-<td>C13</td>
+<td><code>F1</code></td>
 <td style="text-align:right">1</td>
-<td>1u</td>
-<td>C_0402_1005Metric</td>
-<td>Samsung CL05A105KA5NQNC</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
-<td>In inventory: Samsung CL05A105KA5NQNC; recorded received pool 50 (shared by source row, do not sum per BOM row); count before assembly; qualify effective capacitance</td>
-</tr>
-<tr>
-<td>C30</td>
-<td style="text-align:right">1</td>
-<td>10u/10V</td>
-<td>C_0603_1608Metric</td>
-<td>Vendor MPN unselected</td>
+<td>Shenzhen JDT <code>ASMD1206-150</code></td>
+<td><code>F1206</code></td>
+<td><code>C135342</code></td>
 <td style="text-align:right">0</td>
 <td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
+<td><code>1.5 A</code> PTC fuse</td>
 </tr>
 <tr>
-<td>C41</td>
+<td><code>J1</code></td>
 <td style="text-align:right">1</td>
-<td>22u/10V</td>
-<td>C_0805_2012Metric</td>
-<td>Vendor MPN unselected</td>
+<td>Korean Hroparts <code>TYPE-C-31-M-12</code></td>
+<td><code>TYPE-C-31-M-12</code></td>
+<td><code>C165948</code></td>
 <td style="text-align:right">0</td>
 <td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required; 0805 X5R/X7R; require effective capacitance &gt;= 4.7 uF at 4.23 V including tolerance/temperature/aging; nominal value alone is insufficient. Installed height below local PCB underside &lt;= 1.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
+<td>Unverified domestic stock excluded</td>
 </tr>
 <tr>
-<td>C42</td>
+<td><code>J2</code></td>
 <td style="text-align:right">1</td>
-<td>22u/10V</td>
-<td>C_0805_2012Metric</td>
-<td>Vendor MPN unselected</td>
+<td>JST <code>SM04B-SRSS-TB(LF)(SN)</code></td>
+<td><code>SM04B-SRSS-TB</code></td>
+<td><code>C160404</code></td>
 <td style="text-align:right">0</td>
 <td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required; 0805 X5R/X7R; require effective capacitance &gt;= 4.7 uF at 4.5 V including tolerance/temperature/aging; nominal value alone is insufficient. Installed height below local PCB underside &lt;= 1.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
+<td>4-pin SH side-entry header</td>
 </tr>
 <tr>
-<td>C43</td>
-<td style="text-align:right">1</td>
-<td>22u/10V</td>
-<td>C_0805_2012Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required; 0805 X5R/X7R; require effective capacitance &gt;= 4.7 uF at 4.5 V including tolerance/temperature/aging; nominal value alone is insufficient. Installed height below local PCB underside &lt;= 1.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>C45</td>
-<td style="text-align:right">1</td>
-<td>22u/10V</td>
-<td>C_0805_2012Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required; 0805 X5R/X7R; require effective capacitance &gt;= 5 uF at 3.6 V including tolerance/temperature/aging; nominal value alone is insufficient. Installed height below local PCB underside &lt;= 1.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>C46</td>
-<td style="text-align:right">1</td>
-<td>22u/10V</td>
-<td>C_0805_2012Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required; 0805 X5R/X7R; require effective capacitance &gt;= 5 uF at 3.6 V including tolerance/temperature/aging; nominal value alone is insufficient. Installed height below local PCB underside &lt;= 1.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>C31</td>
-<td style="text-align:right">1</td>
-<td>100n/16V</td>
-<td>C_0402_1005Metric</td>
-<td>Samsung CL05B104KO5NNNC</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
-<td>In inventory: Samsung CL05B104KO5NNNC; recorded received pool 100 (shared by source row, do not sum per BOM row); count before assembly; qualify effective capacitance</td>
-</tr>
-<tr>
-<td>C32</td>
-<td style="text-align:right">1</td>
-<td>4.7u/16V</td>
-<td>C_0603_1608Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required; 0603 X5R/X7R; require effective capacitance &gt;= 2.2 uF at 5.25 V including tolerance/temperature/aging; nominal value alone is insufficient. Installed height below local PCB underside &lt;= 1 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>C40</td>
-<td style="text-align:right">1</td>
-<td>2.2u/25V</td>
-<td>C_0805_2012Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required; 0805 X5R/X7R; require effective capacitance &gt;= 1 uF at 5.25 V including tolerance/temperature/aging; nominal value alone is insufficient. Installed height below local PCB underside &lt;= 1.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>C44</td>
-<td style="text-align:right">1</td>
-<td>100n/16V</td>
-<td>C_0603_1608Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required. Installed height below local PCB underside &lt;= 1 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>C47</td>
-<td style="text-align:right">1</td>
-<td>10n</td>
-<td>C_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>C48</td>
-<td style="text-align:right">1</td>
-<td>1u/10V</td>
-<td>C_0402_1005Metric</td>
-<td>Samsung CL05A105KA5NQNC</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
-<td>In inventory: Samsung CL05A105KA5NQNC; recorded received pool 50 (shared by source row, do not sum per BOM row); count before assembly; qualify effective capacitance</td>
-</tr>
-<tr>
-<td>D2</td>
-<td style="text-align:right">1</td>
-<td>STATUS</td>
-<td>LED_0603_1608Metric</td>
-<td>0603 status LED; vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>F1</td>
-<td style="text-align:right">1</td>
-<td>1A_FAST_0466001_NRHF</td>
-<td>Fuse_Littelfuse_0466_1206</td>
-<td>Littelfuse 0466001.NRHF (1 A fast, not resettable)</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required. Installed height below local PCB underside &lt;= 1.2 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>J1</td>
-<td style="text-align:right">1</td>
-<td>USB_POWER_IN</td>
-<td>JST-SR-4</td>
-<td>JST SM04B-SRSS-TB(LF)(SN), candidate</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>J2</td>
-<td style="text-align:right">1</td>
-<td>PROTECTED_1S_4V2_NTC10K</td>
-<td>JST SH 1.0 mm side-entry 3-pin</td>
-<td>JST SM03B-SRSS-TB(LF)(SN)</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required; SH3 revision: protected PACK+/PACK-/NTC on pins 1/2/3; housing SHR-03V-S. Installed height below local PCB underside &lt;= 3.2 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>L1</td>
-<td style="text-align:right">1</td>
-<td>1.5uH_74438336015</td>
-<td>WE-MAPI 3020, 3.0 x 3.0 x 2.0 mm</td>
-<td>Wuerth 74438336015</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required. Installed height below local PCB underside &lt;= 2.2 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>R3</td>
-<td style="text-align:right">1</td>
-<td>100</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R4</td>
-<td style="text-align:right">1</td>
-<td>100</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R5</td>
-<td style="text-align:right">1</td>
-<td>100</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R6</td>
-<td style="text-align:right">1</td>
-<td>100</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R7</td>
-<td style="text-align:right">1</td>
-<td>100</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R47</td>
-<td style="text-align:right">1</td>
-<td>100</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required. Installed height below local PCB underside &lt;= 0.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>R53</td>
-<td style="text-align:right">1</td>
-<td>100</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R54</td>
-<td style="text-align:right">1</td>
-<td>100</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R8</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R9</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R10</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R11</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R12</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R13</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R14</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R15</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R16</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R18</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R19</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R20</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R21</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R23</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R24</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R25</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R42</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R43</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R44</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R45</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required. Installed height below local PCB underside &lt;= 0.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>R46</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required. Installed height below local PCB underside &lt;= 0.6 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>R48</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R49</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R50</td>
-<td style="text-align:right">1</td>
-<td>100k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R17</td>
-<td style="text-align:right">1</td>
-<td>1k</td>
-<td>R_0402_1005Metric</td>
-<td>Uniroyal 0402WGF1001TCE</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
-<td>In inventory: Uniroyal 0402WGF1001TCE; recorded received pool 100 (shared by source row, do not sum per BOM row); count before assembly</td>
-</tr>
-<tr>
-<td>R26</td>
-<td style="text-align:right">1</td>
-<td>10k</td>
-<td>R_0402_1005Metric</td>
-<td>Uniroyal 0402WGF1002TCE</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
-<td>In inventory: Uniroyal 0402WGF1002TCE; recorded received pool 100 (shared by source row, do not sum per BOM row); count before assembly</td>
-</tr>
-<tr>
-<td>R32</td>
-<td style="text-align:right">1</td>
-<td>2.2k</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R40</td>
-<td style="text-align:right">1</td>
-<td>2.21k/1%</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R41</td>
-<td style="text-align:right">1</td>
-<td>7.50k/1%</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R51, R52</td>
+<td><code>R1, R2</code></td>
 <td style="text-align:right">2</td>
-<td>1M/1%</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
+<td>Uniroyal <code>0402WGF5101TCE</code> (<code>5.1 kΩ</code>)</td>
+<td><code>R0402</code></td>
+<td><code>C25905</code></td>
+<td style="text-align:right"><strong>2</strong></td>
 <td style="text-align:right">0</td>
-<td style="text-align:right">2</td>
-<td>No matched usable stock; purchase required</td>
+<td>Planned from inventory row 55 (pool 100)</td>
 </tr>
 <tr>
-<td>R55</td>
+<td><code>U1</code></td>
 <td style="text-align:right">1</td>
-<td>69.8k/1%</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
+<td>TI <code>TPD4E05U06DQAR</code></td>
+<td><code>uSON-10</code></td>
+<td><code>C138714</code></td>
 <td style="text-align:right">0</td>
 <td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>R56</td>
-<td style="text-align:right">1</td>
-<td>1.69k/1%</td>
-<td>R_0402_1005Metric</td>
-<td>Vendor MPN unselected</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>SW1</td>
-<td style="text-align:right">1</td>
-<td>EVQPUC02K_RESET</td>
-<td>Panasonic_EVQPUL_EVQPUC</td>
-<td>Panasonic EVQPUC02K</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>SW100</td>
-<td style="text-align:right">1</td>
-<td>JS102011SAQN_POWER</td>
-<td>SW_SPDT_CK_JS102011SAQN</td>
-<td>C&amp;K JS102011SAQN</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>U1</td>
-<td style="text-align:right">1</td>
-<td>E73-2G4M08S1C</td>
-<td>E73-2G4M08S1C</td>
-<td>Ebyte E73-2G4M08S1C</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>U2, U4</td>
-<td style="text-align:right">2</td>
-<td>74HC4051</td>
-<td>TSSOP16</td>
-<td>Nexperia 74HC4051PW,118</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">2</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>U3</td>
-<td style="text-align:right">1</td>
-<td>OPA350</td>
-<td>SOIC-8_3.9x4.9mm_P1.27mm</td>
-<td>TI OPA350UA</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>U5</td>
-<td style="text-align:right">1</td>
-<td>BQ24074RGT</td>
-<td>VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm</td>
-<td>TI BQ24074RGTR</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required. Installed height below local PCB underside &lt;= 1.2 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>U6</td>
-<td style="text-align:right">1</td>
-<td>TPS63031DSK</td>
-<td>WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm</td>
-<td>TI TPS63031DSKR</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No matched usable stock; purchase required. Installed height below local PCB underside &lt;= 1 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>U7, U8</td>
-<td style="text-align:right">2</td>
-<td>TPS22919DCK</td>
-<td>SOT-363_SC-70-6</td>
-<td>TI TPS22919DCKR</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">2</td>
-<td>No matched usable stock; purchase required</td>
-</tr>
-<tr>
-<td>J4</td>
-<td style="text-align:right">1</td>
-<td>USB_C5_INPUT</td>
-<td>JST SH 1.0 mm side-entry 4-pin</td>
-<td>JST SM04B-SRSS-TB(LF)(SN)</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No inventory credit; USB repair candidate, fabrication release still on hold. Installed height below local PCB underside &lt;= 3.2 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
-</tr>
-<tr>
-<td>J5</td>
-<td style="text-align:right">1</td>
-<td>USB_POWER_OUT</td>
-<td>JST SH 1.0 mm side-entry 2-pin</td>
-<td>JST SM02B-SRSS-TB(LF)(SN)</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td>No inventory credit; USB repair candidate, fabrication release still on hold. Installed height below local PCB underside &lt;= 3.2 mm including solder/seating; body and placement XY growth &lt;= 0.1 mm per direction; remaining tolerances in local fit guide.</td>
+<td>USB ESD array</td>
 </tr>
 </tbody>
 </table>
-<h3 id="optional-solder-a-bare-c5-jsh-daughterboard">Optional: solder a bare C5 JSH daughterboard</h3>
-<p>Prepare <strong>one bare C5 JSH PCB and the seven parts below</strong> instead of buying a populated C5. <a href="https://github.com/wZuck/YETI60/blob/master/hardware/bom/daughterboard.csv">Local stock-adjusted CSV</a> · <a href="https://github.com/Unified-Daughterboard/UDB-C-JSH/blob/2b6c52aa2de6f9f60ca99c6250e4bdf01e8f4eea/production/UDB-C-JSH_5.0_bom.csv">Pinned upstream BOM</a> · <a href="https://github.com/Unified-Daughterboard/UDB-C-JSH/blob/2b6c52aa2de6f9f60ca99c6250e4bdf01e8f4eea/production/UDB-C-JSH_5.0_gerbers.zip">Pinned upstream Gerber archive</a>.</p>
+<p><em>(C5 BOM data: Copyright (c) 2023 Unified Daughterboard Project, <a href="../licenses/LICENSE.UDB">MIT license</a>.)</em></p>
+<hr />
+<h2 id="3-key-mechanism-shopping-list-k01k07">3. Key Mechanism Shopping List (<code>K01–K07</code>)</h2>
+<p>All 60 keys (including the three stabilized keys) use ordinary central NiZ housings; do <strong>not</strong> buy Deskeys wide housings, MX switches, or PCB-mount stabilizers. Full mechanical datums and coupon checks are in <a href="../04-assembly/key-mechanism.html">Stage 4: Switches &amp; Plate</a>.</p>
 <table>
 <thead>
 <tr>
-<th>References</th>
-<th>Quantity</th>
-<th>Manufacturer and specified MPN</th>
-<th>Package / connector footprint</th>
-<th>LCSC code</th>
-<th>Planned stock use</th>
-<th>To buy</th>
-<th>Inventory note</th>
+<th>Code</th>
+<th>Item &amp; Variant Selection</th>
+<th style="text-align:right">Order Qty</th>
+<th>Installed / Spare</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>D1</td>
-<td>1</td>
-<td>FTR SMF6.0A</td>
-<td>SOD-123FL</td>
-<td>C708002</td>
-<td>0</td>
-<td>1</td>
-<td>No matched usable stock; purchase required</td>
+<td><strong>K01</strong></td>
+<td><a href="https://shop.beekeeb.com/products/niz-ec-switch?variant=45023311757619">NiZ EC housing, slider &amp; original silencing ring</a> (5/pack)</td>
+<td style="text-align:right"><strong>13 packs</strong></td>
+<td>65 pcs supplied → <strong>60</strong> installed, 5 spare</td>
 </tr>
 <tr>
-<td>F1</td>
-<td>1</td>
-<td>Shenzhen JDT Fuse ASMD1206-150</td>
-<td>F1206</td>
-<td>C135342</td>
-<td>0</td>
-<td>1</td>
-<td>No matched usable stock; purchase required</td>
+<td><strong>K02</strong></td>
+<td><a href="https://shop.beekeeb.com/products/niz-ec-switch?variant=45023311790387">NiZ conical EC sensing springs</a> (5/pack, not helper springs)</td>
+<td style="text-align:right"><strong>13 packs</strong></td>
+<td>65 pcs supplied → <strong>60</strong> installed, 5 spare</td>
 </tr>
 <tr>
-<td>J2</td>
-<td>1</td>
-<td>JST SM04B-SRSS-TB(LF)(SN)</td>
-<td>SM04B-SRSS-TB(LF)(SN)_mounting-reliefs</td>
-<td>C160404</td>
-<td>0</td>
-<td>1</td>
-<td>No matched usable stock; purchase required</td>
+<td><strong>K03</strong></td>
+<td><a href="https://flashquark.com/product/niz-keyboard-electrocapacitive-silicone-dome-sheet-104-key-45g/">NiZ 45g silicone dome sheet (<code>SKU A-25-7</code>)</a></td>
+<td style="text-align:right"><strong>1 sheet</strong></td>
+<td>Trim <strong>60</strong> complete dome positions for HHKB stagger</td>
 </tr>
 <tr>
-<td>J1</td>
-<td>1</td>
-<td>Korean Hroparts TYPE-C-31-M-12</td>
-<td>TYPE-C-31-M-12</td>
-<td>C165948</td>
-<td>0</td>
-<td>1</td>
-<td>6 domestic substitutes recorded received; geometry/pinout unconfirmed, no credit</td>
+<td><strong>K04</strong></td>
+<td><a href="https://kebo.store/products/gmk-stabilizer?variant=37169593581722">Genuine GMK Stabilizers — <strong>Plate mount / 2u</strong></a></td>
+<td style="text-align:right"><strong>3 sets</strong></td>
+<td>6 side housings/stems + 2×<code>2U</code> wires (Enter, L-Shift; 1 short wire spare)</td>
 </tr>
 <tr>
-<td>R1, R2</td>
-<td>2</td>
-<td>Uniroyal 0402WGF5101TCE</td>
-<td>R0402</td>
-<td>C25905</td>
-<td>2</td>
-<td>0</td>
-<td>Matching stock; recorded received pool 100, plan to use 2; count before assembly</td>
+<td><strong>K05</strong></td>
+<td><a href="https://mech-stock.myshopify.com/products/stabiliser-wire?variant=40929412776129">Cherry-compatible <strong>6u</strong> stabilizer wire</a> (<code>95.25 mm</code> datum)</td>
+<td style="text-align:right"><strong>1 wire</strong></td>
+<td>Fits the 3rd <code>K04</code> pair for the centered 6U spacebar</td>
 </tr>
 <tr>
-<td>U1</td>
-<td>1</td>
-<td>Texas Instruments TPD4E05U06DQAR</td>
-<td>uSON-10</td>
-<td>C138714</td>
-<td>0</td>
-<td>1</td>
-<td>No matched usable stock; purchase required</td>
+<td><strong>K06</strong></td>
+<td><a href="https://cannonkeys.com/products/nicepbt-bow">NicePBT BoW full keycap kit</a> (must include <strong>6.0c Centered</strong> spacebar)</td>
+<td style="text-align:right"><strong>1 kit</strong></td>
+<td><strong>60</strong> MX-stem keycaps (<code>2.25U</code> Enter/L-Shift, <code>1.75U</code> R-Shift, <code>1.5U</code> Backspace, <code>6.0c</code> Space)</td>
+</tr>
+<tr>
+<td><strong>K07</strong></td>
+<td><a href="../02-mechanical/steel-plate.dxf">E73 M01 304 stainless plate DXF</a> (+ <a href="../02-mechanical/plate-fit-coupon.dxf">fit coupon DXF</a>)</td>
+<td style="text-align:right"><strong>1 plate</strong> (+ 1 coupon)</td>
+<td>Finished <code>1.55–1.60 mm</code> 304 stainless, 28 tapped <code>M2×0.4</code> holes (<code>H26</code> omitted)</td>
 </tr>
 </tbody>
 </table>
-<p>The stock 5.1 kohm resistors cover R1/R2, so this option needs <strong>five more loose parts plus one bare PCB</strong>. The stock domestic TYPE-C-31-M-12 is not credited until its geometry is confirmed. These are daughterboard reference numbers, separate from mainboard references. The USB harness, four M2 screws and washers are separate assembly items below. LCSC codes identify the pinned upstream entries, not current prices or stock guarantees. BOM data: Copyright (c) 2023 Unified Daughterboard Project, <a href="../licenses/LICENSE.UDB">MIT license</a>.</p>
-<h3 id="case-ec-mechanism-and-fasteners">Case, EC mechanism and fasteners</h3>
+<hr />
+<h2 id="4-enclosure-fasteners-gaskets-and-consumables">4. Enclosure, Fasteners, Gaskets, and Consumables</h2>
+<p>note that <strong>H26 is unused</strong>: the PCB retains 29 native holes, so only <strong>28</strong> standoff/film/washer/screw sets are installed.</p>
 <table>
 <thead>
 <tr>
 <th>ID</th>
-<th>Material</th>
-<th style="text-align:right">Quantity</th>
-<th>Detailed specification/acceptance</th>
+<th>Part</th>
+<th style="text-align:right">Net Qty</th>
+<th>Specification &amp; Acceptance Target</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>M01</td>
+<td><strong>M01</strong></td>
 <td>Top shell</td>
 <td style="text-align:right">1</td>
-<td>Derived FELK60 HHKB STEP, tough SLA resin, post-cured; no exterior scaling</td>
+<td>Derived FELK60 HHKB (<code>top.step</code>/<code>top.stl</code>), tough SLA resin, post-cured, <code>100%</code> scale</td>
 </tr>
 <tr>
-<td>M02</td>
-<td>M05 bottom and access covers</td>
+<td><strong>M02</strong></td>
+<td>M05 bottom &amp; access covers</td>
 <td style="text-align:right">3</td>
-<td>One bottom, one J2 cover and one J4 cover. Use the matched nine-wire M05 harness. <a href="../02-mechanical/service-case-m05/print-guide.html">Print checklist</a></td>
+<td>1 M05 / relieved-trial bottom + 1 <code>J2</code> cover + 1 <code>J4</code> cover. <a href="../01-pcb/ordering-and-printing.html#m05-relieved-trial-stl-upload-list">SLA upload list</a></td>
 </tr>
 <tr>
-<td>M03</td>
-<td>Plate</td>
-<td style="text-align:right">1</td>
-<td>K07 E73 M01 NiZ plate-mount DXF, 304 stainless, CAD thickness 1.60 mm, finished 1.55-1.60 mm, 28 M2 x 0.4 axes; no H26 plate mounting hole</td>
+<td><strong>M03–M08</strong></td>
+<td>Plate, NiZ kit, stabilizers &amp; keycaps</td>
+<td style="text-align:right">—</td>
+<td>Covered in <code>K01–K07</code> above</td>
 </tr>
 <tr>
-<td>M04</td>
-<td>NiZ housings / sliders / original rings</td>
-<td style="text-align:right">60</td>
-<td>K01 five per pack, buy 13 packs / 65; install 60, spare 5; ordinary center housings for big keys, no Deskeys wide assembly</td>
-</tr>
-<tr>
-<td>M05</td>
-<td>Rubber domes</td>
-<td style="text-align:right">60 positions</td>
-<td>K03 NiZ 45g sheet, one sheet; use 60 complete positions trimmed for HHKB; not included in K01</td>
-</tr>
-<tr>
-<td>M06</td>
-<td>Conical EC springs</td>
-<td style="text-align:right">60</td>
-<td>K02 NiZ five per pack, buy 13 packs / 65; install 60, spare 5; not helper springs</td>
-</tr>
-<tr>
-<td>M07</td>
-<td>Plate-mounted stabilizers / wires</td>
-<td style="text-align:right">1 matched set</td>
-<td>K04 genuine GMK Plate mount / 2u, three sets / six side units; use two short wires and separate K05 6U wire, spare one short wire</td>
-</tr>
-<tr>
-<td>M08</td>
-<td>Keycaps</td>
-<td style="text-align:right">60</td>
-<td>K06 NicePBT BoW current complete kit, one kit including 6.0c Centered spacebar; MX mounts</td>
-</tr>
-<tr>
-<td>M09</td>
-<td>Adapter standoffs</td>
+<td><strong>M09</strong></td>
+<td>Brass adapter standoffs</td>
 <td style="text-align:right">28</td>
-<td>YETI60-STANDOFF-46, brass OD3.5, shoulder 4.50 +/-0.03; top M2 x0.4 stud 1.0; bottom M1.6 x0.35 female depth 3.2; H26 unused</td>
+<td><code>YETI60-STANDOFF-46</code> (<a href="../02-mechanical/standoff.step">STEP</a>): <code>OD 3.5 mm</code>, shoulder <code>4.50 ±0.03 mm</code>, top <code>M2×0.4</code> stud (<code>1.0 mm</code>), bottom <code>M1.6×0.35</code> blind tap (<code>3.2 mm</code> deep)</td>
 </tr>
 <tr>
-<td>M10</td>
-<td>Top insulating films</td>
+<td><strong>M10</strong></td>
+<td>Standoff insulating discs</td>
 <td style="text-align:right">28</td>
-<td>Polyimide 0.10 +/-0.02 mm, OD4.5 / ID1.8; between standoff and PCB; H26 unused</td>
+<td>Polyimide <code>0.10 ±0.02 mm</code>, <code>OD 4.5 / ID 1.8 mm</code> (or cut from a <code>≥100 × 100 × 0.10 mm</code> sheet)</td>
 </tr>
 <tr>
-<td>M11</td>
-<td>PCB screws</td>
+<td><strong>M11</strong></td>
+<td>PCB mounting screws</td>
 <td style="text-align:right">28</td>
-<td>M1.6 x5 pan head; verify actual head/thread; H26 unused</td>
+<td><code>M1.6 × 5 mm</code> pan head; verify thread &amp; head clearance</td>
 </tr>
 <tr>
-<td>M12</td>
-<td>PCB washers</td>
+<td><strong>M12</strong></td>
+<td>PCB insulating washers</td>
 <td style="text-align:right">28</td>
-<td>PEEK OD &lt;=4.0, ID2.2, thickness0.8 mm; H26 unused; no conductive metal substitution</td>
+<td><strong>PEEK</strong> <code>OD ≤ 4.0 / ID 2.2 / thickness 0.8 mm</code> (never substitute metal washers)</td>
 </tr>
 <tr>
-<td>M13</td>
-<td>Top-shell inserts</td>
+<td><strong>M13</strong></td>
+<td>Top-shell brass inserts</td>
 <td style="text-align:right">4</td>
-<td>Cold-bonded knurled brass M3×0.5, OD 4.6, length 3.0; bores Ø4.85±0.05, depth 3.5</td>
+<td>Cold-bonded knurled brass <code>M3×0.5</code>, <code>OD 4.6 × L 3.0 mm</code> (finished bore <code>Ø4.85 ±0.05 × 3.5 mm</code> deep)</td>
 </tr>
 <tr>
-<td>M14</td>
-<td>Daughterboard inserts</td>
+<td><strong>M14</strong></td>
+<td>C5 daughterboard inserts</td>
 <td style="text-align:right">4</td>
-<td>Cold-bonded brass M2×0.4, OD 3.2, length 2.5; bores Ø3.35±0.05, depth 2.9</td>
+<td>Cold-bonded knurled brass <code>M2×0.4</code>, <code>OD 3.2 × L 2.5 mm</code> (finished bore <code>Ø3.35 ±0.05 × 2.9 mm</code> deep)</td>
 </tr>
 <tr>
-<td>M15</td>
-<td>Shell closure screws</td>
+<td><strong>M15</strong></td>
+<td>Case closure screws + shims</td>
+<td style="text-align:right">4 + 4</td>
+<td><code>M3 × 5 mm</code> (<code>head Ø ≤ 5.6 mm</code>) + <code>4 × 0.30 mm</code> M3 flat shims (<code>OD 5.5–5.8 mm</code>)</td>
+</tr>
+<tr>
+<td><strong>M16</strong></td>
+<td>C5 mounting screws + washers</td>
+<td style="text-align:right">4 + 4</td>
+<td><code>M2 × 4 mm</code> + <code>4 × 0.30 mm</code> M2 insulating washers</td>
+</tr>
+<tr>
+<td><strong>M17</strong></td>
+<td>Plate gasket stock</td>
+<td style="text-align:right">8 strips</td>
+<td>Cut <code>4 × (33 × 3 mm)</code> lower pads from <strong><code>2.0 mm</code></strong> sheet (<code>≥150 × 50 mm</code>) and <code>4 × (33 × 3 mm)</code> upper pads from <strong><code>1.2 mm</code></strong> sheet (<code>≥150 × 50 mm</code>)</td>
+</tr>
+<tr>
+<td><strong>M18</strong></td>
+<td>Silicone case feet</td>
 <td style="text-align:right">4</td>
-<td>M3×5 with 0.30 mm shim washer; proposed from CAD seat z=2.59 and insert entry z=4.79; nominal engagement 2.50 mm, verify head Ø≤5.6 in Ø5.8 recess</td>
+<td><a href="https://keeb.io/products/skuf-silicone-rubber-keyboard-feet">SKUF silicone feet</a> (<code>41.8 × 5.8 × 2.0 mm</code>, 45A, adhesive-backed; 1 pack of 8 leaves 4 spares)</td>
 </tr>
 <tr>
-<td>M16</td>
-<td>Daughterboard screws</td>
-<td style="text-align:right">4</td>
-<td>M2×4 with 0.30 mm insulating washer; nominal thread engagement 4−1.6062−0.30=2.0938 mm in 2.5 mm insert; head clearance to connector requires check</td>
+<td><strong>M19</strong></td>
+<td>Structural insert adhesive</td>
+<td style="text-align:right">1 small kit</td>
+<td>Two-part epoxy compatible with post-cured SLA resin (cold-bond only; never heat-set into SLA)</td>
 </tr>
 <tr>
-<td>M17</td>
-<td>Gasket stock</td>
+<td><strong>M20</strong></td>
+<td>Battery retention &amp; edge tape</td>
 <td style="text-align:right">1 set</td>
-<td>Four 33 x 3 mm pads per layer; lower stock 2.0 mm, upper 1.2 mm; installed gaps 1.0162 /0.5838 mm; force/creep qualification open</td>
+<td>Nonconductive removable tape/insulation fitting within the <code>0.20 mm</code> floor-to-pack clearance budget</td>
 </tr>
 <tr>
-<td>M18</td>
-<td>Case feet</td>
-<td style="text-align:right">4</td>
-<td><a href="https://keeb.io/products/skuf-silicone-rubber-keyboard-feet">SKUF silicone feet</a>, 41.8 x 5.8 x 2 mm, 45A, adhesive backed; four approximately 42.2 x 6.2 mm case pockets. One 8-pack leaves four spares</td>
+<td><strong>M21</strong></td>
+<td>M05 access-cover hardware</td>
+<td style="text-align:right">4 + 4</td>
+<td><code>4 ×</code> low-head <code>M2 × 0.4 × 4 mm</code> socket screws (<code>head Ø ≤ 3.90 mm, H ≤ 1.50 mm</code>, e.g., SUNCO low-head) + <code>4 ×</code> <code>Ø3.2 × 2.5 mm</code> brass <code>M2</code> cold-bond inserts</td>
 </tr>
 <tr>
-<td>M19</td>
-<td>Insert adhesive</td>
-<td style="text-align:right">As needed</td>
-<td>Resin-compatible structural epoxy; cold-bond only, cure per adhesive/resin supplier, keep thread bores clear</td>
-</tr>
-<tr>
-<td>M20</td>
-<td>Battery retention and insulation</td>
-<td style="text-align:right">1 set</td>
-<td>Nonconductive removable retention and edge protection; include tape thickness in the pocket budget; do not clamp the pouch</td>
-</tr>
-<tr>
-<td>M21</td>
-<td>M05 cover hardware</td>
-<td style="text-align:right">4 sets</td>
-<td>Four low-head M2 × 0.4 × 4 mm screws, head diameter ≤3.90 mm and height ≤1.50 mm. Four additional Ø3.2 × 2.5 mm brass M2 cold-bond inserts, separate from the four C5 inserts. <a href="../02-mechanical/service-case-m05/print-guide.html">Cover fitting</a></td>
+<td><strong>Retainers</strong></td>
+<td>Rigid guides + retention films</td>
+<td style="text-align:right">16 + 17</td>
+<td>16 SLA rigid guides (from 3 connected carriers) + 1 roll candidate <strong>3M 5413</strong> polyimide tape (<code>measured total thickness ≤ 0.075 mm</code>, cut to <strong>17</strong> template pieces)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>The selected mechanism is NiZ plus plate-mounted stabilizers.</strong> Use the <a href="../04-assembly/key-mechanism.html">E73 mechanism specification</a>, including the 6U wire datum, 28 mounting sets and H26 omission. Supplier plastic dimensions, retention, dome preload and full travel require local samples before metal-part production.</p>
-<h3 id="additional-retention-parts-and-consumables">Additional retention parts and consumables</h3>
+<hr />
+<h2 id="5-shared-bench-and-service-tools">5. Shared Bench and Service Tools</h2>
+<p>One set of tools can be shared across multiple keyboards:</p>
 <table>
 <thead>
 <tr>
-<th>Material</th>
-<th style="text-align:right">Quantity</th>
-<th>Specification/inclusion</th>
+<th>Tool / Fixture</th>
+<th style="text-align:right">Qty</th>
+<th>Purpose &amp; Key Requirement</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Shell screw shims</td>
-<td style="text-align:right">4</td>
-<td>0.30 mm thick, M3 clearance, used with the four M3 x 5 screws above; OD must fit the screw seat</td>
+<td><strong>SEGGER J-Link SWD probe + <code>J3</code> pogo fixture</strong></td>
+<td style="text-align:right">1 + 1</td>
+<td>3.3 V target logic (<code>VTref</code> on <code>J3.1</code>, do not back-power) + <code>2×3</code> <code>1.27 mm</code>-pitch spring-pin jig. <a href="../05-firmware/installation.html">Pinout</a></td>
 </tr>
 <tr>
-<td>Daughterboard insulating washers</td>
-<td style="text-align:right">4</td>
-<td>0.30 mm thick, M2 clearance, for four M2 x 4 screws</td>
-</tr>
-<tr>
-<td>M05 cable retainers</td>
-<td style="text-align:right">16 rigid parts and 17 film pieces</td>
-<td><a href="../02-mechanical/service-case-m05/print-guide.html">M05 print and cut checklist</a>. Use 14 shared rigid parts and two M05 battery guides.</td>
-</tr>
-<tr>
-<td>Polyimide insulation stock</td>
-<td style="text-align:right">1 sheet</td>
-<td>At least 100 x 100 x 0.10 mm; supplies the 28 insulating discs; do not double-count pre-cut parts. Upper harness retention uses the separately listed adhesive-backed film</td>
-</tr>
-<tr>
-<td>Gasket stock</td>
-<td style="text-align:right">2 sheets</td>
-<td>One &gt;=150 x 50 x 2.0 mm lower sheet and one &gt;=150 x 50 x 1.2 mm upper sheet; cut four 33 x 3 mm pads from each. Replaces M17 stock allowance; force/creep and adhesive qualification open</td>
-</tr>
-<tr>
-<td>Resin-compatible structural adhesive</td>
-<td style="text-align:right">1 small two-part kit</td>
-<td>For inserts and guides; qualify and cure per adhesive/resin suppliers; quantity denotes a purchase package, not measured consumption</td>
-</tr>
-<tr>
-<td>Removable battery tape and edge insulation</td>
+<td><strong>Reflow / hot-air station, solder paste, flux &amp; cleaner</strong></td>
 <td style="text-align:right">1 set</td>
-<td>Nominal pack-to-pocket-floor space is only 0.20 mm; tape, insulation and assembly allowance must fit that total budget; do not compress the pouch</td>
+<td>Required only for self-assembling SMD <code>0402</code> parts and hidden bottom pads (<code>U1</code>, <code>U5</code>, <code>U6</code>)</td>
 </tr>
 <tr>
-<td>Guide retention film tape</td>
-<td style="text-align:right">1 small roll; <strong>17 net cut pieces</strong></td>
-<td>Candidate 3M 5413; actual received total thickness <strong>&lt;=0.075 mm including adhesive</strong>, typical manufacturer value 0.069 mm is not a guaranteed maximum. <a href="../04-assembly/retainers.html">Cut/fold templates and contact requirements</a>; adhesive performance still requires a coupon test</td>
-</tr>
-</tbody>
-</table>
-<h3 id="tools-shared-not-one-set-per-keyboard">Tools (shared, not one set per keyboard)</h3>
-<table>
-<thead>
-<tr>
-<th>Tool</th>
-<th style="text-align:right">Quantity</th>
-<th>Use/specification</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SEGGER J-Link SWD probe</td>
-<td style="text-align:right">1</td>
-<td>Support nRF52840 and 3.3 V target logic. Confirm Nordic nRF Util detects the probe. Use a 2×3 pogo fixture with 1.27 mm pitch on both axes for backside J3. <a href="../05-firmware/installation.html">Pinout and tool setup</a></td>
-</tr>
-<tr>
-<td>J3 pogo fixture</td>
-<td style="text-align:right">1 set</td>
-<td>Six pins to the J3 pad drawing; 3.3 V is target reference, avoid backfeeding an already powered board</td>
-</tr>
-<tr>
-<td>Multimeter</td>
-<td style="text-align:right">1</td>
-<td>Every wire's continuity/polarity and power short checks</td>
-</tr>
-<tr>
-<td>Calipers and thickness gauge</td>
+<td><strong>Multimeter, calipers &amp; thickness micrometer</strong></td>
 <td style="text-align:right">1 each</td>
-<td>Complete pack envelope, PCB, standoffs and insulation</td>
+<td>Continuity/short checks, <code>≤0.075 mm</code> tape verification, <code>1.55–1.60 mm</code> plate &amp; <code>≤4.80 mm</code> battery envelope checks</td>
 </tr>
 <tr>
-<td>Low-torque driver and matching bits</td>
+<td><strong>Low-torque precision drivers (<code>M1.6 / M2 / M3</code>) &amp; insulated pick</strong></td>
 <td style="text-align:right">1 set</td>
-<td>M1.6/M2/M3; qualify torque against sample threads</td>
+<td>Fastener torque control + toggling <code>SW100</code> through the underside slot</td>
 </tr>
 <tr>
-<td>Insulated switch tool</td>
-<td style="text-align:right">1</td>
-<td>SW100 access through underside service port</td>
-</tr>
-<tr>
-<td>M05 release and parking fixtures</td>
-<td style="text-align:right">Two tools and two supports</td>
-<td>One per port at J2 and J4. <a href="../02-mechanical/service-case-m05/tool-guide.html">Tool materials</a> and <a href="../02-mechanical/service-case-m05/parking-guide.html">parking supports and hardware</a>.</td>
-</tr>
-<tr>
-<td>Cutting/deburring tools and tweezers</td>
+<td><strong>Bore-finishing reamers/drills (<code>Ø4.85</code> &amp; <code>Ø3.35 mm</code> with depth stops)</strong></td>
 <td style="text-align:right">1 set</td>
-<td>Gaskets/guides/assembly, without damaging battery insulation</td>
+<td>Required if the SLA print shop supplies unfinished pilot bores</td>
 </tr>
 <tr>
-<td>Soldering, hot-air/reflow equipment, solder, flux and cleaning supplies</td>
-<td style="text-align:right">1 each (self-assembly only)</td>
-<td>Must support 0402, module and exposed-pad assembly; not installed keyboard parts</td>
+<td><strong>M05 parallel-jaw service tools + parking supports</strong></td>
+<td style="text-align:right">2 + 2</td>
+<td>One tool and one support per port (<code>J2</code> &amp; <code>J4</code>) for safe connector release and 25 mm deck lift. <a href="../04-assembly/service-disassembly.html">Service guides</a></td>
 </tr>
 <tr>
-<td>Mainboard stencils</td>
-<td style="text-align:right">1 front + 1 back (self-reflow only)</td>
-<td>Laser cut from matching F.Paste and B.Paste Gerbers; 0.12 mm standard frameless stainless on both sides. Inspect transfer on the first article. <a href="../01-pcb/ordering-and-printing.html#stencil-order">Order settings</a></td>
-</tr>
-<tr>
-<td>Plate tapping tools</td>
-<td style="text-align:right">1 set (self-machined plate only)</td>
-<td>M2 x 0.4 tap and matching pilot-hole tools; do not retap a supplied finished plate unnecessarily</td>
-</tr>
-<tr>
-<td>Insert-bore finishing tools</td>
-<td style="text-align:right">1 set (unless supplied finished)</td>
-<td>Finish to diameter 4.85 +/-0.05 and 3.35 +/-0.05 mm and specified depths; unmeasured printed bores are not equivalent</td>
-</tr>
-<tr>
-<td>Current-limited supply, battery simulator, current logger and temperature probes</td>
-<td style="text-align:right">1 each (prototype qualification)</td>
-<td>Bring-up, charging/termination/thermal/runtime acceptance; not fitted parts</td>
-</tr>
-<tr>
-<td>J2 battery simulator lead</td>
-<td style="text-align:right">1 shared fixture</td>
-<td>1 SHR-03V-S housing, 3 SSH-003T-P0.2-H contacts, 3 AWG28 wires, 1 break-before-make SP3T switch and one each 2.2 kΩ, 10 kΩ and 33 kΩ resistor, ±1%, ≥0.125 W. <a href="../06-validation/bench-power.html#j2-simulator-lead-and-temperature-input-test">Connections and test settings</a></td>
+<td><strong>Current-limited 5 V supply, bipolar 3.7 V battery simulator &amp; <code>J2</code> NTC test lead</strong></td>
+<td style="text-align:right">1 set</td>
+<td>Open-bench bring-up and charger TS trip verification (<code>SHR-03V-S</code> + SP3T switch + <code>2.2 kΩ / 10 kΩ / 33 kΩ ±1%</code> resistors). <a href="../06-validation/bench-power.html">Bench test guide</a></td>
 </tr>
 </tbody>
 </table>
-<p>See <a href="https://github.com/wZuck/YETI60/blob/master/docs/engineering/materials.md">materials</a> and <a href="https://github.com/wZuck/YETI60/blob/master/docs/engineering/power-budget.md">power/charging calculations</a> for purchasing limits. Supplier pack approval, unselected parts, key mechanism and ordinary-process conversion acceptance remain required before treating this preparation list as a production purchase order.</p>
 </main></html>

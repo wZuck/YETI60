@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 1 步：空板分步回流焊与台架上电</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="pcb-bringup.html">English</a> | 简体中文</p>
+<h1 id="第-1-步空板分步回流焊与台架上电">第 1 步：空板分步回流焊与台架上电</h1>
+<p>请对照完整的 <strong>12 步图文焊接教程</strong>，按电源→模拟前端→主控模组的受控顺序焊装全部 <strong>75 只主板实装元件</strong>，并在刷写固件前完成分步限流上电检查：</p>
+<ul>
+<li><strong>交互式图文网页版（强烈推荐）</strong>：<a href="soldering.zh-CN.html"><code>docs/assembly/e73-corner/soldering.zh-CN.html</code></a></li>
+<li><strong>可打印 Markdown 版</strong>：<a href="soldering.zh-CN.html"><code>docs/assembly/e73-corner/soldering.zh-CN.md</code></a></li>
+<li><strong>75 件位号与规格对照表</strong>：<a href="../03-bom/mainboard-purchase.zh-CN.csv"><code>hardware/e73-hhkb-corner/mainboard-purchase.zh-CN.csv</code></a></li>
+</ul>
+<hr />
+<h2 id="印刷锡膏与焊接前的四条铁律">印刷锡膏与焊接前的四条铁律</h2>
+<ol>
+<li><strong>先做裸板目检与开短路复核</strong>：
+<ul>
+<li>检查板框尺寸（<code>285.0 × 94.6 mm</code>）、正面 60 个静电容沉金电极平整度、双面盖油过孔以及 <code>U5</code>、<code>U6</code>、<code>C42</code>、<code>SW1</code> 处的阻焊桥完整性。</li>
+<li>用万用表电阻档确认裸板 <code>+3.3V</code>、<code>USB_5V</code>、<code>VSYS</code>、<code>VBAT</code> 对 <code>GND</code> 均无短路。</li>
+</ul>
+</li>
+<li><strong>严禁给 <code>JP1</code> 与 <code>J3</code> 上锡</strong>：
+<ul>
+<li><code>JP1</code> 为预留增益跳线（<code>R16</code>／<code>R17</code> 已设定标称 101 倍增益），必须保持开路。</li>
+<li><code>J3</code> 为 <code>1.27 mm</code> 间距 6 触点弹簧针裸焊盘，焊锡凸起会导致探针接触不良。</li>
+<li>配套 <a href="../01-pcb/YETI60-E73-stencils-REVIEW.zip"><code>0.12 mm</code> 双面钢网包</a>已自动剔除这两处开口。</li>
+</ul>
+</li>
+<li><strong>严格遵循“先焊背面 <code>B.Paste</code>、后焊正面 <code>F.Paste</code> <code>U1</code>”</strong>：
+<ul>
+<li><strong>第 1 轮：背面 74 只元件（<code>B.Paste</code>）</strong>：翻转主板，利用分散在三角的 <code>J4</code>、<code>U5</code>、<code>SW1</code> 焊盘精确对齐 <code>0.12 mm</code> 背面钢网。重点检查 <strong><code>U5</code> (<code>BQ24074</code>)</strong> 与 <strong><code>U6</code> (<code>TPS63031</code>)</strong> 中央分窗散热盘锡膏成型、<code>D2</code> 发光极性、<code>U2–U8</code> 的 1 脚圆点方向以及 <code>1.0 mm</code> 细间距侧插母座（<code>J1</code>、<code>J2</code>、<code>J4</code>、<code>J5</code>）无连锡。</li>
+<li><strong>推荐中间上电检查</strong>：贴装 <code>U1</code> 前，在不接电池的情况下向电源输入端注入限流 <code>5.0 V</code>（限流 <code>≤100 mA</code>），拨开 <code>SW100</code>，确认 <code>C45</code> 两端稳定输出 <strong><code>3.3 V</code></strong>。</li>
+<li><strong>第 2 轮：正面右下角 <code>U1</code> (<code>E73-2G4M08S1C</code>，<code>F.Paste</code>)</strong>：用支柱或耐热治具架空主板背面已焊器件，对齐正面 43 孔 <code>0.12 mm</code> 钢网印刷锡膏。<strong><code>E73</code> 底部有 5 个实际电气连接的接地／散热焊盘，仅用烙铁拖焊四周边缘无法可靠导通</strong>，必须使用可控温回流台或热风工艺使底部焊盘充分润湿且不连锡。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="焊后开放台架通电核验">焊后开放台架通电核验</h2>
+<p>进入<a href="../05-firmware/installation.zh-CN.html">第 2 步：固件刷写与 60 键校准</a>前，完成以下检查：</p>
+<ol>
+<li>全程保持真实锂电池<strong>不接入</strong>。</li>
+<li>断电测量 <code>C40</code>（<code>U5 IN</code>）、<code>C42</code>（<code>VSYS</code>）、<code>C45</code>（<code>+3.3V</code>）及 <code>C32</code>（<code>U1 VBUS</code>）对地阻值，确认无回流连锡短路。</li>
+<li>用万用表逐针核通 <code>C5 → J4</code> 四芯 USB 线与 <code>J5 → J1</code> 两芯电源桥（<code>J5.1 → J1.1</code>、<code>J5.2 → J1.4</code>，<code>J1.2</code>／<code>J1.3</code> 空置）后再插上主板。</li>
+<li>接入限流 <code>5.0 V / 100 mA</code> 台架电源，打开 <code>SW100</code>，确认 <code>C45.1</code> 与 <code>J3.1</code>（<code>VTref</code>）均为稳定 <strong><code>3.3 V</code></strong>，静态电流正常且无局部发热。准备连接电脑 USB 数据线或 J-Link 之前，务必<strong>先物理拔除外部限流电源</strong>。</li>
+</ol>
+</main></html>

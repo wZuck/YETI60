@@ -1,86 +1,93 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 first article</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="first-article.zh-CN.html">Chinese</a></p>
-<h1 id="corner-07-first-article">CORNER-07 first article</h1>
-<p>Start with the bare board and the already-made C5 daughterboard. The bench stages do not require a case. Use a battery simulator for the first charging tests. The later stages require the NiZ mechanism, the specified pack and the closed case.</p>
-<p>Copy this page for each unit. Record the PCB and firmware digests from the delivery manifest, the actual PCB thickness, the C5 revision, the pack identifier, ambient temperature, host, cable and instruments. Record the bottom version and matching wire-length table before dry-fitting. Record measurements beside each result. A checked design report cannot populate a physical result.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORNER-07 First-Article Sign-Off &amp; Key-by-Key Acceptance Record</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="first-article.zh-CN.html">Chinese</a></p>
+<h1 id="corner-07-first-article-sign-off-key-by-key-acceptance-record">CORNER-07 First-Article Sign-Off &amp; Key-by-Key Acceptance Record</h1>
+<p>Copy this checklist and <a href="key-acceptance.csv"><code>key-acceptance.csv</code></a> for each physical prototype unit. Record the PCB and firmware SHA-256 digests from <a href="https://github.com/wZuck/YETI60/blob/master/delivery/YETI60-E73/manifest.json"><code>manifest.json</code></a>, measured PCB thickness, C5 board ID, battery pack serial, printed bottom revision (<code>M05</code> vs <code>M05-relieved</code>), ambient temperature, host OS, USB cable, and test instruments. Automated CAD/CAM reports never substitute for measured physical entries.</p>
+<hr />
+<h2 id="1-twelve-stage-physical-sign-off-table">1. Twelve-Stage Physical Sign-Off Table</h2>
 <table>
 <thead>
 <tr>
 <th>Stage</th>
-<th>Test and evidence</th>
-<th>Pass condition</th>
+<th>Physical Check &amp; Procedure</th>
+<th>Pass Criteria</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Factory CAM</td>
-<td>Compare the board preview and proposed stack with the <a href="../01-pcb/ordering-and-printing.html">order instructions</a>. Inspect non-plated holes, slots, drill locations at C42, C48 and D2, and aperture registration at C42, SW1, U5 and U6. Check the separate stencil preview for 43 front cuts and 234 back cuts, with no cuts at JP1 or J3</td>
-<td>The factory accepts the geometry and ordinary four-layer process. Record any proposed CAM changes before accepting them</td>
+<td><strong>1. Factory CAM</strong></td>
+<td>Compare factory CAM preview &amp; stack-up against <a href="../01-pcb/ordering-and-printing.html">PCB &amp; Stencil Ordering</a>: 4 copper layers, NPTH/slots, via drills at <code>C42</code>/<code>C48</code>/<code>D2</code>, mask islands at <code>U5</code>/<code>U6</code>, and <code>0.12 mm</code> stencils (<code>43</code> front / <code>234</code> back cuts, <code>JP1</code>/<code>J3</code> uncut)</td>
+<td>Factory confirms exact geometry &amp; ordinary 4-layer stack without unauthorized edits</td>
 </tr>
 <tr>
-<td>Bare-board electrical test</td>
-<td>Give the fabricator the IPC-D-356A netlist in the PCB ZIP. Ask for the CAM net comparison and bare-board open/short result, including any sites excluded by probe coverage. <a href="../01-pcb/ordering-and-printing.html">Order instructions</a></td>
-<td>The factory confirms that the CAM nets match the design reference and records the bare-board test result. Review any coverage gaps before soldering</td>
+<td><strong>2. Bare-Board E-Test</strong></td>
+<td>Provide <a href="../01-pcb/gerbers/EC60-nRF52840.d356"><code>EC60-nRF52840.d356</code></a> to the PCB shop and request CAM netlist comparison + flying-probe open/short result</td>
+<td><code>0</code> net mismatches, <code>0</code> bare-board opens/shorts; note any unprobed tented vias</td>
 </tr>
 <tr>
-<td>Staged board assembly</td>
-<td>Check joints and polarity, then use the staged limited-power test. Confirm the 3.3 V rail and the J3 contact map</td>
-<td>No short, abnormal current or heating. Correct rail and SWD identification. <a href="../04-assembly/soldering.html">Soldering steps</a></td>
+<td><strong>3. Staged Soldering</strong></td>
+<td>Populate all 75 references (<code>B.Paste</code> back first, <code>F.Paste</code> <code>U1</code> second) per <a href="../04-assembly/pcb-bringup.html">Stage 1: Soldering</a>; check unpowered rails and current-limited <code>5 V → 3.3 V</code></td>
+<td>Zero shorts, normal quiescent current, clean <code>3.3 V</code> on <code>C45</code> &amp; <code>J3.1</code>, zero hot spots</td>
 </tr>
 <tr>
-<td>Flash and open bench</td>
-<td>Leave the pack disconnected. Program the calibrator over SWD and save the cold-start SWD readback before key calibration. Check the C5 cable orientation and USB enumeration</td>
-<td>Programmer verifies the image. The two SWD words match the CORNER-07 calibrator after a complete power cycle. The host enumerates the device at full speed with the intended cable. <a href="usb-signal.html">USB path and signal checks</a> · <a href="../05-firmware/installation.html">Firmware and J3 pin map</a></td>
+<td><strong>4. SWD Flash &amp; USB Enum</strong></td>
+<td>With battery disconnected, flash <code>calibrator.hex</code> over <code>J3</code> (<a href="../05-firmware/installation.html">Stage 2</a>), cold-cycle power, verify <code>Mem32 0x00000000 2</code> (<code>200100A0 0000D25D</code>), and enumerate full-speed USB via <code>C5</code></td>
+<td>Programmer verifies; cold readback matches; host enumerates <code>12 Mb/s</code> cleanly (<a href="usb-signal.html">USB Signal Test</a>)</td>
 </tr>
 <tr>
-<td>Pack simulator</td>
-<td>Observe charger IN, OUT, BAT, current and VBUS at the E73 during USB preconfiguration, configuration, weak input, suspend, resume and board-off USB100. Check new and worn cable conditions as applicable</td>
-<td>Charging follows the documented policy. The whole-device 100/500 mA and hot-plug checks pass. Keyboard stays on USB HID during current foldback. VBUS at U1 stays within its operating range while active. No reset or loss of the typed sequence. <a href="bench-power.html">Bench connections and test points</a></td>
+<td><strong>5. Bench Power &amp; NTC Sim</strong></td>
+<td>Run all states in <a href="bench-power.html">Bench Power Test</a> using a <code>3.70 V</code> bipolar battery simulator and <code>2.2k / 10k / 33k</code> NTC switch lead (<code>≤100 mA</code> unconfigured, <code>≤500 mA</code> configured, <code>≤50 µC</code> attach inrush, <code>≤2.5 mA</code> suspend, <code>SW100</code> OFF <code>USB100</code>)</td>
+<td>All <code>EN1/EN2/CE</code> states, hot/cold TS cutoffs, VINDPM foldback, and <code>U1 VBUS</code> (<code>4.35–5.50 V</code>) pass without resets</td>
 </tr>
 <tr>
-<td>Plate and stabilizer fit</td>
-<td>Trial the received NiZ housing and stabilizer pairs with the 1U, 2.25U and 6U cuts. Record finished thickness, clips, cap socket and wire fit. <a href="../04-assembly/key-mechanism.html#trial-fit-coupon">Trial-fit coupon</a></td>
-<td>Both Enter and left Shift caps fit the short pair. The centered spacebar fits the long pair. Through the stroke there is no rubbing, clip lift or cap side load</td>
+<td><strong>6. Plate Coupon Fit</strong></td>
+<td>Fit <code>K01–K06</code> samples into the <code>1U</code>, <code>2.25U</code>, and <code>6U</code> (<code>95.25 mm</code>) openings of <a href="../02-mechanical/plate-fit-coupon.dxf"><code>plate-fit-coupon.dxf</code></a> (<a href="../04-assembly/key-mechanism.html#1-trial-fit-coupon-inspection">Stage 4</a>)</td>
+<td>Plate measures <code>1.55–1.60 mm</code>; clips hold firmly; smooth full stroke at center and both ends</td>
 </tr>
 <tr>
-<td>All keys</td>
-<td>Assemble the plate, domes and springs outside the case. Save 60 calibration positions and program the matching normal image with settings retained. Test each press and release, plus both stabilized ends of the three large keys</td>
-<td>All 60 physical positions produce their expected key or layer behavior. Both edges of each stabilized key return without sticking. <a href="../04-assembly/key-mechanism.html">Mechanism guide</a> <a href="#key-by-key-record">Key-by-key record</a></td>
+<td><strong>7. Open-Bench 60 Keys</strong></td>
+<td>Assemble plate/domes/springs + 28 standoffs (<code>H26</code> empty), capture/save all 60 keys, upgrade to <code>normal.hex</code> preserving <code>0xF0000–0xFFFFF</code>, and log <a href="#key-by-key-record"><code>key-acceptance.csv</code></a></td>
+<td>All 60 keys, Fn bindings, modifier release orders, and stabilized edges pass without chatter or drops</td>
 </tr>
 <tr>
-<td>Physical battery</td>
-<td>Review the pack supplier drawing, ratings, polarity, thermistor and separately implemented temperature interruption. Measure charge current, termination, temperature and off-state draw after the simulator test</td>
-<td>Meets the complete supplier-confirmed <a href="../03-bom/battery-requirements.html">pack specification</a>, including independent temperature interruption and full charge timing</td>
+<td><strong>8. Qualified Battery Pack</strong></td>
+<td>Verify vendor-signed <a href="../03-bom/battery-requirements.html">Battery Pack RFQ</a> drawing (<code>≤85 × 43 × 4.8 mm</code>), polarity, separate <code>10k</code> NTC, and independent <code>15–43 °C</code> cutoff; log full CC/CV/termination curves</td>
+<td>Clean termination within timer, safe temperatures, verified independent thermal cutoff, low off-state draw</td>
 </tr>
 <tr>
-<td>Relieved trial pilot</td>
-<td>Print the front guide carrier and floor coupon in the intended case resin before ordering the full relieved bottom. Record the finished guide web thickness and the dry fit with the actual cable insulation</td>
-<td>Each finished web is at least <strong>0.30 mm</strong>. Both guides seat and retain all four USB conductors through the dry-fit feed and flex checks. <a href="../04-assembly/retainers.html#sla-coupons-for-the-enlarged-usb-front-guides">Pilot setup and measurements</a></td>
+<td><strong>9. SLA Retainer Pilot</strong></td>
+<td>Trim the front guide carrier and dry-fit on the pilot floor coupon with 4× <code>≤0.65 mm</code> OD wires (<a href="../04-assembly/retainers.html">Retainers</a>)</td>
+<td>Remaining webs <code>≥ 0.30 mm</code>; smooth axial wire feed and secure side-film retention</td>
 </tr>
 <tr>
-<td>Cured resin parts</td>
-<td>Record the upper/lower shell alignment, finished bores and cover seating. Check the C5 with the actual external USB plug before bonding. <a href="../02-mechanical/service-case-m05/print-guide.html#resin-printing-tolerance-and-receiving-inspection">Receiving checks</a></td>
-<td>Screws start straight. Covers seat flush and withdraw. The cable mates fully without interference</td>
+<td><strong>10. Cured Shell &amp; Inserts</strong></td>
+<td>Measure post-cured <code>top</code>, <code>bottom</code>, <code>cover-J2</code>, <code>cover-J4</code>; finish bores, cold-bond <code>4×M3 + 8×M2</code> inserts, and check external USB-C mating (<a href="../02-mechanical/service-case-m05/print-guide.html">Stage 3</a>)</td>
+<td>Straight screw entry, flush covers, full USB-C plug seating, level stance on 4 SKUF feet</td>
 </tr>
 <tr>
-<td>M05 dry-fit and reopening</td>
-<td>Record PCB thickness and cover seating. Follow the <a href="../02-mechanical/service-case-m05/print-guide.html">M05 first-article guide</a> with matched wires, temporary retainers, an inert gauge, two tools and both parking supports. Release J2 then J4, verify the 25 mm vertical lift and reverse the procedure</td>
-<td>No forced motion, pinched leads, contact damage, loose plugs or load on the gauge. Record actual grip, wire feed and repeated service</td>
+<td><strong>11. M05 Dry-Fit &amp; Lift</strong></td>
+<td>Fit unpowered 9-wire harness, temporary guides, and inert pack gauge; release <code>J2</code> → <code>J4</code> with <a href="../02-mechanical/service-case-m05/tool-guide.html">tools</a> &amp; <a href="../02-mechanical/service-case-m05/parking-guide.html">parking supports</a>, lift deck <code>25 mm</code>, and reverse</td>
+<td>Zero pinched leads, forced motion, contact strain, or plug bounce across repeated cycles</td>
 </tr>
 <tr>
-<td>Closed case</td>
-<td>Repeat USB typing during charging and BLE typing on battery after detach. Test orientations and normal hand positions at 2 m and 3 m. Measure charger and pack temperature. <a href="ble-first-article.html">Bluetooth test and log</a></td>
-<td>Meets the target use range and pack/board temperature limits. No unexpected HID events, link loss or unsafe heating over the recorded duration and conditions</td>
+<td><strong>12. Closed-Case Final</strong></td>
+<td>Close the full keyboard with the qualified pack; repeat <a href="#key-by-key-record">key-acceptance.csv</a> on USB-while-charging and battery BLE, plus <a href="ble-first-article.html">2–3 m BLE Range</a> and thermal logging</td>
+<td>Zero dropped/phantom keys or link drops at <code>2 m</code> &amp; <code>3 m</code>; cell and <code>U5</code> temperatures within spec</td>
 </tr>
 </tbody>
 </table>
+<hr />
 <h2 id="key-by-key-record">Key-by-key record</h2>
-<p>Copy the <a href="key-acceptance.csv">key acceptance CSV</a> for each unit. Position, row/column and electrode IDs come from the current assembly drawing. Expected HID usages come from the compiled maps shared by the matching normal and calibrator builds. Each <code>not-run</code> cell starts unmeasured. Test with the normal build after saving calibration for all 60 keys. Record the observed result and trace location. <code>0x07/0x29</code> gives the hexadecimal page and usage for Escape.</p>
+<p>Copy <a href="key-acceptance.csv"><code>delivery/YETI60-E73/06-validation/key-acceptance.csv</code></a> (one copy for Stage 7 open-bench and a second copy for Stage 12 closed-case). Every row joins the physical position (<code>0–59</code>), matrix <code>(row, col)</code>, PCB electrode ID, and compiled ZMK HID usage (e.g., <code>0x07/0x29</code> for <code>Esc</code>):</p>
 <ol>
-<li><strong>Open bench, configured USB and charging</strong>. Assemble the NiZ housings, plate, domes and springs. Use a battery simulator with a valid NTC setting. Confirm positive BAT current, then fill <code>usb_while_charging</code>. Log upstream C5 current and BAT current during input. <a href="bench-power.html">Bench connections and limits</a></li>
-<li><strong>USB detached, BLE on battery</strong>. After the simulator checks pass, connect an accepted protected pack and pair a BLE host. Detach USB, confirm BLE receives input, then fill <code>ble_on_battery</code>. Reattach USB and verify that input returns to USB and positive charge current resumes. Use separate receiving endpoints or per-transport traces to identify the path. A text field shared by both transports cannot identify the source.</li>
-<li>For <code>center</code>, press the middle of the cap. For <code>left_edge</code> and <code>right_edge</code>, press the respective ends of Enter, left Shift and Space. Each stroke should assert only the expected key, then clear its usage or modifier bit on release. The two ends of Space report the same usage. Fn by itself changes a layer and emits no keyboard event.</li>
-<li>For <code>with_fn</code>, hold Fn, press and release the target key, then release Fn. For <code>release_fn_first</code>, hold Fn and press <strong>1</strong>. Release Fn before <strong>1</strong>. The trace must show F1 asserted and cleared with no <strong>1</strong> event. A subsequent tap of <strong>1</strong> must use the base layer. Test Bluetooth profile selection and clearing using the <a href="../05-firmware/installation.html#bluetooth-profiles-and-recovery">firmware recovery procedure</a>.</li>
-<li>Use a trace that shows presses, releases and modifier bits. An editor cannot verify a standalone modifier. Input methods, host shortcuts and typematic repeat can also change the displayed text. Mark missing, wrong, duplicate or stuck events as failures and save the test conditions. Repeat after case closure. Save separate copies of the record for open and closed tests.</li>
+<li><strong><code>usb_while_charging</code> column</strong>: With USB configured and positive battery/simulator charge current verified, test every row over USB HID.</li>
+<li><strong><code>ble_on_battery</code> column</strong>: Unplug USB, verify automatic handover to a paired BLE host on battery power, test every row, then plug USB back in and confirm immediate return to USB priority + charging. (Use a raw HID event monitor rather than a plain text box so standalone modifiers, key-up events, and transport source are unambiguous.)</li>
+<li><strong>Row action types</strong>:
+<ul>
+<li><code>center</code>: Normal center press and release.</li>
+<li><code>left_edge</code> / <code>right_edge</code>: Extreme outer ends of <code>Enter</code>, <code>Left Shift</code>, and <code>Space</code> (must actuate and release cleanly without sticking).</li>
+<li><code>with_fn</code>: Hold <code>Fn</code>, tap target key, release <code>Fn</code>.</li>
+<li><code>release_fn_first</code> (<code>Fn + 1 → F1</code>): Hold <code>Fn</code>, press and hold <code>1</code>, release <code>Fn</code> <strong>before</strong> releasing <code>1</code>—confirm <code>F1</code> (<code>0x07/0x3A</code>) asserts and clears cleanly without leaking <code>1</code>, and a subsequent tap of <code>1</code> emits base-layer <code>1</code>.</li>
+<li>Separately verify <code>Fn + Q..T</code> profile switching and <code>Fn + double-tap Backspace</code> (<code>≤400 ms</code>) single-slot bond clear (<a href="../05-firmware/installation.html#4-daily-usbble-switching-profiles--single-slot-bond-reset">Stage 2</a>).</li>
+</ul>
+</li>
 </ol>
-<p>Record a failed stage before continuing. Do not qualify the finished build until the relevant failures are corrected and retested.</p>
 </main></html>

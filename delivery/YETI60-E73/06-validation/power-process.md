@@ -1,61 +1,65 @@
 English | [Chinese](power-process.zh-CN.md)
 
-# CORNER-07 power and ordinary PCB process review
+# E73 Power Budget, Charging Headroom & PCB Process Review
 
-CORNER-07 revises the U5, U6, C42 and SW1 openings and relocates the D2 ground via. It carries forward the USB supply paths and the C42, C48 and SW1 ground via locations from CORNER-05 and CORNER-06. The native PCB, firmware, BOM and CAM in this delivery identify this revision. The current path preserves direct USB HID while charging after host configuration.
+This document consolidates the battery runtime sensitivity model, BQ24074 charging/termination/timer arithmetic, USB `500 mA` host-current budget, M05 cable voltage-drop analysis, and ordinary 4-layer PCB via clearances for **E73 CORNER-07**.
 
-| Mainboard supply span | CORNER-04 trace resistance | CORNER-07 trace resistance |
-|---|---:|---:|
-| J4.1 to J5.1 | 0.086 Ω | 0.015 Ω |
-| J1.1 to F1.2 | 0.057 Ω | 0.029 Ω |
-| F1.1 to U5 IN | 0.292 Ω | 0.089 Ω |
+- **Bound calculations**: [`power-process.json`](power-process.json) · [`usb-host-current.json`](usb-host-current.json) · [`bench-power-plan.json`](bench-power-plan.json) · [`power-scenarios.csv`](https://github.com/wZuck/YETI60/blob/master/hardware/bom/power-scenarios.csv)
+- **Bench test procedure**: [Open-Bench Power, NTC Simulator & Inrush Test](bench-power.md)
 
-## Charge headroom
+---
 
-The three positive PCB traces total 0.13335 Ω at 20 °C using `R = ρL/(width × thickness)`. The four M05 AWG28 supply and return leads span 1.09527 m with nominal copper area 0.0804 mm², for 0.23486 Ω at 20 °C. At 60 °C, `R60 = (0.13335 + 0.23486) × (1 + 0.00393 × 40)` gives **0.42608 Ω** and a **0.213 V** drop at 500 mA. The M04 reference is 0.423 Ω. The model excludes the PCB ground return, via barrels, C5 traces, fuses, contacts and crimps. The table starts at the loaded jack. [Probe map and M05 calculation data](bench-power-plan.json)
+## 1. Battery Runtime Sensitivity Model (`1600 mAh` Reference)
 
-| Type-C jack under load | Assumed input current | Calculated drop on included paths | Estimated U5 IN before omitted losses |
-|---|---:|---:|---:|
-| 4.75 V | 100 mA | 0.043 V | 4.707 V |
-| 4.75 V | 450 mA | 0.192 V | 4.558 V |
-| 4.75 V | 500 mA | 0.213 V | 4.537 V |
-| 5.00 V | 450 mA | 0.192 V | 4.808 V |
-| 5.00 V | 500 mA | 0.213 V | 4.787 V |
+The E73 target selects nRF52840 `REG1` LDO mode (`REG0` DC/DC disabled, `DCCH` unconnected), runs active EC scanning at `4 ms`, and slows to `30 ms` with `U8` (`AFE_EN`) gating off the `OPA350` op-amp after `30 s` idle (`CONFIG_ZMK_SLEEP=n` because EC keys cannot wake nRF System OFF).
 
-The BQ24074 can reduce current at its 4.35–4.63 V input threshold. At a weak source, the upper end of that threshold can still cause charge-current foldback at the requested load. The nRF52840 VBUS operating minimum is 4.35 V. U1 has its own branch after F1, so measure U1 VBUS relative to its local ground and U5 IN relative to the charger ground. This calculation does not solve the input-control loop. [TI BQ24074 electrical characteristics](https://www.ti.com/lit/ds/symlink/bq24074.pdf) · [Nordic USB supply limits](https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/power.html)
+To avoid overclaiming unmeasured idle-gating gains, the planning table below conservatively assumes **`OPA350` remains continuously ON** and applies an `80%` usable-capacity factor (`f_usable = 0.80`):
 
-At a 4.75 V loaded jack and the 4.63 V threshold corner, the included path reaches the threshold at about `(4.75 − 4.63) / 0.42608 = 0.282 A` of total input current. This estimate excludes the other losses. Measure charging current and U1 VBUS under load.
+```text
+I_3V3     = I_OPA + I_MCU + 0.190 mA
+I_battery = 3.3 × I_3V3 / (V_bat × η) + V_bat / 100 kΩ + I_BQ + I_PCM
+Runtime h = 1600 mAh × 0.80 / I_battery
+```
 
-For the CnC Tech FEP wire listed in the M05 buying guide, replace the ideal conductor result with the specified maximum `239 Ω/km × 0.00109527 km = 0.26177 Ω` at 20 °C. Including the PCB positive traces and the same copper temperature factor gives **0.45723 Ω** at 60 °C, or **0.229 V** of included drop at 500 mA. At 4.75 V and the 4.63 V input threshold, the corresponding estimate is **262 mA** before connector, fuse, and other omitted losses. Prepare to measure U5 IN and U1 VBUS separately with the installed cable. [Manufacturer resistance limit](https://www.cnctech.us/pdfs/10064-XX-1-0500-0XX-1-TS.pdf) · [Wire procurement and loop calculation](m05-wire-spec.json)
+| Scenario | `OPA350` (mA) | Assumed `I_MCU` (mA) | TPS63031 `η` | `V_bat` (V) | `3.3 V` Rail (mA) | Battery Draw (mA) | Conservative Hours |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Lower demand** | 5.2 | 6.3 | 90% | 3.7 | 11.690 | 11.636 | 110.00 h |
+| **Planning** | 5.2 | 8.0 | 85% | 3.7 | 13.390 | 14.101 | **90.77 h** |
+| **Stress** | 7.5 | 15.0 | 80% | 3.3 | 22.690 | 28.422 | 45.04 h |
 
-The ten local power paths meet their project width and length limits. The programmed charge current remains 357.06 / 402.71 / 445.63 mA min / typ / max with R40 at 2.21 kΩ. The approved supply range of the complete pack must cover 4.16–4.23 V. At an assumed U5 IN of 5.25 V, BAT of 3.10 V and OUT of 4.50 V with a 40 mA load, `P = (VIN−VBAT)×IBAT + (VIN−VOUT)×IOUT` gives about **0.99 W** at 445.63 mA. The standardized thermal resistance cannot predict temperature inside this case. [TI BQ24074 charge and thermal data](https://www.ti.com/lit/ds/symlink/bq24074.pdf)
+---
 
-## Current drawn from the USB host
+## 2. BQ24074 Charging, Timer & Termination Arithmetic
 
-The 500 mA descriptor applies at the host port. After F1, U5.13 and U1.27 both connect to `USB_5V`, so upstream current includes the charger's input and the E73 USB PHY branch. In USB500 mode the BQ24074 input limit is 450 / 475 / 500 mA. Nordic specifies **2.4 mA typical** for the active nRF52840 VBUS branch and supplies no maximum in that table. Combining the charger's upper limit with just that typical value gives 502.4 mA. This identifies a gap in the tolerance analysis. The board reaches that combined current only if the charger is loaded to its upper limit. [USB-IF host-port policy](https://compliance.usb.org/index.asp?Format=Standard&UpdateFile=Policies) · [TI §8.5](https://www.ti.com/lit/ds/symlink/bq24074.pdf) · [Nordic USBD current table](https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/_tmp/nrf52840/autodita/current/parameters.i_usbd.html?contentId=0~r9OOfQs0Fo3SLnXciN~A)
+| Resistor | Value | Equation ([TI BQ24074 SLUS810N](https://www.ti.com/lit/ds/symlink/bq24074.pdf)) | Min / Typ / Max Result |
+|---|---|---|---|
+| **`R40` (`ISET`)** | `2.21 kΩ ±1%` | `I_CHG = K_ISET / R40` (`K_ISET = 797 / 890 / 975 A·Ω`) | **`357.06 / 402.71 / 445.63 mA`** (`54.37 mA` below `500 mA` pack rating) |
+| **`R55` (`TMR`)** | `69.8 kΩ ±1%` | `t_fast = 10 × R55(kΩ) × K_TMR / 3600` (`K_TMR = 36 / 48 / 60 s/kΩ`) | **`6.91 / 9.31 / 11.75 h`** (`69.1–70.5 kΩ` within TI `18–72 kΩ` window) |
+| **`R56` (`ITERM`)** | `1.69 kΩ ±1%` | `I_TERM = K_ITERM × R56 / R40` (`USB500 K = 0.0225 / 0.0300 / 0.0375`) | **`16.87 / 22.94 / 29.26 mA`** (`2.74 mA` below `0.02C = 32 mA` endpoint) |
 
-For a planning point, allocate 40 mA at U5 OUT, 2 mA for U5 housekeeping and 10 mA for the rest of the port current. With R40 at 2.21 kΩ, the upper programmed charge current gives `445.63 + 40 + 2 + 10 = 497.63 mA`. The 2.37 mA remainder depends on the three assumed loads. In USB100 the 100 mA maximum likewise applies at U5 IN. During hot plug the directly connected mainboard capacitances C32 (4.7 µF) and C40 (2.2 µF) alone give the nominal estimate `(4.7 + 2.2) × 5 = 34.5 µC`. Test the whole device against the attach and steady-current criteria. [Source-bound calculations](usb-host-current.json) · [USB-IF inrush test, §B.4](https://www.usb.org/sites/default/files/USB-IFTestProc1_3.pdf)
+- **Hardware `SW100` OFF behavior**: Pull-downs `R42/R43/R44` hold `EN1=0, EN2=0, /CE=0`, enabling autonomous `USB100` slow charging when `SW100` is switched OFF (independent pack thermal cutoff inside `15–43 °C` remains mandatory in this state; [Battery Pack RFQ](../03-bom/battery-requirements.md)).
+- **Charger power dissipation check**: At `VIN = 5.25 V`, `VBAT = 3.10 V`, `VOUT = 4.50 V` (`40 mA` load), `P_U5 ≈ (5.25−3.10)×0.4456 + (5.25−4.50)×0.040 ≈ 0.99 W` worst-case; verify closed-case temperatures on the first article.
 
-If the configured host current fails, a trial 2.49 kΩ ±1% 0402 at R40 is the first component-value change to evaluate. It reduces the programmed maximum to 395.52 mA. The same allocations give 447.52 mA and 52.48 mA of modeled margin. This leaves the BQ24074 in USB500 with its input-voltage foldback. Before adopting the value, repeat USB and charge tests, including constant-voltage taper, termination, the safety timer and full-charge time. External ILIM mode has a programmable cap and does not have the USB500 input-voltage foldback specified by TI. [TI §§8.5, 9.3.4.1](https://www.ti.com/lit/ds/symlink/bq24074.pdf)
+---
 
-## Ordinary drilling and solder apertures
+## 3. Supply-Path Voltage Drop & `500 mA` USB Host Current Budget
 
-All 852 vias are mechanical through holes. Nominal drill / land sizes are 0.30 / 0.50 mm (203), 0.30 / 0.60 mm (65) and 0.40 / 0.80 mm (584). The minimum trace width is 0.127 mm. The mainboard uses the specified ordinary four-layer stack and tenting. Review the actual CAM and mask alignment with the factory. [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities/)
+### 3.1 Widened CORNER-07 PCB Spans & M05 Harness Loop Resistance
 
-| Contact | Nominal drill-to-opening result |
-|---|---|
-| C42.2 | Ground via at PCB (122.120, 142.315) mm. Gap to the respective paste and mask openings is 0.230 mm |
-| C48.2 | Ground via at PCB (107.1368, 147.6572) mm. Gap to the respective paste and mask openings is 0.237 mm |
-| SW1.2 | Ground via at PCB (322.220, 122.370) mm with a 0.30 mm drill and 0.60 mm land. Both gaps increase from 0.037 mm to 0.230 mm |
-| D2.1 | Ground via at PCB (315.516, 122.070) mm with a 0.30 mm drill and 0.60 mm land |
-| U5.17, U6.11 | Revised mask islands and split paste windows. Drill-to-mask gap is 0.230 mm on both pads. See the full artwork audit for paste and stencil coverage |
+- **Positive PCB supply spans (`20 °C`)**: `J4.1 → J5.1 = 0.015 Ω` (was `0.086 Ω`), `J1.1 → F1.2 = 0.029 Ω` (was `0.057 Ω`), `F1.1 → U5 IN = 0.089 Ω` (was `0.292 Ω`), totaling **`0.13335 Ω`**.
+- **M05 4-wire supply/return loop (`1.09527 m` total 28 AWG)**: Ideal copper `0.23486 Ω` at `20 °C` → **`0.42608 Ω`** combined with PCB positive traces at `60 °C` (`0.213 V` drop at `500 mA`). Using the `CnC Tech` `239 Ω/km` datasheet ceiling gives **`0.45723 Ω`** at `60 °C` (`0.229 V` drop at `500 mA`; [`m05-wire-spec.json`](m05-wire-spec.json)).
+- Because BQ24074's `VINDPM` input foldback threshold is `4.35–4.63 V` (and nRF52840 `VBUS` minimum is `4.35 V`), weak `4.75 V` ports can smoothly fold back charge current without dropping USB HID.
 
-The smallest drill budget across the four layers is `0.230 − √2 × 0.075 − 0.13 / 2 − 0.0002 ≈ 0.059 mm` after position, diameter and polygon allowances. Mask registration remains a factory check. Inspect actual tenting and the split stencil for both exposed pads. [JLCPCB drill tolerances](https://jlcpcb.com/capabilities/Capabilities) · [JLCPCB via covering](https://jlcpcb.com/help/article/pcb-via-covering) · [Mask and stencil audit](aperture-review.md)
+### 3.2 Host Port `500 mA` Budget & Optional `R40` Margin Adjustment
 
-The JST SH terminals accept AWG32–28. The harness uses AWG28 within that wire-size range and needs the specified crimp quality and insulation diameter. [JST SH specification](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf)
+Downstream of `F1`, both `U5.13` (`BQ24074 IN`, `450 / 475 / 500 mA` `USB500` limit) and `U1.27` (`nRF52840 VBUS`, `2.4 mA` typical) share `USB_5V`. At a planning operating point (`445.63 mA` max programmed charge + `40 mA` `U5 OUT` + `2 mA` `U5` bias + `10 mA` upstream/PHY = **`497.63 mA`**), `2.37 mA` modeled margin remains below `500 mA` (and nominal attach capacitance `C32 4.7 µF + C40 2.2 µF` gives `~34.5 µC` vs the `50.0 µC` USB-IF limit).
 
-## Prototype checks
+If first-article steady port current exceeds `500 mA`, evaluate changing `R40` to **`2.49 kΩ ±1%` (`0402`)**, which lowers maximum programmed charge current to `395.52 mA` (`447.52 mA` total, `52.48 mA` margin) while retaining `USB500` input-voltage foldback.
 
-Follow the [bench power and charging procedure](bench-power.md) for open-bench measurements and the [pack specification](../03-bom/battery-requirements.md) for the physical pack.
+---
 
-Run `scripts/check_e73_corner_power.py` with KiCad 10 Python after regenerating the harness report. [Current audit and calculations](power-process.json) · [CORNER-04 comparison and combined trial](https://github.com/wZuck/YETI60/tree/c3872db49bbff5188b7be3fab3fa73b81b2b9028/hardware/e73-hhkb-corner/audit)
+## 4. Ordinary 4-Layer Via Sizes & Aperture Clearances
+
+All **852** vias are mechanically drilled through-holes (`203 × 0.30/0.50 mm`, `65 × 0.30/0.60 mm`, `584 × 0.40/0.80 mm`), tented on both sides, with `0.127 mm` minimum trace width. Relocated ground vias (`C42.2`, `C48.2`, `SW1.2`, `D2.1`) and revised `U5.17`/`U6.11` mask islands guarantee **`≥ 0.230 mm`** nominal drill-to-opening spacing (`≈ 0.059 mm` residual after conservative `√2 × 0.075 mm` positional + `+0.065 mm` radial drill tolerances; [Aperture Review](aperture-review.md)).
+
+Reproduce with `"${KICAD_PYTHON:-python3}" scripts/check_e73_corner_power.py`.

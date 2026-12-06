@@ -1,19 +1,31 @@
 English | [Chinese](README.zh-CN.md)
 
-# YETI60 mechanical studies
+# YETI60 Mechanical CAD Overview
 
-`felk60_plate_hhkb.audited.dxf` is derived from fredlb/FELK60. Only three DXF dictionary owner handles were repaired; circles, polylines, arc bulges and layer geometry remain unchanged to the recorded 1e-9 mm comparison precision.
+This directory holds shared base CAD models, DXF switch plates, and JSON dimensional contracts derived from [fredlb/felk60](https://github.com/fredlb/felk60) (`325.700 × 125.200 × 31.190 mm` unscaled case exterior). `variants/raytac/mechanical` symlinks here so base geometry and contracts remain single-sourced across variants.
 
-The upstream FELK60 baseline specified a 1.2 mm stainless plate. Both current YETI60 options select the **1.6 mm NiZ / plate-stabilizer plate**, with 28 mounting sets and H26 unused. Use lower 2.0 mm and upper 1.2 mm gasket stock; supplier compression and actual mechanism fit remain pending. See the [E73 specification](../docs/build/key-mechanism.md) and [Raytac specification](../variants/raytac/docs/build/key-mechanism.md). Original top-case M3 pilots are approximately 2.529 mm; the derived resin case now uses specified cold-bonded insert seats.
+---
 
-The current [assembly report](../docs/audit/yeti60-assembly.json) evaluates the current PCB and source case/plate geometry using an explicit, provisional PCB-to-plate gap. Native STEP substrate thickness and declared finished copper/mask thickness are kept distinct. See the [comprehensive review](../docs/audit/yeti60-comprehensive-review.md) and [assembled renders](https://github.com/wZuck/YETI60/blob/55e544c34cd60b2066ff665839c5c3e544cc7021/renders/yeti60-assembly/README.md).
+## Active E73 CORNER-07 vs Raytac Mechanical Files
 
-No production-ready resin STL, chosen insert, resin shrinkage allowance, qualified switch/dome stack, final battery or complete rear USB cable/plug assembly is approved.
+Do **not** mix plates, bottom shells, or wire-length tables between variants:
 
-Run [`python3 scripts/run_audit.py`](https://github.com/wZuck/YETI60/blob/55e544c34cd60b2066ff665839c5c3e544cc7021/scripts/run_audit.py) to export current PCB metadata, verify plate geometry without modifying the DXF, check conditional assembly fit and validate render geometry. Detected PCB, plate, component-envelope or battery-candidate collisions fail validation. Dependencies are pinned in `requirements-audit.txt`.
+| Component | Active E73 CORNER-07 Selection | Raytac SH3 Selection (`variants/raytac/`) |
+|---|---|---|
+| **Top shell** | [`generated/yeti60-top.step`](generated/yeti60-top.step) (`delivery/YETI60-E73/02-mechanical/top.stl`) | [`generated/yeti60-top.step`](generated/yeti60-top.step) |
+| **Bottom shell & covers** | **M05 / relieved-trial bottom + `J2`/`J4` covers** in [`hardware/e73-hhkb-corner/mechanical/service-case-m05/`](../hardware/e73-hhkb-corner/mechanical/service-case-m05/bottom-m05-REVIEW.step) ([Ordering](../docs/purchasing/pcb-and-mechanical-ordering.md#m05-relieved-trial-stl-upload-list)) | Short-USB revised bottom in [`variants/raytac/hardware/usb-short-route/`](../variants/raytac/hardware/usb-short-route/MECHANICAL-FIT.md) (base input [`generated/yeti60-bottom.step`](generated/yeti60-bottom.step)) |
+| **304 stainless plate (`1.60 mm`)** | [`e73-fit/yeti60-e73-niz-m01.dxf`](e73-fit/yeti60-e73-niz-m01.dxf) (`28 × M2×0.4` tapped axes, `H26` omitted, `0.40 mm` outer inset) | [`felk60_plate_hhkb.plate-mount.dxf`](felk60_plate_hhkb.plate-mount.dxf) (`C04` revision in `variants/raytac/`) |
+| **Brass standoffs (`28` pcs)** | [`generated/yeti60-standoff-46.step`](generated/yeti60-standoff-46.step) (`4.50 ±0.03 mm` shoulder + `0.10 mm` polyimide disc = `4.60 mm` stack) | Same `YETI60-STANDOFF-46` specification |
+| **Gaskets (`4 × 33 × 3 mm` / side)** | **`2.0 mm`** lower stock + **`1.2 mm`** upper stock | **`2.0 mm`** lower stock + **`1.2 mm`** upper stock |
+| **Stack & process contracts** | [`assembly-spec.json`](assembly-spec.json) · [`pcb-fabrication-spec.json`](pcb-fabrication-spec.json) · [`yeti60-key-mechanism.e73.json`](yeti60-key-mechanism.e73.json) | [`assembly-spec.raytac.json`](assembly-spec.raytac.json) · [`yeti60-key-mechanism.json`](yeti60-key-mechanism.json) |
 
-The render pipeline preserves the original FELK60 case solids at their source size: the combined case bounding box in the original CAD frame is 325.700 × 125.200 × 31.190 mm. Tessellation uses 0.015 mm linear deflection and checks bounding deviations below 0.02 mm. The 7° presentation transform is rigid; it does not resize the case. See [render geometry verification](../docs/audit/yeti60-render-geometry.json).
+*(Note: `felk60_plate_hhkb.audited.dxf` preserves the upstream `1.2 mm` FELK60 HHKB reference geometry with repaired DXF dictionary handles for derivation audits.)*
 
-Default P2 [engineering sheets](../docs/engineering/assembly.md) and [single-cell selection/recess design](../docs/engineering/battery-study.md) agree. E73 selects [`e73-fit/yeti60-e73-bottom-m01.step`](e73-fit/yeti60-e73-bottom-m01.step), derived from `generated/yeti60-bottom.step`, and adds the SW100 floor relief. Both include the 85×43×4.8 mm, 1600 mAh pack recess; the old optional bottom is removed. Independent pack thermal protection, supplier-signed drawings and physical acceptance remain procurement/production conditions.
+---
 
-E73 uses the [M01 inset plate and floor repair](../docs/engineering/e73-mechanical-fit-candidate.md); Raytac uses its independently checked C04 plate and short-USB shell. Do not mix the two assembly selections. The shared original NiZ DXF and generated base shells remain derivation inputs.
+## Related E73 Guides
+
+- **CNC & SLA 3D-printing order settings**: [PCB, Stencil, CNC & 3DP Ordering](../docs/purchasing/pcb-and-mechanical-ordering.md)
+- **Shell bore finishing, inserts & 9-wire harness**: [Stage 3: M05 Shell Inspection, Inserts & 9-Wire Harness](../docs/installation/03-case-and-harness.md)
+- **Switch coupon, NiZ assembly & stabilizers**: [Stage 4: Plate Coupon, NiZ Switches, Stabilizers & Gasket Stack](../docs/installation/04-switches-and-plate.md)
+- **Service tools & 25 mm vertical deck lift**: [Stage 5: Case Closure & Safe Disassembly](../docs/installation/05-service-and-disassembly.md) · [Case Service Study](../docs/development/case-service-study.md)

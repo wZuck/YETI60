@@ -49,7 +49,7 @@ class E73StencilContract(unittest.TestCase):
             self.assertEqual(len(re.findall(r"D03\*", back)), 234)
 
     def test_reject_legacy_board_in_verifier(self):
-        legacy_board = ROOT / "hardware/ec60-nrf52840/EC60-nRF52840.kicad_pcb"
+        legacy_board = ROOT / "variants/raytac/hardware/ec60-nrf52840/EC60-nRF52840.kicad_pcb"
         with self.assertRaises(AssertionError):
             stencil.verify_board_with_sexpr(legacy_board)
 

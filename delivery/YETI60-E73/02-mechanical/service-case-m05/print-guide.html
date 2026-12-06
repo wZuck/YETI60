@@ -1,285 +1,104 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M05 access prototype for E73</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../../index.html">Back to delivery index</a></header><p>English | <a href="print-guide.zh-CN.html">Chinese</a></p>
-<h1 id="m05-access-prototype-for-e73">M05 access prototype for E73</h1>
-<p>M05 adds two removable covers to the CORNER-06 mechanical trial. It retains the M04 outer dimensions and the location of the footpads, upper shell, steel plate and C5 daughterboard. The original right rear foot recess is part of the J4 cover, so its footpad comes off with that cover. Use this M05 configuration for the CORNER-07 first article.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage 3: M05 Shell Inspection, Inserts &amp; 9-Wire Harness</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../../index.html">Back to delivery index</a></header><p>English | <a href="print-guide.zh-CN.html">Chinese</a></p>
+<h1 id="stage-3-m05-shell-inspection-inserts-9-wire-harness">Stage 3: M05 Shell Inspection, Inserts &amp; 9-Wire Harness</h1>
+<p>This guide covers inspecting your post-cured <strong>M05</strong> SLA enclosure parts, finishing blind bores, cold-bonding brass inserts, building the matched <strong>9-wire SH harness</strong>, and running an unpowered dry-fit with the inert battery gauge before installing live electronics.</p>
+<ul>
+<li><strong>Ordering &amp; SLA upload list</strong>: <a href="../../01-pcb/ordering-and-printing.html#m05-relieved-trial-stl-upload-list">PCB, Stencil &amp; 3DP Ordering</a></li>
+<li><strong>Detailed retainer &amp; film cutting guide</strong>: <a href="../../04-assembly/retainers.html">16 Rigid Retainers &amp; 17 Films</a></li>
+</ul>
 <p><img src="../../06-validation/m05-access-exploded.png" alt="M05 underside with the J2 and J4 covers removed" /></p>
-<h2 id="files-and-parts-for-one-prototype">Files and parts for one prototype</h2>
-<table>
-<thead>
-<tr>
-<th>Part</th>
-<th style="text-align:right">Quantity</th>
-<th>File or specification</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>FELK60-based top</td>
-<td style="text-align:right">1</td>
-<td><a href="../top.stl">Print STL</a> · <a href="../top.step">STEP</a></td>
-</tr>
-<tr>
-<td>M05 bottom</td>
-<td style="text-align:right">1</td>
-<td><a href="bottom-m05-REVIEW.stl">Print STL</a> · <a href="bottom-m05-REVIEW.step">STEP</a></td>
-</tr>
-<tr>
-<td>J2 cover</td>
-<td style="text-align:right">1</td>
-<td><a href="cover-J2-REVIEW.stl">Print STL</a> · <a href="cover-J2-REVIEW.step">STEP</a></td>
-</tr>
-<tr>
-<td>J4 cover</td>
-<td style="text-align:right">1</td>
-<td><a href="cover-J4-REVIEW.stl">Print STL</a> · <a href="cover-J4-REVIEW.step">STEP</a></td>
-</tr>
-<tr>
-<td>Inert battery fit gauge</td>
-<td style="text-align:right">1 for dry fitting</td>
-<td><a href="pack-gauge/M05-inert-pack-gauge.stl">Print STL</a> · <a href="pack-gauge/M05-inert-pack-gauge.step">STEP</a></td>
-</tr>
-<tr>
-<td>Cover screws</td>
-<td style="text-align:right">4</td>
-<td>M2 × 0.4, 4 mm under the head, low socket head with flat bearing face, head Ø ≤3.90 mm and height ≤1.50 mm. The SUNCO M2 low-head series gives a 3.8 × 1.3 mm nominal head. <a href="https://th.misumi-ec.com/en/vona2/detail/221005676582/?Tab=codeList">Manufacturer dimensions</a></td>
-</tr>
-<tr>
-<td>Cover inserts</td>
-<td style="text-align:right">4</td>
-<td>M2 × 0.4 knurled brass, Ø3.2 × 2.5 mm, same size as the C5 insert specification. Prepare four extra and use the cover bore depth in this guide.</td>
-</tr>
-<tr>
-<td>Adhesive and footpads</td>
-<td style="text-align:right">As required</td>
-<td>Use the case's cold-bond adhesive for the inserts. Use the four footpads from the keyboard materials list, one on the removable J4 cover.</td>
-</tr>
-<tr>
-<td>Parallel-jaw tool</td>
-<td style="text-align:right">1 per port</td>
-<td>The <a href="tool-guide.html">tool guide</a> contains the print, blade-cutting pattern and fitting instructions.</td>
-</tr>
-<tr>
-<td>Parking supports</td>
-<td style="text-align:right">1 per port</td>
-<td>The <a href="parking-guide.html">support guide</a> contains both carriers, shelves, fasteners and the parking sequence.</td>
-</tr>
-</tbody>
-</table>
-<p>Print one of each of the four shell parts at 100% in millimetres using tough engineering SLA resin. Choose either STEP or STL for each part. Both formats use the same case coordinates. Inspect the seating faces, foot recess and blind bores after the resin is fully post-cured. Keep supports off those faces.</p>
-<h2 id="m05-relieved-bottom-trial">M05 relieved-bottom trial</h2>
-<p>After the enlarged front guides pass the off-device coupon check, print the matching full bottom at <strong>100% in millimetres</strong> using the same SLA resin and finishing instructions. Its two widened seats and the front-loop relief match the floor coupon. The seats are <strong>7.40 × 3.50 mm</strong> and <strong>1.05 mm</strong> deeper than the local M05 floor. <a href="relieved-trial/bottom-m05-relieved-REVIEW.stl">Full trial bottom STL</a> · <a href="relieved-trial/bottom-m05-relieved-REVIEW.step">Editable STEP</a> · <a href="../../04-assembly/retainers.html">Guide coupon and finishing instructions</a></p>
-<ol>
-<li>Use one relieved bottom with the top and the J2/J4 covers in the table above. The STEP check confirms the cover pockets and the positions, diameters and depths of all 12 screw interfaces. After curing, measure the seats and verify the screw and cover fits on the sample.</li>
-<li>Use the four enlarged front guide pieces from the carrier. The two connected blank files supply the other 12 rigid guides after finishing. Cut their 13 film pieces from the M05 template. Keep each front seam film within the ends of its guide. Fit the glue faces to the measured shell before attaching the isolated harness. <a href="../../04-assembly/retainers.html#connected-blanks-for-the-12-retained-guides">Retained guide blanks and finishing</a></li>
-<li>Make the nine conductors from the matching free-length table. Use its equal target for the twisted data pair and add the actual terminals' stripping and termination allowances when cutting. Verify routing, cover access and a straight 25 mm open-case lift with the inert gauge before testing a powered assembly. <a href="relieved-trial/wire-lengths-relieved.csv">Matching free lengths</a> · <a href="../../06-validation/m05-relieved-bottom.json">Full-shell validation</a></li>
-</ol>
-<p>The trial requires physical fit and cable-motion checks. The M05 first-article materials and electrical acceptance steps apply to either bottom.</p>
-<h2 id="inert-battery-fit-gauge">Inert battery fit gauge</h2>
-<p>Print the gauge at 100% in millimetres using insulating plastic or resin. Mark it <strong>MECHANICAL TEST ONLY</strong> and keep all power disconnected. After curing or cooling, measure its body against the nominal <strong>85.00 × 43.00 × 4.80 mm</strong> finished-pack envelope. An undersized gauge cannot establish fit for a pack at the size limit. Leave the top grooves and lower seating face free of support residue. The STEP and STL share local gauge coordinates.</p>
-<p>Place the grooved face up and the slotted end toward case −X. Set the lower corner to case <strong>(228.5, −149.0, −9.40) mm</strong>. The modeled pocket floor is at <strong>Z = −9.60 mm</strong> at the three checked support points, so use measured insulating shims at those points, <strong>0.20 mm</strong> nominal. Verify the actual gauge position against the pocket and seated harness instead of relying on the nominal shim thickness alone. <a href="../../06-validation/m05-pack-gauge.json">Gauge geometry and placement report</a></p>
-<p>For the wired dry fit, make a dedicated dummy J2 lead with one spare SHR-03V-S housing, three SSH-003T-P0.2-H contacts and three matching AWG28 wires, each at most 0.65 mm outside diameter. Fix their ends in the three top grooves with cured nonconductive adhesive kept inside the grooves. In local coordinates the outlets are at <strong>X = 0, Z = 4.50 mm</strong> and <strong>Y = 16, 14, 12 mm</strong> for J2 pins 1, 2 and 3 respectively. Check the centers before the adhesive cures. Leave each wire free beyond the gauge face and use the <a href="harness/wire-lengths-m05.csv">M05 free lengths</a> from that face to the housing exit. The dummy lead serves only to check routing, parking and removal. Keep it isolated from any cell or live supply.</p>
-<h2 id="resin-printing-tolerance-and-receiving-inspection">Resin printing tolerance and receiving inspection</h2>
-<p>JLC3DP lists ordinary SLA dimensional tolerances of <strong>±0.20 mm through 100 mm</strong>, <strong>±0.30% above 100 mm</strong> and <strong>±0.30 mm for holes</strong>. Its size figures assume no deformation, warping or added finish. The 325.70 mm shell length corresponds to about <strong>±0.98 mm</strong> under that rule. The finished project still needs <strong>±0.15 mm per axis at functional surfaces</strong>. Treat the published figures as a quotation screen and agree with the supplier on the critical features to measure after post-cure. <a href="https://jlc3dp.com/help/article/3d-printing-design-guideline">JLC3DP §10</a> · <a href="../../06-validation/m05-print-fit.json">Four-part STEP readback</a></p>
-<p>On the quotation, specify four parts at 1:1 in millimetres. Request support placement clear of the mating ledges, USB opening, cover seating faces and screw/insert bores. Keep coating and heavy sanding off functional surfaces. Ask whether the shop can finish the insert bores after curing. If the plan uses undersize pilots, agree on the pilot dimensions and finishing sequence before the parts are made. The delivered STEP files show the finished nominal bores.</p>
-<table>
-<thead>
-<tr>
-<th>Check before bonding the inserts</th>
-<th>Drawing target and parts to use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Upper/lower registration and four M3 fasteners</td>
-<td>Hole pattern nominally <strong>300 × 90 mm</strong>, with <strong>Ø3.40 mm</strong> passages in the lower shell. Check both diagonals, seat the shells by hand, and hold the inserts in place for a dry alignment check with the actual screws. Upper insert bores finish to <strong>Ø4.80–4.90 mm</strong> and <strong>3.50 mm</strong> depth</td>
-</tr>
-<tr>
-<td>C5 board and incoming USB plug</td>
-<td>Confirm the <strong>14 × 12.5 mm</strong> pattern against the existing C5. With the board located at its seating height and unpowered, insert and withdraw the actual USB cable from outside. Check that the plug reaches full mating depth without rubbing or moving the board</td>
-</tr>
-<tr>
-<td>C5 and both cover insert bores</td>
-<td>Finish to <strong>Ø3.30–3.40 mm</strong> and <strong>2.90 mm</strong> depth from the local seating face. Check cured bore size before bonding. An undersized, correctly located bore can be finished with a depth stop. Set aside oversize or misplaced bores for supplier disposition</td>
-</tr>
-<tr>
-<td>J2 and J4 covers</td>
-<td>Hole center distances <strong>25.35 mm</strong> and <strong>17.00 mm</strong>, respectively. CAD clearance is <strong>0.35 mm per side</strong>, with a <strong>0.45 mm</strong> nominal screw-tip reserve. Check flush seating and straight withdrawal with the actual screws. When seated, the right rear foot belongs in the J4 recess and the case should rest on all four feet</td>
-</tr>
-</tbody>
-</table>
-<p>For a rigid M3 screw, the nominal radial clearance through the lower pilot is <code>(3.40 − 3.00) / 2 = 0.20 mm</code>. Taking ±0.15 mm on one part and ±0.05 mm on the opposing insert per axis yields a worst-case example of <code>√2 × (0.15 + 0.05) = 0.283 mm</code> center offset. Check the matched shell pair before committing to extra prints. Record the actual part dimensions, assembly alignment and cable used with the first-article record.</p>
-<h3 id="optional-finishing-of-a-binding-m3-screw-passage">Optional finishing of a binding M3 screw passage</h3>
-<p>If the cured shells register by hand and the screws bind at the lower passages or head recesses, have the four lower features finished in a fixture using the existing pilot axes. The original Ø5.80 mm recess gives a Ø5.60 mm head just <strong>0.10 mm</strong> radial clearance, so the evaluated finish enlarges both concentric diameters. Check that the original passage is at most Ø3.70 mm and that the original recess radius plus its center offset from the pilot is at most <strong>3.30 mm</strong>. Use the unpopulated lower shell for machining.</p>
+<hr />
+<h2 id="1-receiving-inspection-bore-finishing-cold-bonded-inserts">1. Receiving Inspection, Bore Finishing &amp; Cold-Bonded Inserts</h2>
+<p>Standard SLA tolerances (<code>±0.20 mm</code> below <code>100 mm</code>, <code>±0.30%</code> above <code>100 mm</code>, <code>±0.30 mm</code> on holes; <a href="https://jlc3dp.com/help/article/3d-printing-design-guideline">JLC3DP §10</a>) are looser than YETI60's <strong><code>±0.15 mm</code></strong> functional datum target (<a href="../../06-validation/m05-print-fit.json"><code>m05-print-fit.json</code></a>). Inspect all four fully post-cured shell pieces (<code>top</code>, <code>bottom-m05</code> or <code>bottom-m05-relieved</code>, <code>cover-J2</code>, <code>cover-J4</code>) before bonding hardware:</p>
 <table>
 <thead>
 <tr>
 <th>Feature</th>
-<th>Finished condition</th>
+<th>Inspection &amp; Bore-Finishing Target</th>
+<th>Hardware Installed</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Lower M3 passage</td>
-<td><strong>Ø3.90 ±0.05 mm</strong>, coaxial with the finished head recess</td>
+<td><strong>Shell registration &amp; 4× M3 closure</strong></td>
+<td>Nominal <code>300 × 90 mm</code> rectangle, <code>Ø3.40 mm</code> lower passages. Finish 4 upper blind bores to <strong><code>Ø4.85 ±0.05 mm × 3.50 mm</code> deep</strong></td>
+<td>Cold-bond <code>4 × M3×0.5</code> knurled brass inserts (<code>OD 4.6 × 3.0 mm</code>); close later with <code>4 × M3×5</code> screws + <code>0.30 mm</code> shims (<code>OD 5.5–5.8 mm</code>)</td>
 </tr>
 <tr>
-<td>Lower head recess</td>
-<td><strong>Ø6.80 ±0.05 mm</strong>, retaining the original nominal seat at Z = 2.59 mm. Keep cutter centering within ±0.05 mm per axis of the pilot and seat depth change within 0.05 mm</td>
+<td><strong>Optional binding M3 lower-passage relief</strong></td>
+<td>Only if cured shells mate cleanly by hand while <code>M3×5</code> screws bind in the lower passages (original passage <code>≤Ø3.70 mm</code>): fixture-ream coaxial passage to <strong><code>Ø3.90 ±0.05 mm</code></strong> and head counterbore to <strong><code>Ø6.80 ±0.05 mm</code></strong> (preserving <code>Z = 2.59 mm</code> seat depth)</td>
+<td>Leaves <code>≥0.50 mm</code> outer resin wall and <code>2.15 mm</code> seat thickness</td>
 </tr>
 <tr>
-<td>Screw and shim</td>
-<td>M3×5, head Ø ≤5.60 mm. A 0.30 mm flat shim with M3 clearance and OD <strong>5.50–5.80 mm</strong>, centered within <strong>0.10 mm</strong> of the screw. Check that the screw head and the shim seat flat</td>
+<td><strong>C5 daughterboard mount &amp; USB-C port</strong></td>
+<td>Verify <code>14 × 12.5 mm</code> hole rectangle and full external USB-C plug insertion without rubbing. Finish 4 blind bores to <strong><code>Ø3.35 ±0.05 mm × 2.90 mm</code> deep</strong></td>
+<td>Cold-bond <code>4 × M2×0.4</code> brass inserts (<code>OD 3.2 × 2.5 mm</code>); mount C5 with <code>4 × M2×4</code> screws + <code>0.30 mm</code> insulating washers</td>
+</tr>
+<tr>
+<td><strong><code>J2</code> &amp; <code>J4</code> access covers</strong></td>
+<td>Hole centers <code>25.35 mm</code> (<code>J2</code>) and <code>17.00 mm</code> (<code>J4</code>), <code>0.35 mm</code>/side perimeter gap. Finish 4 blind bores from local seating shelf to <strong><code>Ø3.35 ±0.05 mm × 2.90 mm</code> deep</strong></td>
+<td>Cold-bond <code>4 × M2×0.4</code> brass inserts (<code>OD 3.2 × 2.5 mm</code>) recessed <strong><code>0.30 mm</code></strong> below shelf; fasten with <code>4 ×</code> low-head <code>M2×4</code> screws (<code>head Ø ≤ 3.90, H ≤ 1.50 mm</code>). Stick the right-rear SKUF foot wholly inside the <code>J4</code> cover pocket leaving both screw heads exposed</td>
 </tr>
 </tbody>
 </table>
-<p>The worst dimensions and offsets in this screen leave <strong>0.071 mm</strong> radial shank clearance, <strong>0.021 mm</strong> clearance to the shim and <strong>0.321 mm</strong> minimum shim bearing width. The STEP check found a continuous <strong>0.50 mm</strong> outer material sleeve through the evaluated recess depth and <strong>2.15 mm</strong> minimum modeled seat thickness at all four locations. These measurements describe the drawing. Inspect the machined resin for cracking, confirm the actual thread engagement and repeat the screw and footpad fit before final assembly. <a href="../../06-validation/m05-print-fit.json">M3 closure calculation and sectional checks</a></p>
-<h2 id="build-the-matched-m05-harness">Build the matched M05 harness</h2>
-<p>Use the <a href="harness/wire-lengths-m05.csv">M05 free lengths</a> for all nine conductors. These are lengths along the insulation, from housing exit to housing exit or to the pack strain-relief face. Add the termination and stripping allowances for the actual contacts when cutting the wire. The trial uses stranded AWG28 copper with a maximum finished insulation diameter of 0.65 mm.</p>
-<h3 id="wire-and-contacts-to-buy">Wire and contacts to buy</h3>
-<p>The documented wire candidate is <strong>CnC Tech 10064-28-1-0500-0XX-1-TS</strong>, FEP-insulated tinned copper, 28 AWG, seven 0.12 mm strands, approximately 0.0792 mm² by nominal strand geometry, finished insulation OD <strong>0.60 ±0.05 mm</strong>, rated 30 V and 105 °C. Use the manufacturer drawing or verify equivalent wire from your stock. A listing marked only UL10064 or AWG28 can have a different insulation or strand diameter. <a href="https://www.cnctech.us/pdfs/10064-XX-1-0500-0XX-1-TS.pdf">CnC Tech datasheet and colours</a> · <a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6791/Change%20Notice%20Hook-up-Wire%203-2025.pdf">CnC Tech change notice</a></p>
-<table>
-<thead>
-<tr>
-<th>Colour</th>
-<th>CnC Tech part number</th>
-<th style="text-align:right">Combined free length installed</th>
-<th style="text-align:right">Purchase with allowance</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Red</td>
-<td><code>10064-28-1-0500-004-1-TS</code></td>
-<td style="text-align:right">541.14 mm</td>
-<td style="text-align:right">0.75 m</td>
-</tr>
-<tr>
-<td>Black</td>
-<td><code>10064-28-1-0500-001-1-TS</code></td>
-<td style="text-align:right">554.13 mm</td>
-<td style="text-align:right">0.75 m</td>
-</tr>
-<tr>
-<td>White, D−</td>
-<td><code>10064-28-1-0500-002-1-TS</code></td>
-<td style="text-align:right">285.19 mm</td>
-<td style="text-align:right">0.50 m</td>
-</tr>
-<tr>
-<td>Green, D+</td>
-<td><code>10064-28-1-0500-007-1-TS</code></td>
-<td style="text-align:right">285.19 mm</td>
-<td style="text-align:right">0.50 m</td>
-</tr>
-</tbody>
-</table>
-<p>These quantities cover the USB cable and power bridge. Prepare <strong>three SHR-04V-S housings, one SHR-02V-S housing and 12 SSH-003T-P0.2-H contacts</strong>. For hand assembly, 20 contacts gives eight spares for setup and mistakes. The complete protected pack includes its own red, black and yellow leads, SHR-03V-S housing and three contacts. <a href="https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf">JST SH tooling and dimensions</a> · <a href="../../03-bom/battery-requirements.html">Pack procurement</a></p>
-<p>Measure the received wire before cutting. JST's listed contact range is 0.032–0.081 mm² conductor area and 0.4–0.8 mm insulation OD. M05 sets its own 0.65 mm OD limit. The wire dimensions pass this paper screen. Confirm the actual crimp with a sample of each wire lot using the JST contact tooling or a harness shop that can qualify this combination. Inspect the conductor and insulation crimps, and check that each contact latches without side force. On a sample, measure from the cut conductor tip to the housing exit plane for each termination. The cut length equals the listed free length plus these two allowances. <a href="../../06-validation/m05-wire-spec.json">Source-bound wire calculations</a></p>
-<p>Twist the white and green wires together along the specified path. The FEP wire data does not give a finished-pair impedance. Use the <a href="../../06-validation/usb-signal.html">USB full-speed checks</a> before accepting it as the M05 data pair.</p>
+<blockquote>
+<p>[!CAUTION]
+<strong>Never heat-set inserts into thermoset SLA resin.</strong> Use resin-compatible two-part structural epoxy on an empty shell, keep adhesive completely out of internal threads and wire channels, and allow full cure before bringing electronics or the battery nearby.</p>
+</blockquote>
+<hr />
+<h2 id="2-inert-battery-fit-gauge">2. Inert Battery Fit Gauge</h2>
+<p>Before placing a live lithium pack in the pocket, verify mechanical and lead clearance with the printed insulating gauge (<a href="pack-gauge/M05-inert-pack-gauge.stl">STL</a> · <a href="pack-gauge/M05-inert-pack-gauge.step">STEP</a> · <a href="../../06-validation/m05-pack-gauge.json"><code>m05-pack-gauge.json</code></a>):</p>
+<ol>
+<li>Label the print <strong><code>MECHANICAL TEST ONLY</code></strong> and verify with calipers that it measures the full <strong><code>85.00 × 43.00 × 4.80 mm</code></strong> limit (an undersized print cannot validate maximum-envelope clearance).</li>
+<li>Crimp a dedicated dummy <code>J2</code> pigtail (<code>1 × SHR-03V-S</code> + <code>3 × SSH-003T-P0.2-H</code> + <code>3 ×</code> 28 AWG wires <code>OD ≤ 0.65 mm</code>) using the free lengths in Section 3, and bond the stripped ends inside the top grooves (<code>X = 0, Z = 4.50 mm</code>, <code>Y = 16 / 14 / 12 mm</code> for pins <code>1 / 2 / 3</code>).</li>
+<li>Seat the gauge grooved-face up, slotted end toward <code>−X</code>, at case <strong><code>(228.5, −149.0, −9.40) mm</code></strong> over <strong><code>0.20 mm</code></strong> nominal insulating shims above the <code>Z = −9.60 mm</code> pocket floor.</li>
+</ol>
+<hr />
+<h2 id="3-crimping-winding-the-matched-9-wire-harness">3. Crimping &amp; Winding the Matched 9-Wire Harness</h2>
+<p>Use 28 AWG stranded wire with <strong>measured insulation <code>OD ≤ 0.65 mm</code></strong> (candidate <code>CnC Tech 10064-28-1-0500-0XX-1-TS</code>, <code>OD 0.60 ±0.05 mm</code>; <a href="../../06-validation/m05-wire-spec.json"><code>m05-wire-spec.json</code></a>).</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Free Length vs Cut Length</strong>: CSV values below are <strong>exposed insulation lengths</strong> from housing exit plane to housing exit plane (or pack exit face). Measure your contact crimp insertion allowance on a test piece and <strong>add both end allowances</strong> before cutting wire! Match the CSV to your printed bottom:</p>
+<ul>
+<li><strong>M05 Relieved Trial Bottom + Enlarged Front Guides</strong>: <a href="relieved-trial/wire-lengths-relieved.csv"><code>wire-lengths-relieved.csv</code></a></li>
+<li><strong>Standard M05 Bottom + Standard Guides</strong>: <a href="harness/wire-lengths-m05.csv"><code>wire-lengths-m05.csv</code></a></li>
+</ul>
+</blockquote>
 <p><img src="../../06-validation/m05-harness-plan.png" alt="M05 installed cable paths and winding stations" /></p>
 <table>
 <thead>
 <tr>
-<th>Set</th>
-<th>Parts and placement</th>
+<th>Harness</th>
+<th>Endpoints &amp; Housings</th>
+<th>Pin Map</th>
+<th>Routing &amp; Twist Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>USB from J4 to C5</td>
-<td>Two SHR-04V-S housings and eight SSH-003T-P0.2-H contacts. Match pins 1–4 directly. The two data conductors use the same 285.189 mm free-length target.</td>
+<td><strong>USB (<code>4</code> wires)</strong></td>
+<td><code>J4</code> (<code>SHR-04V-S</code>) ↔ <code>C5</code> (<code>SHR-04V-S</code>), <code>8</code> contacts</td>
+<td><code>1→1</code> VBUS (Red), <code>2→2</code> <code>D−</code> (White), <code>3→3</code> <code>D+</code> (Green), <code>4→4</code> GND (Black)</td>
+<td>Twist White <code>D−</code> &amp; Green <code>D+</code> from <code>J4</code> toward <code>C5</code> across stations <strong>T1</strong> (<code>82.190 mm</code>, <code>3.060</code> turns), <strong>T2</strong> (<code>37.826 mm</code>, <code>0.613</code> turns), and <strong>T3</strong> (<code>22.500 mm</code>, <code>0.327</code> turns) (<a href="harness/seated-wires-REFERENCE.step">reference STEP</a>)</td>
 </tr>
 <tr>
-<td>PCB power bridge</td>
-<td>One SHR-02V-S at J5, one SHR-04V-S at J1 and four contacts. J5.1 goes to J1.1, J5.2 goes to J1.4. Leave the center two positions empty at J1. Route both wires above the USB cable at the crossover.</td>
+<td><strong>Power bridge (<code>2</code> wires)</strong></td>
+<td><code>J5</code> (<code>SHR-02V-S</code>) ↔ <code>J1</code> (<code>SHR-04V-S</code>), <code>4</code> contacts</td>
+<td><code>J5.1 → J1.1</code> VBUS (Red), <code>J5.2 → J1.4</code> GND (Black); <strong><code>J1.2</code>/<code>J1.3</code> empty</strong></td>
+<td>Passes <strong>above</strong> the USB bundle at the <code>X ≈ 193 mm</code> crossover</td>
 </tr>
 <tr>
-<td>Pack to J2</td>
-<td>One SHR-03V-S with three contacts on the PCB end. Pin order is PACK+, PACK−, NTC. Use the specified complete protected pack or an inert gauge during fitting.</td>
-</tr>
-<tr>
-<td>Battery retainers</td>
-<td>Two new prints, <a href="harness/BAT-R1-M05.stl">BAT-R1</a> and <a href="harness/BAT-R2-M05.stl">BAT-R2</a>. Locate their centers at case X 186 and 189 mm respectively, both at Y −106.60 mm. The <a href="harness/BAT-R1-M05.step">BAT-R1 placement STEP</a> and <a href="harness/BAT-R2-M05.step">BAT-R2 placement STEP</a> retain the original case datums.</td>
-</tr>
-<tr>
-<td>Other retainers and films</td>
-<td>Reuse the 14 remaining rigid files and 17 film blank shapes from the <a href="../../04-assembly/retainers.html">retainer set</a>. Place the two battery films on the new battery retainers. Use their <a href="harness/BAT-R1-film-M05.step">BAT-R1</a> and <a href="harness/BAT-R2-film-M05.step">BAT-R2</a> folded shapes as placement references.</td>
+<td><strong>Battery (<code>3</code> wires)</strong></td>
+<td><code>J2</code> (<code>SHR-03V-S</code>) ↔ Pack / Gauge, <code>3</code> contacts</td>
+<td><code>1</code> <code>PACK+</code> (Red), <code>2</code> <code>PACK−</code> (Black), <code>3</code> <code>NTC</code> (Yellow)</td>
+<td>Free lengths: <code>113.512 / 110.309 / 107.229 mm</code>; bow forms ahead of <code>BAT-R1</code>/<code>BAT-R2</code> (<code>X = 186, 189 mm, Y = −106.60 mm</code>)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="print-checklist-for-the-16-retainers">Print checklist for the 16 retainers</h3>
-<p>Use one of each individual STL from the <a href="../retention/M05-retainer-STLs-REVIEW.zip">M05 retainer ZIP</a>. Cut the 17 films using the templates. The small guides fall below the ordinary JLC3DP SLA single-part size floor. Confirm a process that meets the guide tolerances before printing. <a href="../../04-assembly/retainers.html">Retainer process requirements</a></p>
-<table>
-<thead>
-<tr>
-<th>Group</th>
-<th style="text-align:right">Quantity</th>
-<th>STL</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>USB rear guides</td>
-<td style="text-align:right">3</td>
-<td><a href="../retention/print/USB-R1.stl">USB-R1</a>, <a href="../retention/print/USB-R2.stl">USB-R2</a>, <a href="../retention/print/USB-R3.stl">USB-R3</a></td>
-</tr>
-<tr>
-<td>USB front guides</td>
-<td style="text-align:right">4</td>
-<td><a href="../retention/print/USB-F1-base.stl">USB-F1-base</a>, <a href="../retention/print/USB-F1-lid.stl">USB-F1-lid</a>, <a href="../retention/print/USB-F2-base.stl">USB-F2-base</a>, <a href="../retention/print/USB-F2-lid.stl">USB-F2-lid</a></td>
-</tr>
-<tr>
-<td>Power bridge guides</td>
-<td style="text-align:right">7</td>
-<td><a href="../retention/print/PWR-R1.stl">PWR-R1</a>, <a href="../retention/print/PWR-R2.stl">PWR-R2</a>, <a href="../retention/print/PWR-R3.stl">PWR-R3</a>, <a href="../retention/print/PWR-R4.stl">PWR-R4</a>, <a href="../retention/print/PWR-R5.stl">PWR-R5</a>, <a href="../retention/print/PWR-F-upper.stl">PWR-F-upper</a>, <a href="../retention/print/PWR-F-lower.stl">PWR-F-lower</a></td>
-</tr>
-<tr>
-<td>Battery guides</td>
-<td style="text-align:right">2</td>
-<td><a href="harness/BAT-R1-M05.stl">BAT-R1-M05</a>, <a href="harness/BAT-R2-M05.stl">BAT-R2-M05</a></td>
-</tr>
-</tbody>
-</table>
-<p>Print the two battery retainers at the same scale and finish as the other guides. Match their case surfaces and inspect the 0.10 mm nominal bonding gap. Leave the slots free of adhesive and retain the wires without clamping their axial movement.</p>
-<p>Follow the USB winding stations from <strong>J4 toward C5</strong>. The turns describe the CAD centerline geometry. The <a href="harness/seated-wires-REFERENCE.step">seated lead assembly STEP</a> shows the full wire paths for comparison with a fabricated harness.</p>
-<table>
-<thead>
-<tr>
-<th>Station</th>
-<th>Section</th>
-<th style="text-align:right">Centerline span</th>
-<th style="text-align:right">Turns</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>T1</td>
-<td>Rear straight at X 312.190 → 230.000 mm, Y −102.000 mm</td>
-<td style="text-align:right">82.190 mm</td>
-<td style="text-align:right">3.060</td>
-</tr>
-<tr>
-<td>T2</td>
-<td>Forward straight at X 193.000 mm, Y −126.674 → −164.500 mm</td>
-<td style="text-align:right">37.826 mm</td>
-<td style="text-align:right">0.613</td>
-</tr>
-<tr>
-<td>T3</td>
-<td>Return straight at X 214.313 mm, Y −164.500 → −142.000 mm</td>
-<td style="text-align:right">22.500 mm</td>
-<td style="text-align:right">0.327</td>
-</tr>
-</tbody>
-</table>
-<p>With the new routed lengths, the four current-carrying wires total 1.095 m. Using the <a href="../../06-validation/power-process.html">existing charging model</a>, the included hot-path resistance is 0.426 Ω at 60 °C, with about 1.55 mV extra drop at 500 mA relative to M04. The <a href="../../06-validation/m05-harness.json">M05 wire and fit report</a> retains the assumptions and excluded losses. It also records the seven checked connector poses at each PCB thickness with the actual M05 parts modeled in place.</p>
-<h2 id="fit-the-covers-before-installing-electronics">Fit the covers before installing electronics</h2>
+<hr />
+<h2 id="4-dry-fit-retainers-covers-harness-before-live-power">4. Dry-Fit Retainers, Covers &amp; Harness Before Live Power</h2>
 <ol>
-<li>Dry-fit each cover to its matching pocket and confirm that it comes off straight down. The nominal perimeter clearance is 0.35 mm per side and the exterior surfaces are flush in CAD. Keep the cover and the right rear foot recess flush when finishing the parts.</li>
-<li>Finish the four blind insert bores to <strong>Ø3.35 ±0.05 mm</strong>. Set the depth stop to <strong>2.90 mm from the seating shelf at the bore axis</strong>. Cold-bond the inserts with the outward face recessed <strong>0.30 mm</strong> at that axis. Bond and cure the empty shell before installing the battery or PCB.</li>
-<li>Confirm the screws clamp each cover and clear the blind bottom. CAD gives <strong>2.15 mm</strong> nominal thread overlap and <strong>0.45 mm</strong> at the screw tip. Inspect the actual head envelope and tip clearance. Check for cover flex, stripped resin, loose inserts and rocking with the feet fitted.</li>
-<li>Attach the right rear footpad wholly within the J4 cover recess. Keep both screw heads exposed. Remove the two covers to gain access to J2 and J4. Open-shell trials use an inert gauge in place of the battery and unpowered harnesses.</li>
-<li>Dry-fit the C5, temporary guides, mainboard and unpowered harness using the plan above. Verify continuity and J1’s two empty positions before any powered test. Confirm the battery bow forms before its two guides, the USB loop can move forward and the power bridge stays above it. The intended removal order is J2, J4, then a straight PCB and plate lift. Check actual release tool access and cable feed with the covers removed before fixing the guides in place.</li>
+<li>Trim and inspect all <strong>16 rigid retainers</strong> (<code>3 USB-R</code>, <code>4 USB-F</code> base/lid pieces, <code>7 PWR-*</code>, and <code>2 M05 BAT-R</code> at <a href="harness/BAT-R1-M05.step">BAT-R1-M05.step</a> / <a href="harness/BAT-R2-M05.step">BAT-R2-M05.step</a>) and cut the <strong>17 polyimide film pieces</strong> (<code>3M 5413</code>, measured <code>≤0.075 mm</code> thick, including <a href="harness/BAT-R1-film-M05.step">BAT-R1-film-M05.step</a> / <a href="harness/BAT-R2-film-M05.step">BAT-R2-film-M05.step</a>) per the <a href="../../04-assembly/retainers.html">Retainers &amp; Films Guide</a>.</li>
+<li>Temporarily position the 7 case-mounted guides in the lower shell and 6 PCB-mounted guides on the unpowered mainboard underside, seat the C5 board, inert battery gauge, and unpowered 9-wire harness, and check continuity/polarity with a multimeter.</li>
+<li>With <code>J2</code> and <code>J4</code> covers removed, verify the full extraction/parking/25 mm vertical deck-lift sequence (<a href="../../04-assembly/service-disassembly.html">Stage 5: Cover Service</a>) before permanently bonding any guide or connecting a real battery.</li>
 </ol>
-<p>The <a href="../../06-validation/service-case-m05.json">CAD report</a> checks envelope dimensions, the four new insert supports, the eight existing screw regions, full cover withdrawal and the open paths around J2 and J4. <a href="../../06-validation/case-service.html">Case service checks</a> document the paired wire routing trial. M05 is for mechanical fit testing. It still needs a qualified release tool, a complete wired service demonstration, load and repeated removal tests before production use.</p>
-<p>With the shell and covers open and the two plugs parked, the <a href="../../06-validation/m05-lift.json">continuous lift study</a> checks 25 mm of straight motion at all three PCB thicknesses. It maintains at least 0.15 mm clearance between the modeled moving power wires and checked stationary objects. It also checks the moving PCB and rigid envelopes against all seven stationary conductors. Actual plug removal, flexible wire feed and tool force require a sample.</p>
 </main></html>

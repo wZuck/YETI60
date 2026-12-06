@@ -1,19 +1,31 @@
-[英文](README.md) | 简体中文
+[English](README.md) | 简体中文
 
-# YETI60 机械检查
+# YETI60 机械 CAD 与结构规范总览
 
-`felk60_plate_hhkb.audited.dxf` 来自 fredlb/FELK60。只修复三处 DXF 字典所有者句柄；圆、折线、圆弧凸度和图层几何在记录的 1e-9 毫米比较精度内不变。
+本目录存放源自 [fredlb/felk60](https://github.com/fredlb/felk60)（保持原始外尺寸 `325.700 × 125.200 × 31.190 mm` 不缩放）的共享基础壳体 STEP、不锈钢定位板 DXF 及 JSON 结构公差契约。`variants/raytac/mechanical` 通过符号链接指向本目录以复用基础几何。
 
-FELK60 上游基线为 1.2 mm 不锈钢定位板。当前 YETI60 两方案均选择 **1.6 mm NiZ／钢板卫星轴定位板**，安装 28 套固定件、H26 不装。垫条原厚下侧 2.0 mm、上侧 1.2 mm；供方压缩性能及真实机构配合待确认。见 [E73 规格](../docs/build/key-mechanism.zh-CN.md)及 [Raytac 规格](../variants/raytac/docs/build/key-mechanism.zh-CN.md)。原上盖 M3 底孔约 2.529 毫米；当前派生设计改为冷粘嵌件座，见装配规范。
+---
 
-当前[装配报告](../docs/audit/yeti60-assembly.json)使用明确暂定的 PCB 至定位板间距，检查当前 PCB 与原始壳体、定位板几何。原生 STEP 基材厚度与声明的含铜、阻焊成品厚度分别记录。见[全面复查](../docs/audit/yeti60-comprehensive-review.zh-CN.md)和[装配渲染](https://github.com/wZuck/YETI60/blob/55e544c34cd60b2066ff665839c5c3e544cc7021/renders/yeti60-assembly/README.zh-CN.md)。
+## E73 CORNER-07 与 Raytac 机械文件对照表
 
-尚无获准生产的树脂 STL、选定嵌件、树脂收缩余量、合格轴体与胶碗堆叠、最终电池或完整后侧 USB 线缆及插头装配。
+请严格按所选方案使用配套文件，切勿跨方案混装：
 
-运行 [`python3 scripts/run_audit.py`](https://github.com/wZuck/YETI60/blob/55e544c34cd60b2066ff665839c5c3e544cc7021/scripts/run_audit.py) 导出当前 PCB 元数据、只读核对定位板几何、检查条件装配及渲染几何。发现 PCB、定位板、元件包络或电池候选包络碰撞时验证失败。依赖固定在 `requirements-audit.txt`。
+| 结构部件 | 当前 E73 CORNER-07 选用文件 | Raytac SH3 选用文件（`variants/raytac/`） |
+|---|---|---|
+| **上壳** | [`generated/yeti60-top.step`](generated/yeti60-top.step)（交付包 `02-mechanical/top.stl`） | [`generated/yeti60-top.step`](generated/yeti60-top.step) |
+| **底壳与检修盖** | **M05／让位试装底壳＋`J2`／`J4` 检修盖**，位于 [`hardware/e73-hhkb-corner/mechanical/service-case-m05/`](../hardware/e73-hhkb-corner/mechanical/service-case-m05/bottom-m05-REVIEW.step)（[打印下单](../docs/purchasing/pcb-and-mechanical-ordering.zh-CN.md#m05-让位版-stl-上传清单)） | 短 USB 修补底壳，位于 [`variants/raytac/hardware/usb-short-route/`](../variants/raytac/hardware/usb-short-route/MECHANICAL-FIT.zh-CN.md)（基础派生源 [`generated/yeti60-bottom.step`](generated/yeti60-bottom.step)） |
+| **304 不锈钢定位板 (`1.60 mm`)** | [`e73-fit/yeti60-e73-niz-m01.dxf`](e73-fit/yeti60-e73-niz-m01.dxf)（`28 × M2×0.4` 攻牙孔，`H26` 不开孔，外轮廓内收 `0.40 mm`） | [`felk60_plate_hhkb.plate-mount.dxf`](felk60_plate_hhkb.plate-mount.dxf)（`variants/raytac/` 内进阶为 `C04` 版） |
+| **黄铜转接支柱 (`28` 颗)** | [`generated/yeti60-standoff-46.step`](generated/yeti60-standoff-46.step)（肩长 `4.50 ±0.03 mm`＋`0.10 mm` 绝缘圆片 ＝ `4.60 mm` 堆叠间距） | 同一 `YETI60-STANDOFF-46` 规格 |
+| **上下垫条胶棉（每面 4 条 `33 × 3 mm`）** | 下侧 **`2.0 mm`** ＋ 上侧 **`1.2 mm`** | 下侧 **`2.0 mm`** ＋ 上侧 **`1.2 mm`** |
+| **堆叠与制板公差契约** | [`assembly-spec.json`](assembly-spec.json) · [`pcb-fabrication-spec.json`](pcb-fabrication-spec.json) · [`yeti60-key-mechanism.e73.json`](yeti60-key-mechanism.e73.json) | [`assembly-spec.raytac.json`](assembly-spec.raytac.json) · [`yeti60-key-mechanism.json`](yeti60-key-mechanism.json) |
 
-渲染保持 FELK60 原始壳体尺寸：原始 CAD 坐标系中，上下壳联合包围尺寸为 325.700 × 125.200 × 31.190 毫米。网格线性离散偏差为 0.015 毫米，包围坐标差值检查小于 0.02 毫米。7° 展示旋转为刚性变换，不改变外壳尺寸。见[渲染几何验证](../docs/audit/yeti60-render-geometry.json)。
+*(注：`felk60_plate_hhkb.audited.dxf` 仅修复三处上游 DXF 字典句柄，作为 `1.2 mm` 原始基准图供派生校验比对。)*
 
-默认 P2 [工程装配图](../docs/engineering/assembly.zh-CN.md)与[单电芯选型和凹槽设计](../docs/engineering/battery-study.zh-CN.md)已同步。基础 `generated/yeti60-bottom.step` 包含 85×43×4.8 mm、1600 mAh 电池包的凹槽；E73 正式装配使用下述 M01 派生底壳。独立温度保护、供应商签图和实物验收仍是采购／生产条件。
+---
 
-E73 正式使用 [M01 内收定位板与地板修补](../docs/engineering/e73-mechanical-fit-candidate.zh-CN.md)，Raytac 使用其独立检查的 C04 定位板及短 USB 底壳；不要混用装配选项。共享的原 NiZ DXF 和 generated 基础壳体继续作为派生输入，E73 正式底壳为 [M01 STEP](e73-fit/yeti60-e73-bottom-m01.step)。
+## E73 机械实操与工程审查入口
+
+- **CNC 与 SLA 3D 打印下单参数**：[PCB、钢网、CNC 与 3D 打印下单指南](../docs/purchasing/pcb-and-mechanical-ordering.zh-CN.md)
+- **壳体修孔、冷粘嵌件与 9 芯线束**：[第 3 步：M05 外壳修孔、嵌件与 9 芯线束制作](../docs/installation/03-case-and-harness.zh-CN.md)
+- **试片检验、NiZ 轴体与钢板卫星轴组装**：[第 4 步：定位板试片、NiZ 轴体、卫星轴与垫片组装](../docs/installation/04-switches-and-plate.zh-CN.md)
+- **底部检修工具与 25 mm 垂直抬升证明**：[第 5 步：整机合壳与安全拆机](../docs/installation/05-service-and-disassembly.zh-CN.md) · [关壳拆装研究](../docs/development/case-service-study.zh-CN.md)

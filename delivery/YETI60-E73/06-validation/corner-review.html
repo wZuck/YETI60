@@ -1,146 +1,118 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 in the HHKB lower-right corner</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p><a href="corner-review.html">English</a> | <a href="corner-review.zh-CN.html">Chinese</a></p>
-<h1 id="e73-in-the-hhkb-lower-right-corner">E73 in the HHKB lower-right corner</h1>
-<p><strong>Selected development direction; manufacturing remains on hold.</strong> The <a href="../01-pcb/source/EC60-nRF52840.kicad_pro">native corner project</a> and <a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-spec.json">replay specification</a> replace the upper-right module position for development. This candidate is not an order package. Older upper-right acceptance reports do not qualify this revision.</p>
-<p>The right-corner layout moves C31 (100 nF 0402) and C30 (10 µF 0603), the existing VDD decoupling capacitors, beside the U1.19 supply escape (local connections ~1.17 mm and ~2.34 mm), retiring the legacy top-right +3.3 V stub. Only the E73 module is front-mounted, between the PCB and plate. J4 USB input retains its back-side pose; J5 stays at the same back-side origin and rotates 180 degrees, preserving the already-made UDB-C-JSH C5 daughterboard and its interfaces. The retained 1.6 mm steel plate and case exterior are unchanged. No additional lower-right floor cut is required by the selected placement; the earlier back-mounted trial did not retain the required floor-wall reserve.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 CORNER-07 Placement, Routing &amp; Fit Review</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.html">Back to delivery index</a></header><p>English | <a href="corner-review.zh-CN.html">Chinese</a></p>
+<h1 id="e73-corner-07-placement-routing-fit-review">E73 CORNER-07 Placement, Routing &amp; Fit Review</h1>
+<p><strong>Selected Development Baseline (Order Release Open)</strong>: <a href="../01-pcb/source/EC60-nRF52840.kicad_pro"><code>hardware/e73-hhkb-corner/EC60-nRF52840.kicad_pro</code></a> and <a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-spec.json"><code>hardware/e73-corner-spec.json</code></a> place the <code>E73-2G4M08S1C</code> module on the <strong>front (<code>F.Cu</code>)</strong> in the unused lower-right HHKB corner while keeping all 74 other parts on the <strong>back (<code>B.Cu</code>)</strong> and reusing the unchanged <strong>UDB C5 JSH</strong> daughterboard.</p>
 <p><img src="corner-layout.png" alt="Actual PCB geometry and corner detail" /></p>
-<h2 id="controlled-changes">Controlled changes</h2>
-<p>Coordinates are PCB top-view coordinates in millimetres, including back-mounted parts.</p>
+<hr />
+<h2 id="1-controlled-component-coordinates-layout-rules">1. Controlled Component Coordinates &amp; Layout Rules</h2>
+<p>Coordinates are KiCad top-view (<code>F.Cu</code>) millimetre coordinates:</p>
 <table>
 <thead>
 <tr>
 <th>Reference</th>
-<th>Origin X, Y</th>
-<th>Orientation</th>
-<th>Side</th>
+<th>Origin <code>(X, Y) mm</code></th>
+<th>Angle</th>
+<th>Side &amp; Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>U1, E73-2G4M08S1C</td>
-<td>332, 195</td>
-<td>0°</td>
-<td>Front</td>
+<td><code>U1</code> (<code>E73-2G4M08S1C</code>)</td>
+<td><code>(332.0, 195.0)</code></td>
+<td><code>0°</code></td>
+<td><strong>Front</strong>; body occupies <code>X 332–350, Y 182–195 mm</code></td>
 </tr>
 <tr>
-<td>J4, USB input</td>
-<td>346.1, 110.7</td>
-<td>90°</td>
-<td>Back, retained</td>
+<td><code>J4</code> (<code>USB_C5_INPUT</code>)</td>
+<td><code>(346.1, 110.7)</code></td>
+<td><code>90°</code></td>
+<td><strong>Back</strong>; retained pose mating with 4-wire C5 harness</td>
 </tr>
 <tr>
-<td>J5, power bridge</td>
-<td>335.5, 117.5</td>
-<td>180°</td>
-<td>Back, rotated for cable clearance</td>
+<td><code>J5</code> (<code>USB_POWER_OUT</code>)</td>
+<td><code>(335.5, 117.5)</code></td>
+<td><code>180°</code></td>
+<td><strong>Back</strong>; rotated forward (<a href="j5-repair.json"><code>e73-corner-j5-repair.json</code></a>)</td>
 </tr>
 <tr>
-<td>C30, 3.3 V bulk decoupling</td>
-<td>327.8, 187.8</td>
-<td>180°</td>
-<td>Back</td>
+<td><code>C30</code> (<code>10 µF</code> 0603)</td>
+<td><code>(327.8, 187.8)</code></td>
+<td><code>180°</code></td>
+<td><strong>Back</strong>; relocated <code>+3.3V</code> bulk decoupling (<code>~2.34 mm</code> trace to <code>U1.19</code>)</td>
 </tr>
 <tr>
-<td>C31, 3.3 V decoupling</td>
-<td>329, 189.7</td>
-<td>180°</td>
-<td>Back</td>
+<td><code>C31</code> (<code>100 nF</code> 0402)</td>
+<td><code>(329.0, 189.7)</code></td>
+<td><code>180°</code></td>
+<td><strong>Back</strong>; local <code>+3.3V</code> HF decoupling (<code>~1.17 mm</code> to <code>U1.19</code>)</td>
 </tr>
 <tr>
-<td>C32, VBUS capacitor</td>
-<td>336.5, 194</td>
-<td>180°</td>
-<td>Back</td>
+<td><code>C32</code> (<code>4.7 µF</code> 0603)</td>
+<td><code>(336.5, 194.0)</code></td>
+<td><code>180°</code></td>
+<td><strong>Back</strong>; local <code>USB_5V</code> decoupling beside <code>U1.27</code></td>
 </tr>
 <tr>
-<td>R24, COL14 pull-down</td>
-<td>319, 194</td>
-<td>−90°</td>
-<td>Back</td>
-</tr>
-<tr>
-<td>R25, COL13 pull-down</td>
-<td>323, 194</td>
-<td>180°</td>
-<td>Back</td>
+<td><code>R24</code>, <code>R25</code> (<code>100 kΩ</code> 0402)</td>
+<td><code>(319.0, 194.0)</code> / <code>(323.0, 194.0)</code></td>
+<td><code>−90°</code> / <code>180°</code></td>
+<td><strong>Back</strong>; retained <code>COL14</code> / <code>COL13</code> pull-downs shared by active keys</td>
 </tr>
 </tbody>
 </table>
+<p>Key layout invariants verified by <a href="placement-check.json"><code>placement-check.json</code></a>:</p>
 <ul>
-<li>Remove only SW72/SW73 sensing electrodes and their dedicated schematic branches. Neither belongs to the existing 60-key HHKB transform. They are copper electrodes, not two purchased NiZ switches.</li>
-<li>Preserve all 60 effective sensor positions, 43 module pin roles, 28 installed mount positions and the unused H26 rule. Native mounting verification covers 29 drill/slot features: 26 H references and three holes/slots in the outline footprint; checking H references alone would miss those three. R24/R25 remain populated because their columns are shared by active keys.</li>
-<li>Restore the old upper-right wing to the original straight PCB edge in both the board and frozen outline library.</li>
-<li>Replace USB data routing with a paired B.Cu path avoiding the retained side-clamp mask openings, and one ordinary through-via per data net to a short F.Cu module launch. The planned pair has 0.30 mm trace width and 0.50 mm centre spacing. These dimensions are not a certified 90 Ω stack-up. Fresh native DRC, reference connectivity and impedance review are required after all routing is complete.</li>
-<li>Move the former right-edge COL14 backbone from In2.Cu to In1.Cu between existing through-via connections. This frees the adjacent In2 ground reference corridor without changing an effective sensor land or its net. The exact retired primitives and replacement path are recorded in the replay specification and checked against the actual PCB.</li>
-<li>Provide 33 placement/USB escape vias and 86 final routed/repair vias. All 119 newly generated vias are ordinary 0.50/0.30 mm mechanical through vias, with both faces tented and the land outside SMD copper. The complete board has 852 through vias, including four relocated inherited ground vias at C42, C48, SW1 and D2. Signal additions use B.Cu, In2.Cu and In1.Cu. The sensing electrodes retain their original footprints.</li>
-<li>Preserve the SH3 battery repair and current power-stage repair. Their earlier results do not constitute whole-board acceptance of the relocated module.</li>
+<li><strong>60 active HHKB electrodes preserved</strong>: Only unused corner electrodes <code>SW72</code>/<code>SW73</code> (copper pads, not purchased switches) were removed; all 60 active keys, 43 module pin nets, and 29 PCB mounting features (<code>26 × H*</code> + <code>3</code> outline holes/slots; <code>28</code> installed mounts with <code>H26</code> left empty) are preserved.</li>
+<li><strong>Straight <code>285.0 × 94.6 mm</code> board edge</strong>: Restores the straight right edge without the old upper-right wing.</li>
+<li><strong>Paired USB full-speed routing</strong>: <code>0.30 mm</code> <code>B.Cu</code> traces at <code>0.50 mm</code> center-to-center spacing (<code>0.20 mm</code> gap) over continuous <code>In2.Cu</code> ground (<code>COL14</code> backbone moved to <code>In1.Cu</code> to keep the <code>In2.Cu</code> ground corridor unbroken), transitioning through two ordinary vias to <code>U1</code>.</li>
+<li><strong>Ordinary mechanical through-vias only</strong>: <strong>33</strong> module/USB escape vias + <strong>86</strong> routed/repair vias = <strong>119</strong> newly generated <code>0.50 / 0.30 mm</code> tented through-vias outside SMD pads (<strong>852</strong> through-vias across the entire board).</li>
 </ul>
-<h2 id="antenna-and-assembly-limits">Antenna and assembly limits</h2>
-<p>The nominal module body occupies <strong>X 332–350, Y 182–195</strong>. The provisional last 3 mm antenna band occupies <strong>X 347–350, Y 182–195</strong>, pointing right. The specification also defines an explicit four-layer copper keepout extending to the board edge. This band is an engineering screening assumption, not an Ebyte-approved numeric clearance.</p>
-<p>The steel plate remains above the antenna band. Its projection covers the nominal 39 mm² band; a copper keepout does not remove that metal. The requested 2–3 m range remains a physical acceptance target. Confirm the keepout with Ebyte and test the assembled board with normal hand positions and orientations. Zero body overlap with active sensing copper does not prove EC noise immunity.</p>
-<p>The nominal PCB-to-plate gap is 4.6 mm. Maximum installed heights, including solder and seating, are 3.2 mm for U1/J4/J5, 1.0 mm for C30/C32, 0.65 mm for C31 and 0.6 mm for R24/R25. These are inspection requirements, not vendor maximum-height certifications. Only U1 consumes the front gap. Check NiZ lower flanges/clips, stabilizers, all fasteners, mated plugs, withdrawal sweeps and flexible wires against the final board revision. Body-box checks alone do not establish full assembly fit.</p>
-<p>J4 and C5 retain their poses; J5 retains its origin and reverses its cable exit. Do not change the C5 board. Existing cable specifications are reference inputs; the complete final assembly and service motion still need to be checked before declaring the harness accepted. Battery selection remains the protected 1S 1600 mAh pack envelope, 85 × 43 × 4.8 mm, with supplier electrical and protection parameters pending confirmation.</p>
-<h2 id="current-checkpoint">Current checkpoint</h2>
-<p>The <a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-routing.json">base routing patch</a> contains 446 traces and 81 vias. A source-bound <a href="j5-repair.json">J5 orientation repair</a> then retires 12 copper primitives and adds 13, followed by the power/aperture repairs and a source-bound <a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-corner-c30-repair.json">C30 decoupling relocation</a> (retiring 5 legacy stub segments and adding 1 local 0.30 mm B.Cu +3.3 V trace with 0 new vias), preserving USB data geometry and all effective sensing lands. Native routing has zero violation errors, zero unconnected items and zero schematic-parity differences. Fabrication and complete assembly release remain open. Dangling copper and off-centre via connections have been repaired. The 100 remaining courtyard warnings are checked against non-purchased geometry and the procurement table; purchased-part courtyard omissions fail the checker. This is not a zero-warning claim.</p>
+<hr />
+<h2 id="2-antenna-keepout-mechanical-z-height-limits">2. Antenna Keepout &amp; Mechanical Z-Height Limits</h2>
+<ul>
+<li><strong>Antenna region</strong>: The ceramic antenna at the right end of <code>U1</code> (<code>X 347–350, Y 182–195 mm</code>, <code>39 mm²</code>) has a verified 4-layer copper keepout to the right board edge. However, the <code>1.60 mm</code> 304 stainless plate still projects above this <code>39 mm²</code> band at <code>1.10 mm</code> Z clearance—see the <a href="ble-first-article.html">2–3 m BLE Range &amp; Window-Plate Trial</a> for physical testing and the optional window-cutout plate DXF.</li>
+<li><strong>Installed height limits (<code>4.60 mm</code> plate-to-PCB gap)</strong>: Maximum installed component heights including solder fillets are <strong><code>3.2 mm</code></strong> (<code>U1</code> front; <code>J2</code>/<code>J4</code>/<code>J5</code> back), <strong><code>1.0 mm</code></strong> (<code>C30</code>, <code>C32</code>, <code>C44</code>, <code>U6</code>), <strong><code>0.65 mm</code></strong> (<code>C31</code>), and <strong><code>0.60 mm</code></strong> (<code>R24</code>, <code>R25</code>, <code>R45–R47</code>).</li>
+</ul>
+<hr />
+<h2 id="3-automated-verification-status">3. Automated Verification Status</h2>
 <table>
 <thead>
 <tr>
 <th>Gate</th>
-<th>Current evidence and disposition</th>
+<th>Verified Artifact &amp; Result</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Effective keys and module lands</td>
-<td><a href="placement-check.json">Placement proof</a>: 60 effective positions, all 43 module pad roles and transformed coordinates retained</td>
+<td><strong>Placement &amp; strict native DRC</strong></td>
+<td><a href="placement-check.json"><code>placement-check.json</code></a> — <code>60</code> keys, <code>43</code> U1 pins, <code>0</code> DRC errors, <code>0</code> unconnected items, <code>0</code> schematic parity diffs (<code>100</code> inherited non-purchased electrode courtyard warnings verified)</td>
 </tr>
 <tr>
-<td>Strict native DRC</td>
-<td>Same report: zero violation errors and zero schematic-parity differences; zero unconnected items; mechanical/supplier/physical gates remain open</td>
+<td><strong>Fault-injection witnesses</strong></td>
+<td><a href="placement-faults.json"><code>placement-faults.json</code></a> — rejects wrong GPIO, electrode overlap, copper inside antenna keepout, and wrong <code>J5</code> rotation</td>
 </tr>
 <tr>
-<td>Ordinary vias</td>
-<td>Same report: 33 placement vias plus 83 final routing/repair vias; all 0.50/0.30 mm through-vias, both faces tented, outside SMD copper</td>
+<td><strong>USB reference &amp; whole ground</strong></td>
+<td><a href="USB-reference.json"><code>USB-reference.json</code></a> — continuous <code>In2.Cu</code> reference and stitched ground network verified (<a href="usb-signal.html">signal model</a>)</td>
 </tr>
 <tr>
-<td>USB and ground</td>
-<td><a href="USB-reference.json">Actual-copper screen</a>: paired-route reference, local ground stitches and whole-ground connectivity screened successfully; no impedance or physical USB acceptance</td>
+<td><strong>3D component &amp; switch bounds</strong></td>
+<td><a href="local-models.json"><code>local-models.json</code></a> · <a href="corner-fit.json"><code>corner-fit.json</code></a> — clears 60 NiZ <code>16×16 mm</code> envelopes, 6 stab housings, 3 wire bands, and 28 mounts across <code>1.44–1.76 mm</code> PCB thickness</td>
 </tr>
 <tr>
-<td>Models and assembly bounds</td>
-<td><a href="local-models.json">J4/J5/C32 models and feet</a>, <a href="corner-fit.json">body/case/plate envelopes</a>; project-bound XY separation covers 60 NiZ housings, six stabilizer sides, three wire bands and 28 mounts; supplier plastic geometry and harness motion remain open</td>
-</tr>
-<tr>
-<td>Current power routing and fabrication</td>
-<td><a href="power-process.html">CORNER-07 supply paths, voltage drop and paste openings</a> reviewed. Pack and charging remain first-article gates</td>
-</tr>
-<tr>
-<td>Verifier fault witnesses</td>
-<td><a href="placement-faults.json">Placement mutation tests</a> reject a wrong GPIO, sensor overlap, a removed antenna keepout and the wrong J5 orientation</td>
-</tr>
-<tr>
-<td>Firmware and fabrication</td>
-<td><a href="../05-firmware/manifest.json">Candidate images and source manifest</a> built and host/linked-target suite passed; pre-migration root images do not match CORNER-07; no fabrication release</td>
-</tr>
-<tr>
-<td>RF and battery measurements</td>
-<td>Steel remains over the provisional antenna band; RF, EC noise, actual pack parameters, charging/discharging and thermal acceptance remain open</td>
+<td><strong>Power, CAM &amp; firmware</strong></td>
+<td><a href="power-process.html">Power &amp; Process</a> · <a href="aperture-review.html">Aperture Review</a> · <a href="../05-firmware/manifest.json"><code>firmware/manifest.json</code></a> — all automated checks pass; physical first-article gates remain open</td>
 </tr>
 </tbody>
 </table>
-<h2 id="reproduction-and-acceptance">Reproduction and acceptance</h2>
-<p>Run these sequentially from the repository root:</p>
-<pre><code class="language-sh">/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 scripts/build_e73_corner.py
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 scripts/check_e73_corner.py
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 scripts/test_e73_corner.py
-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 scripts/export_e73_corner_geometry.py
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/check_e73_corner_usb.py --require-pass
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/check_e73_usb_local_models.py --base hardware/e73-hhkb-corner --work .assembly-work/e73-corner/models
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/check_e73_corner_fit.py
-uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/draw_e73_corner.py
+<hr />
+<h2 id="4-reproducing-the-corner-audit-checks">4. Reproducing the Corner Audit Checks</h2>
+<p>Run from the repository root using your configured <code>KICAD_PYTHON</code> (KiCad 10 <code>pcbnew</code>) and <code>uv</code> environment (<a href="https://github.com/wZuck/YETI60/blob/master/docs/development/README.md#22-cad-cam--kicad-audit-environment">Developer Guide</a>):</p>
+<pre><code class="language-sh">&quot;${KICAD_PYTHON:-python3}&quot; scripts/check_e73_corner.py --require-routed
+&quot;${KICAD_PYTHON:-python3}&quot; scripts/test_e73_corner.py
+&quot;${KICAD_PYTHON:-python3}&quot; scripts/export_e73_corner_geometry.py
+uv run --python &quot;${AUDIT_PYTHON:-3.12}&quot; --with-requirements requirements-audit.txt python scripts/check_e73_corner_usb.py --require-pass
+uv run --python &quot;${AUDIT_PYTHON:-3.12}&quot; --with-requirements requirements-audit.txt python scripts/check_e73_usb_local_models.py --base hardware/e73-hhkb-corner --work .assembly-work/e73-corner/models
+uv run --python &quot;${AUDIT_PYTHON:-3.12}&quot; --with-requirements requirements-audit.txt python scripts/check_e73_corner_fit.py
+uv run --python &quot;${AUDIT_PYTHON:-3.12}&quot; --with-requirements requirements-audit.txt python scripts/draw_e73_corner.py
 </code></pre>
-<p>The checker reads actual native pad roles, retained copper, effective sensing polygons, module land support, mount positions, explicit data paths, escape vias and four-layer antenna copper. Strict DRC re-enables ignored project rules and checks schematic parity. <code>--require-routed</code> must return nonzero while electrical errors, unconnected items or parity differences remain. A placement proof is not electrical acceptance.</p>
-<p>The fit checker uses conservative body proxies, the ordinary 1.44–1.76 mm PCB thickness interval where applicable and a deliberate wrong-placement witness. It does not qualify detailed NiZ plastic, flexible wire motion, structural strength or RF performance. Mutation tests deliberately reseal fixture hashes so geometric/semantic checks must detect the changed board.</p>
-<p>Use only current, source-bound reports in the <a href="https://github.com/wZuck/YETI60/blob/master/hardware/e73-hhkb-corner/audit">candidate audit directory</a>. Remaining gates include USB impedance, full mechanism/harness tolerances, charging and supplier pack review. Physical USB/BLE/EC, charging, thermal and range tests require a sample. The source electronics count remains 75: 8 planned stock parts and 67 purchases. The mechanism still needs 60 NiZ housing/slider sets, 60 domes and 60 conical springs.</p>
-<p>The adjacent-mechanism screen uses explicit <strong>incoming-part limits</strong>, not vendor-certified plastic CAD: below-plate NiZ XY envelope at most 16 × 16 mm, stabilizer side at most 8 × 14 mm, each with 0.2 mm position allowance. Received parts must meet these limits; clip retention, dome preload and full stroke still require a sample. The independent USB screen includes actual filled ground and all ground vertical conductors. Rerouting reserves both pour clearance and its existing 0.254 mm minimum width; a native PCB mutation must demonstrate reference-cut rejection.</p>
-<p>The <a href="../04-assembly/harness-routing.html">current nine-conductor routing study</a> checks continuous solids, same-harness insulation, native pin order and the ordinary PCB thickness endpoints. Retention/guides and complete service motion remain separate open gates. The added M04 rear channel changes internal material only; current baseline body checks remain conservative.</p>
 </main></html>

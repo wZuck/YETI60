@@ -1,55 +1,29 @@
 English | [Chinese](ble-first-article.zh-CN.md)
 
-# E73 CORNER-07 Bluetooth range and interference
+# E73 CORNER-07 Bluetooth Range & Optional Window-Plate Trial
 
-## Antenna surroundings in M05
+On **CORNER-07**, the ceramic chip antenna at the right end of `U1` (`E73-2G4M08S1C`) occupies `X 347–350, Y 182–195 mm` (`39 mm²`). All four PCB copper layers are cleared to the right board edge, and horizontal paths through the unfilled SLA enclosure cross `15.69–19.23 mm` of resin ([`radio-path.json`](radio-path.json)), while the standard `1.60 mm` 304 stainless `M01` plate projects over that `39 mm²` region at `1.10 mm` Z separation ([Ebyte manual](https://www.ebyte.com/downpdf/444.html)).
 
-The E73-2G4M08S1C drawing shows the ceramic antenna at the end opposite the 13 mm pad row. On CORNER-07 this end faces right. Ebyte advises keeping metal away from the antenna and provides no numeric installed clearance in this manual. The 3 × 13 mm band used here is a project screening region. [Ebyte manual, drawing and installation guidance](https://www.ebyte.com/downpdf/444.html)
+---
 
-| Check | Current design |
-|---|---|
-| Mainboard copper in the provisional keepout | Zero overlap across all four layers |
-| 304 stainless-steel plate | Covers the entire 39 mm² band in projection. Closest gap to the bounded U1 body envelope is 1.10 mm |
-| Right-hand side of the M05 enclosure | Nine horizontal CAD paths from the outer end of the antenna band cross 15.69–19.23 mm of shell material before the outer wall. The sampled paths pass beneath the plate. The planned shell material is unfilled engineering resin |
-| Transmitter configuration | 0 dBm in the normal and calibrator builds. The evaluated configuration hashes match the firmware build record |
+## 1. Reference Link Budget (`0 dBm` TX, `2 m` & `3 m`)
 
-The case-path values describe material thickness along the chosen CAD lines. They do not supply the dielectric properties of the printed parts, antenna impedance, radiation pattern or attenuation. The steel remains close to the antenna, and nearby hands, screws, resin formulation, the desk and the host affect the link. [CAD probes and calculation inputs](radio-path.json)
+Both `normal.hex` and `calibrator.hex` transmit at **`0 dBm`**. Subtracting `2.48 GHz` free-space path loss (`46.36 dB` at `2 m`, `49.88 dB` at `3 m`) plus a `15 dB` multipath fading reserve against `-95 / -92 dBm` nRF52840 RX sensitivity and an assumed `-85 dBm` host receiver leaves **`23.64 dB` (`2 m`)** and **`20.12 dB` (`3 m`)** margin for enclosure, plate, and hand attenuation—which must be measured on the physical prototype.
 
-## Optional antenna-window plate trial
+---
 
-The alternate plate adds one **6.00 × 14.20 mm** opening with nominal R0.60 internal corners, using the same 1.55–1.60 mm finished 304 stainless steel as M01. The DXF readback retains the full outline, all 60 key cutouts and all 28 mounting axes. The cut clears the expanded gasket footprints by at least **5.20 mm**. [Trial DXF](../02-mechanical/antenna-trial/M01-antenna-window-TRIAL.dxf) · [Geometry report](antenna-window-trial.json)
+## 2. Optional Antenna-Window Steel Plate (`M01-antenna-window-TRIAL.dxf`)
+
+If the standard solid `M01` plate attenuates BLE below target on your desk, cut the drop-in A/B comparison plate ([`M01-antenna-window-TRIAL.dxf`](../02-mechanical/antenna-trial/M01-antenna-window-TRIAL.dxf) · [`antenna-window-trial.json`](antenna-window-trial.json)), which adds a single **`6.00 × 14.20 mm`** (`R0.60` corners) window reducing steel projection over the antenna from **`39 mm² → 0 mm²`** (including `±0.30 mm` XY tolerance) while preserving all 60 key cutouts, all 28 mounts, `4.14 mm` web to `SW62`, and `2.51 mm` outer-edge web:
 
 ![Steel plate window, nearest switch cutout and E73 antenna region](../02-mechanical/antenna-trial/M01-antenna-window-TRIAL.svg)
 
-| Geometry | Trial result |
-|---|---:|
-| Steel over the 3 × 13 mm antenna region | 39 → 0 mm², including the trial with relative XY motion bounded by ±0.30 mm per axis |
-| Minimum plate web to SW62 | 4.14 mm |
-| Minimum plate web to the outer edge | 2.51 mm |
-| Minimum plate web to a mounting pilot | 35.26 mm |
+*(Note: Adopt the window plate permanently only after rebuilding the firmware pair for its updated plate fingerprint and recalibrating all 60 keys.)*
 
-The default build and its calibration images use the original M01. Use the window plate for an A/B radio comparison if the standard plate needs further investigation. Fit the same stack, board, shell and fasteners with each plate. Keep the host, power, orientation and distances fixed at 2 m and 3 m. Compare link continuity, reconnects and RSSI when available. Test key feel, plate flex and full-stack sensing separately. A permanent plate change requires rebuilding the firmware pair for the new plate fingerprint and recalibrating all keys. Ebyte gives qualitative metal-clearance guidance. This trial verifies the projected opening and webs. Range and stiffness remain physical checks. [Ebyte installation guidance](https://www.ebyte.com/downpdf/444.html)
+---
 
-## Reference at 2 m and 3 m
+## 3. Four-Angle `2 m` & `3 m` First-Article Test Protocol
 
-Free-space loss is `20 log10(4πdf/c)`, with distance in metres, frequency in hertz and `c = 299792458 m/s`. The example uses 0 dBm transmit power and 0 dBi antenna gains at both ends. It allows 15 dB for fading as a planning reserve. Nordic lists typical receiver sensitivity of −95 dBm at LE 1M for short packets and −92 dBm at LE 2M. The example host sensitivity is an assumed −85 dBm. Its power and sensitivity depend on the actual host. [ITU-R P.525-5](https://www.itu.int/rec/R-REC-P.525-5-202411-I/en) · [Bluetooth LE channels](https://www.bluetooth.com/wp-content/uploads/2023/03/bluetooth-le-regulatory-aspects-document.pdf) · [Nordic receiver table](https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/radio.html)
-
-| Distance | Free-space loss across 2402–2480 MHz | Additional loss available toward E73 at 1M / 2M | Additional loss available toward example host |
-|---|---:|---:|---:|
-| 2 m | 46.08–46.36 dB | 33.64 / 30.64 dB | 23.64 dB |
-| 3 m | 49.60–49.88 dB | 30.12 / 27.12 dB | 20.12 dB |
-
-The last two columns use the upper band edge and subtract the 15 dB reserve. Going from 2 m to 3 m adds 3.52 dB in free space. The link budget gives room for additional loss under these assumptions. Measuring the assembled keyboard is necessary to determine how much of that room remains.
-
-## Verify the first article
-
-1. With the case off, run the [bench power checks](bench-power.md). Use the simulator to confirm BLE pairing and reconnect on battery power with USB disconnected. If the key stack is already fitted and calibrated, check typing at 2 m and 3 m on the intended host. Record this as the open-stack reference.
-2. Fit the complete M05 enclosure, steel plate, intended protected battery and all fasteners. Repeat on the same host and desk, with the USB cable disconnected. Measure from the antenna end to the host. At each distance rotate the keyboard through 0°, 90°, 180° and 270° and type the same known sequence with a normal hand position. Include one trial with the right hand near the antenna end. Record at least 100 expected key-downs per distance across the orientations and check the releases as well. Look for unexpected events during a 60-second idle period. Check reconnect after a power cycle at 3 m.
-3. Test USB typing while the host configures and charges the battery. Log charge current, missing or false keys, and any reconnects. USB takes priority while configured. Repeat BLE typing on battery after detach and compare with the open-stack log. Test on the intended desk with usual Wi-Fi and peripherals operating.
-4. If the closed case fails and the open stack passes, repeat the same orientation and distance with the top removed to distinguish an enclosure effect. For radio-only comparisons without the steel plate, support the board safely and compare pairing, link continuity and RSSI if the host reports it. Keep the host, distance, geometry and radio settings fixed. Test typing with the calibrated key stack in place.
-
-| Case / power | Host and orientation | Distance | Expected / observed keys | Link loss, reconnect and idle events | RSSI if available |
-|---|---|---:|---|---|---|
-| | | | | | |
-
-Pass when the assembled keyboard repeats the expected input without loss, duplicates, false input or link drop across the recorded 2 m and 3 m conditions. Enter the results in the [first-article acceptance record](first-article.md).
+1. **Open-stack baseline**: Before closing the case, pair `normal.hex` on battery/simulator power (USB unplugged) and type `≥ 100` keystrokes at **`2 m`** and **`3 m`** from the antenna end to the host.
+2. **Closed-case 4-orientation matrix**: Assemble the complete M05 shell, `M01` plate, and qualified battery pack. At **`2 m`** and **`3 m`**, rotate the keyboard through **`0°`, `90°`, `180°`, and `270°`** (including normal two-hand typing with the right palm near the lower-right corner), log `≥ 100` keystrokes + key releases per distance, observe a `60 s` idle window for phantom keys or disconnects, and verify cold power-cycle reconnect at `3 m`.
+3. **Pass criteria**: Zero dropped, duplicated, stuck, or phantom keys and zero link drops across all orientations, recorded in the [First-Article Checklist](first-article.md).

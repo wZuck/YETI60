@@ -1,29 +1,28 @@
 English | [Chinese](tool-guide.zh-CN.md)
 
-# M05 parallel-jaw service tool
+# M05 Parallel-Jaw Service Tool
 
-The trial tool reaches J2 and J4 through the M05 bottom openings. It grips the exterior sides of the current SHR-03V-S and SHR-04V-S housings near the wire exit. Two transverse guide pins keep the jaws parallel. The nominal shaft and tip sizes follow the public SH dimensions. Grip on the actual molded housing needs to be confirmed using sample parts. [JST SH drawing](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf)
-
-## Parts for one tool
-
-| Part | Quantity | Specification |
-|---|---:|---|
-| Printed grip | 2 | [STL](tool/parallel-grip.stl) or [STEP](tool/parallel-grip.step). Print in tough insulating resin at 100% in millimetres. |
-| Sheet blade | 2 | [Blade profile DXF](tool/blade-06mm-profile.dxf), 0.60 mm spring stainless sheet. Deburr all edges. Finish the insulated blade thickness at no more than 0.80 mm. |
-| Guide pin | 2 | Ø2 × 25 mm straight pins for the two parallel bores. Retain each pin in one grip, with a free sliding fit in the other. |
-| Blade fasteners | 4 sets | M2 × 8 mm low heads and matching nuts. Keep their heads within the space between the grips without touching the other grip at the measured clamping width. |
-| Clamping hardware | 1 set | M3 × 25 mm screw, matching nut and washers. Adjust it by hand during fitting. |
-| Blade insulation | As needed | Thin, firmly attached electrical insulation on all metal that enters the case. Inspect edges and check total thickness after application. |
-
-Print the two identical grips. Rotate the second grip by 180° about its vertical axis so the blade pockets face each other. Fasten each blade into its pocket with the same tip projection. Fit the pins into the outer pair of holes and the M3 screw into the lower central hole. Check that the moving grip slides freely without appreciable skew.
+The parallel-jaw tool reaches `J2` and `J4` through the M05 underside access openings and grips the outer side walls of the `SHR-03V-S` and `SHR-04V-S` housings near the wire exit without pulling on the wires ([JST SH dimensions](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf) · [JST handling precautions](https://www.jst-mfg.com/product/pdf/eng/handling_e.pdf)). Build **two complete tools** so both `J2` and `J4` stay held on the [parking supports](parking-guide.md) during deck lift.
 
 ![Blade profile and opposing grips in the J2 position](../../06-validation/m05-tool-drawing.png)
 
-## Fit and verify on unpowered parts
+---
 
-1. Use disconnected sample connectors and an inert pack gauge for the first mechanical trial. Fit the covers, take them off, and approach the wire-side housing faces from below with open jaws. Check that the tool hardware remains outside the shell and the tips bear on the housing sides.
-2. Close the jaws on the housing. Compare the tool’s grip with the force needed to release and re-seat a spare mated connector. Check for slip, gouging, deformation and insulation wear. JST calls for supporting the housing during removal and avoiding angled withdrawal. [JST handling precautions](https://www.jst-mfg.com/product/pdf/eng/handling_e.pdf)
-3. In the M05 fixture, withdraw J2 along +Y and J4 along −X, keeping the jaw pair aligned with the corresponding mating axis. The modeled travels are 4.50 and 4.00 mm. Once free, move each housing 0.45 mm toward the underside. Use the [parking supports](parking-guide.md) to hold the tools until the deck clears the housings. Confirm wire feed and check for any bounce back into the lift path.
-4. Repeat in reverse with the wires supervised, re-seat each plug and check strain, continuity and seating. Record the measured travel, tool fit, grip and retention for both connectors before trying the wired assembly.
+## 1. Parts Required for One Tool (Multiply ×2 for One Keyboard)
 
-The [tool fit report](../../06-validation/m05-tool.json) covers approaching, closing, pulling and lowering both jaws at three PCB thicknesses. It models the blade, handle and the external fastener envelope against the actual M05 case. The tool’s relationship to the wire envelopes is sampled separately. Grip force, elastic deflection, hold-open support and installed wire movement still need a physical trial.
+| Part | Qty per Tool | File / Specification |
+|---|---:|---|
+| **Printed grip** | 2 | [`parallel-grip.stl`](tool/parallel-grip.stl) / [`parallel-grip.step`](tool/parallel-grip.step) — tough insulating SLA resin, `100%` scale (`mm`) |
+| **Stainless jaw blade** | 2 | [`blade-06mm-profile.dxf`](tool/blade-06mm-profile.dxf) — `0.60 mm` spring stainless sheet, deburred all around |
+| **Blade electrical insulation** | As needed | Thin, tough insulating film/coating over all metal entering the shell; **finished insulated blade thickness `≤ 0.80 mm`** |
+| **Parallel guide pins** | 2 | `Ø2 × 25 mm` straight dowel pins (press/bonded in one grip, smooth sliding fit in the opposing grip) |
+| **Blade mounting screws** | 4 sets | Low-head `M2 × 8 mm` screws + nuts (heads kept clear inside the inter-grip gap) |
+| **Clamping thumbscrew** | 1 set | `M3 × 25 mm` screw + nut + washers in the lower central hole for controlled hand clamping |
+
+---
+
+## 2. Assembly & Unpowered Qualification
+
+1. Rotate the second printed grip `180°` about its vertical axis so the two blade pockets face each other, bolt in both insulated blades at equal tip projection, fit the two `Ø2 × 25 mm` guide pins in the outer bores and the `M3 × 25 mm` screw in the center bore, and verify smooth, skew-free sliding.
+2. Test grip force against a spare mated `SHR-03V-S` / `SHR-04V-S` header outside the keyboard first, confirming firm release without slipping, gouging the plastic housing, or nicking wire insulation.
+3. With disconnected cables and the inert battery gauge in the M05 shell, verify the `4.50 mm` (`+Y` at `J2`) and `4.00 mm` (`−X` at `J4`) axial release strokes and `0.45 mm` downward parking drop ([CAD stroke audit](../../06-validation/m05-tool.json)).

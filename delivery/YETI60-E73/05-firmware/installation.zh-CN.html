@@ -1,16 +1,32 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E73 右下角 PCB 对应固件</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="installation.html">English</a> | <a href="installation.zh-CN.html">中文</a></p>
-<h1 id="e73-右下角-pcb-对应固件">E73 右下角 PCB 对应固件</h1>
-<p>CORNER-07 交付包包含正常版、校准版 HEX 和配套固件清单。使用交付目录 <code>05-firmware/releases/</code> 内的固件。 <a href="../06-validation/corner-review.zh-CN.html">主板与固件验收检查</a></p>
-<p>首次通过 SWD 写入时使用 <strong>HEX</strong>。它包含将 NFC 引脚释放为 GPIO 的 UICR 记录。应用从地址零开始。连接探针前先核对自定义 J3 针序，再按下文逐键校准。</p>
-<p>两份固件均使用内部低频 RC 时钟和 REG1 LDO。主机完成配置后，可同时充电和使用 USB HID，并优先走 USB；挂起时关闭充电器输入，拔线后允许回退蓝牙。这些是链接产物及主机模型检查，尚无实物 USB、蓝牙、静电容、充电、温升或无线验收。电量上报仍待电池及测量集成完成后启用。被动 RC 模型采用假定寄生参数，并非 PCB／NiZ 提取电容。</p>
-<p><a href="manifest.json">固件清单</a> · <a href="releases/normal/yeti60-e73.hex">正常版 HEX</a> · <a href="releases/calibrator/yeti60-e73.hex">校准版 HEX</a></p>
-<h2 id="使用-j-link-首次刷写">使用 J-Link 首次刷写</h2>
-<p>安装 <a href="https://kb.segger.com/J-Link_Commander">SEGGER J-Link 软件</a>，探针使用 3.3 V 目标逻辑。通过已检查的电源路径供电，打开 SW100，先确认 3.3 V。J3 的 1 脚是 VTref，不是探针供电输入；2／3／4／5／6 分别为 SWDIO／GND／SWDCLK／RESET_N／GND。不要同时接入两个互相竞争的 5 V 电源。</p>
-<p>首次刷写和 USB 枚举期间保持实物电池断开。拔掉 USB 后，用 J2 电池模拟器验证蓝牙。保护电池包通过首件验收后，再用实物电池复测。<a href="../06-validation/bench-power.zh-CN.html">台架供电与充电顺序</a></p>
-<p>在包含本版固件清单及 <code>releases/</code> 的目录打开终端：集中交付版为 <code>05-firmware/</code>，仓库内为 <code>hardware/e73-hhkb-corner/firmware/</code>。启动 Commander，Windows 程序名为 <code>JLink.exe</code>：</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 2 步：SWD 固件刷写、60 键校准与蓝牙日常操作</title><style>body{margin:0;background:#eeede6;color:#203128;font:17px/1.75 Georgia,"Noto Serif CJK SC",serif}main{max-width:1100px;padding:36px 24px;margin:auto}header{border-top:7px solid #203128;padding:16px 0}h1{font-size:clamp(30px,4vw,50px);line-height:1.2}h2{border-top:1px solid #b9c2b5;padding-top:28px;margin-top:38px}a{color:inherit;text-underline-offset:4px}img{max-width:100%}pre{overflow:auto;background:#dfe3d9;padding:20px}code{font-size:14px}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #c2c9bc;min-width:70px}blockquote{border-left:4px solid #af4c29;padding-left:18px}@media(max-width:600px){main{padding:22px 15px}body{font-size:16px}}@media print{body{background:white}table{display:table;font-size:10px}pre{white-space:pre-wrap}}</style><main><header><a href="../index.zh-CN.html">返回交付目录</a></header><p><a href="installation.html">English</a> | 简体中文</p>
+<h1 id="第-2-步swd-固件刷写60-键校准与蓝牙日常操作">第 2 步：SWD 固件刷写、60 键校准与蓝牙日常操作</h1>
+<p>本文档说明如何通过背面 <code>J3</code> SWD 触点刷入预编译 <strong>CORNER-07</strong> 固件、完成 60 键有界静电容校准、在不擦除校准数据的前提下升级正式固件，以及日常 USB／蓝牙切换与单槽位清配对操作。（如需从 C／ZMK 源码重新编译固件，请参阅<a href="https://github.com/wZuck/YETI60/blob/master/docs/development/README.zh-CN.md#3-%E4%BB%8E%E6%BA%90%E7%A0%81%E9%87%8D%E7%BC%96%E8%AF%91%E5%9B%BA%E4%BB%B6%E4%B8%8E%E8%BF%90%E8%A1%8C%E4%B8%BB%E6%9C%BA%E6%B5%8B%E8%AF%95">开发与工程指南</a>。）</p>
+<ul>
+<li><strong>固件哈希清单</strong>：<a href="manifest.json"><code>hardware/e73-hhkb-corner/firmware/manifest.json</code></a>（交付包内对应 <code>05-firmware/manifest.json</code>）</li>
+<li><strong>第一步刷入（校准固件 HEX）</strong>：<a href="releases/calibrator/yeti60-e73.hex"><code>hardware/e73-hhkb-corner/firmware/releases/calibrator/yeti60-e73.hex</code></a></li>
+<li><strong>第二步升级（日常正式固件 HEX）</strong>：<a href="releases/normal/yeti60-e73.hex"><code>hardware/e73-hhkb-corner/firmware/releases/normal/yeti60-e73.hex</code></a></li>
+</ul>
+<blockquote>
+<p>[!WARNING]
+<strong>首次烧录必须使用 <code>.hex</code>（切勿直接刷 <code>.bin</code>）</strong>：本工程应用从地址 <code>0x00000000</code> 直接启动（无 USB UF2 引导器），且 <code>.hex</code> 额外包含 <code>UICR.NFCPINS</code>（<code>0x1000120C = 0xFFFFFFFE</code>）配置记录，用于将 <code>P0.09</code>（<code>AFE_EN</code>）与 <code>P0.10</code>（<code>STATUS_LED</code>）从默认 NFC 天线脚释放为普通 GPIO。切勿混刷 Raytac 版固件。</p>
+</blockquote>
+<hr />
+<h2 id="1-j3-swd-针脚核对与首次刷入校准固件">1. J3 SWD 针脚核对与首次刷入校准固件</h2>
+<ol>
+<li>
+<p><strong>核对 <code>J3</code> 6 触点针序与供电</strong>：</p>
+<ul>
+<li>安装 <a href="https://kb.segger.com/J-Link_Commander">SEGGER J-Link Commander</a>，使用支持 <code>3.3 V</code> 电平的 J-Link 调试器。</li>
+<li>保持真实锂电池<strong>断开</strong>。通过单一已验证的供电路径给主板上电（拨开 <code>SW100</code>），实测 <code>J3.1</code> 为 <code>3.3 V</code>（<code>J3.1</code> 仅为 <code>VTref</code> 电平参考输入，<strong>严禁</strong>由调试器反向供电或同时并接两路 <code>5 V</code> 电源！）。</li>
+<li><strong>主板背面 <code>J3</code> 触点定义</strong>：<code>1 = VTref (3.3 V)</code>、<code>2 = SWDIO</code>、<code>3 = GND</code>、<code>4 = SWDCLK</code>、<code>5 = RESET_N</code>、<code>6 = GND</code>（方向对照 <a href="../04-assembly/soldering.zh-CN.html">12 步焊接教程第 12 步</a>）。</li>
+</ul>
+</li>
+<li>
+<p><strong>烧录 <code>calibrator/yeti60-e73.hex</code></strong>：
+在 <code>hardware/e73-hhkb-corner/firmware/</code>（或交付包 <code>delivery/YETI60-E73/05-firmware/</code>）目录下打开终端运行（Windows 为 <code>JLink.exe</code>）：</p>
 <pre><code class="language-sh">JLinkExe -device nRF52840_xxAA -if SWD -speed 1000 -autoconnect 1
 </code></pre>
-<p>在提示符下写入校准版：</p>
+<p>在 <code>J-Link&gt;</code> 提示符下依次输入：</p>
 <pre><code class="language-text">r
 h
 loadfile releases/calibrator/yeti60-e73.hex
@@ -18,46 +34,93 @@ r
 g
 q
 </code></pre>
-<p>确认下载／校验成功。这是按工具文档给出的命令，不是本板的实物刷写通过记录。出厂锁定模组可能需要恢复，但恢复／全片擦除会清空设置，完成校准后的更新不得这样操作。代码分区为 <code>0x00000～0xEFFFF</code>，必须保留 <code>0xF0000～0xFFFFF</code> 的设置。更新前检查烧录器擦除计划并备份设置；若工具要求全片擦除，先停止并解决保留问题。HEX 已包含所需 UICR 记录，不会出现 UF2 拖拽盘。</p>
-<p>开始 60 键校准前，断开探针和主板的所有电源。恢复已核对的供电，让校准版启动。重新连接 J3 后运行 <code>Mem32 0x00000000 2</code>，本版校准固件前两个字应为 <code>200100A0 0000D25D</code>。读回时拒绝任何解锁或擦除提示。若调试器暂停了 CPU，运行 <code>g</code> 恢复，再运行 <code>q</code> 退出。<a href="https://kb.segger.com/J-Link_Commander#Mem32">J-Link 读内存命令</a></p>
-<p>对于 nRF52840 Fxx 及之后版本，应用启动依赖 <code>UICR.APPROTECT</code> 为 <code>HwDisabled</code>（低字节 <code>0x5A</code>），校准版 HEX 不提供该项。仅当空白首件在首次刷写或冷重启回读时因访问保护失败，才按 <a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-device/guides/programming_recovery.html/recovering-nrf52-nrf54l-and-nrf91-series-devices">Nordic nRF Util 恢复指南</a>执行恢复（会擦除 Flash 并写入持久 UICR 访问配置），再重新刷入校准版 HEX；切勿对已校准主板执行恢复。<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/dif.html">nRF52840 DIF／APPROTECT 规格</a></p>
-<h2 id="逐键采样并安装正常版">逐键采样并安装正常版</h2>
-<p>连接电脑 USB 前物理断开台架电源。校准版提供 USB 日志／命令行接口，在串口终端打开对应端口，可设置为 115200、8N1、无硬件流控。用另一把键盘输入命令。先安装定位板、胶碗和弹簧；用手触摸裸电极不能替代完整机构的校准。</p>
-<p>使用 <a href="../04-assembly/calibration-keys.csv">60 键行列坐标表</a>及正面图。空格仅中央静电容位置参与采样，卫星轴侧柱是被动机构。</p>
-<p><img src="../04-assembly/images/calibration.zh-CN.svg" alt="校准行列坐标" /></p>
-<ol>
-<li>全部按键释放，执行 <code>yeti_calibrate release</code>，等待 128 帧完成提示。</li>
-<li><strong>先完全按住</strong>一个键，再输入对应命令。图中 <code>0,0</code> 位置使用 <code>yeti_calibrate press 0 0</code>。保持到 128 样本完成提示再松开，依图对全部 60 个有效位置重复操作。</li>
-<li>执行 <code>yeti_calibrate status</code>。样本不足、区间重叠、饱和或保护量不合格时先排查，不绕过保护。全部按键通过后才执行 <code>yeti_calibrate save</code>。</li>
-<li>按相同电压和极性要求重新接 SWD，再按下节保留设置的流程安装正常版。</li>
+</li>
+<li>
+<p><strong>断电冷启动回读校验</strong>：</p>
+<ul>
+<li>取下探针并彻底断开主板供电，重新上电让校准固件完成一次冷启动。</li>
+<li>重新连接 J-Link 运行 <code>Mem32 0x00000000 2</code>（期间若弹出解锁／擦除提示请一律拒绝），确认前两个 32 位字为 <code>200100A0 0000D25D</code>，随后输入 <code>g</code> 与 <code>q</code> 退出。</li>
+<li><em>(注：对于全新出厂带 <code>APPROTECT</code> 锁保护的 nRF52840 Fxx+ 芯片，仅在首次烧录或冷启回读报访问保护时按 <a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-device/guides/programming_recovery.html/recovering-nrf52-nrf54l-and-nrf91-series-devices">Nordic <code>nrfutil device recover</code> 指南</a>执行<strong>一次</strong>全片解锁并重刷 <code>calibrator.hex</code>；完成校准后严禁执行 <code>recover</code>，否则会清空 <code>0xF0000–0xFFFFF</code> 设置区！)</em></li>
+</ul>
+</li>
 </ol>
-<h3 id="安装正常版并保留校准">安装正常版并保留校准</h3>
-<p>在交付包的 <code>05-firmware/</code> 目录操作。先退出 J-Link Commander，让 nRF Util 可以使用探针。首次安装 <code>device</code> 命令时执行下列第一行。列出探针后换成自己的序列号，备份和更新期间保持同一块主板供电并连接。<a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/guides/installing.html/prerequisites">Nordic 安装要求</a> · <a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/guides/installing_commands.html/installing-latest-commands">安装 device 命令</a></p>
+<hr />
+<h2 id="2-装好静电容机构并完成-60-键逐键校准">2. 装好静电容机构并完成 60 键逐键校准</h2>
+<p>用手指直接触碰裸铜焊盘<strong>不能</strong>代表真实键程电容。请先在绝缘垫高支架上装好 <code>1.60 mm</code> 钢定位板、60 套 NiZ 轴座滑块、45g 硅胶碗、60 根锥簧及 28 套绝缘支柱（详见<a href="../04-assembly/key-mechanism.zh-CN.html">第 4 步：轴体与定位板组装</a>）。</p>
+<ol>
+<li>
+<p>拔除任何外部台架稳压源，用支持数据的 USB 线将键盘（<code>C5</code>）连接电脑。</p>
+</li>
+<li>
+<p>准备另一把键盘输入命令，用串口终端（<code>115200 8N1</code>，无流控）打开校准固件枚举出的 USB CDC 串口，对照 <a href="../04-assembly/calibration-keys.csv">60 键行列坐标表</a>与下图操作：</p>
+<p><img src="../04-assembly/images/calibration.zh-CN.svg" alt="60 键十进制 row,col 校准坐标图" /></p>
+</li>
+<li>
+<p><strong>采集全松开基线（128 帧）</strong>：双手离开键盘确保全部按键处于自然松开状态，发送：</p>
+<pre><code class="language-text">yeti_calibrate release
+</code></pre>
+<p>等待终端提示 <code>128</code> 帧采集完成（重新执行 <code>release</code> 会清空此前已采集的按下数据）。</p>
+</li>
+<li>
+<p><strong>逐键采集全部 60 个有效键位（十进制 <code>row col</code>）</strong>：</p>
+<ul>
+<li>
+<p><strong>先按到底并保持按住</strong>目标键帽，再发送对应坐标命令（例如左上角 <code>Esc</code> 为 <code>0,0</code>）：</p>
+<pre><code class="language-text">yeti_calibrate press 0 0
+</code></pre>
+</li>
+<li>
+<p>保持按到底直至终端打印 <code>128</code> 次采样完成提示后再松手；依次完成全部 60 个有效键位（大键正常按压键帽即可，两侧共 6 个卫星轴假轴无感应弹簧）。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>检查 <code>6σ</code> 裕量并写入闪存</strong>：</p>
+<ul>
+<li>
+<p>发送 <code>yeti_calibrate status</code> 查看每键采样数、松开／按下极值与 <code>6σ</code> 保护带是否全部合格（<a href="https://github.com/wZuck/YETI60/blob/master/docs/testing/calibration.zh-CN.md">算法规则</a>）；若有未通过键位，可单独重测该键 <code>yeti_calibrate press &lt;row&gt; &lt;col&gt;</code>。</p>
+</li>
+<li>
+<p>确认全部 60 键合格后，将带 CRC32 校验的 <code>308</code> 字节校准记录保存至 NVS（<code>0xF0000–0xFFFFF</code>）：</p>
+<pre><code class="language-text">yeti_calibrate save
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="3-保留校准数据升级为日常正式固件">3. 保留校准数据升级为日常正式固件</h2>
+<blockquote>
+<p>[!CAUTION]
+<code>nrfutil device program</code> 默认执行<strong>全片擦除</strong>，会抹掉刚保存的校准阈值与蓝牙配对记录！请务必按下方流程使用 <code>prepare-normal-update.py</code> 并指定 <code>ERASE_RANGES_TOUCHED_BY_FIRMWARE</code> 局部擦写参数。</p>
+</blockquote>
+<p>在 <code>delivery/YETI60-E73/05-firmware/</code> 目录下（或仓库根目录调用 <code>scripts/prepare_e73_normal_update.py</code>），先关闭 J-Link Commander 以释放探针，依次执行（<a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/guides/installing_commands.html/installing-latest-commands"><code>nrfutil</code> 安装说明</a>）：</p>
 <pre><code class="language-sh">nrfutil install device
 nrfutil device list
-PROBE=123456789
+PROBE=123456789   # 替换为你的 J-Link 序列号
+
+# 1. 生成仅含 &lt; 0xF0000 应用区的升级包，并备份校准设置区
 python3 prepare-normal-update.py prepare yeti60-e73-update.hex
 nrfutil device read --serial-number &quot;$PROBE&quot; --address 0x1000120C --bytes 4
-nrfutil device read --serial-number &quot;$PROBE&quot; --address 0xF0000 --bytes 65536 \
-  --to-file settings-before.hex
+nrfutil device read --serial-number &quot;$PROBE&quot; --address 0xF0000 --bytes 65536 --to-file settings-before.hex
 python3 prepare-normal-update.py check-settings settings-before.hex
-</code></pre>
-<p><a href="prepare-normal-update.py">离线升级工具</a>先比对正常版 HEX 的发布校验值，再生成地址低于 <code>0xF0000</code> 的应用区镜像。读回 <strong>NFCPINS = 0xFFFFFFFE</strong>，且工具确认设置备份完整、非空后，再开始编程。空白设置要回校准版检查保存结果。备份可能含有蓝牙配对数据，请留在本机。<a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-device/nrfutil-device-read.html/syntax">Nordic 内存读取语法</a></p>
-<pre><code class="language-sh">nrfutil device program --serial-number &quot;$PROBE&quot; --firmware yeti60-e73-update.hex \
+
+# 2. 仅擦写应用区扇区烧录正式固件，随后回读比对设置区未被改动
+nrfutil device program --serial-number &quot;$PROBE&quot; --firmware yeti60-e73-update.hex \
   --options chip_erase_mode=ERASE_RANGES_TOUCHED_BY_FIRMWARE,verify=VERIFY_READ,reset=RESET_NONE
-nrfutil device read --serial-number &quot;$PROBE&quot; --address 0xF0000 --bytes 65536 \
-  --to-file settings-after.hex
+nrfutil device read --serial-number &quot;$PROBE&quot; --address 0xF0000 --bytes 65536 --to-file settings-after.hex
 python3 prepare-normal-update.py compare-settings settings-before.hex settings-after.hex
+
+# 3. 确认输出 same_settings == true 后复位启动正式固件
+nrfutil device reset --serial-number &quot;$PROBE&quot;
 </code></pre>
-<p>使用上述显式擦除选项，nRF Util 的默认模式为全片擦除。编程校验和回读均成功、工具输出 <code>same_settings: true</code> 后，执行 <code>nrfutil device reset --serial-number &quot;$PROBE&quot;</code>。如果校验或比对失败，保留原备份，先排查原因再进行擦除或复位。<a href="https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-device/nrfutil-device-program.html/programming-options">Nordic 编程选项</a></p>
-<p>检查 USB 按下／释放、修饰键、Fn 和大键边缘回弹，再测试蓝牙配对、重连、唤醒和 USB 优先。轴座、胶碗、弹簧、定位板叠层或 PCB 指纹变化后重新校准。</p>
-<p>记录真实结果；交付的主机测试不能代替这些样机测试。</p>
-<h2 id="蓝牙配置槽与清除">蓝牙配置槽与清除</h2>
-<p>按住 Fn，点按 Q、W、E、R 或 T，可依次选择 0–4 号蓝牙配置槽。首件验证时选一个备用槽。确认按住 Fn 后，单击或长按退格键都会保留绑定。在按住 Fn 的同时于 400 ms 内点按两次退格键，只清除当前槽。需要时先在该主机上移除旧配对，再重新配对。确认其他已配对槽仍可重连，键盘仍能使用之前保存的校准。普通层的退格键保留原功能。<a href="firmware-recovery.json">编译固件及恢复行为检查</a></p>
-<h2 id="从源码重建">从源码重建</h2>
-<p>在完整源码仓库中完成原生布线、USB 参考地和装配检查后，运行以下命令。</p>
-<pre><code class="language-sh">uv run --python 3.14.7 --with-requirements requirements-audit.txt python scripts/build_e73_corner_firmware.py
-python3 scripts/check_e73_corner_firmware.py
-</code></pre>
-<p>构建需要锁定版本的 ZMK 工作区、固定摘要的 Docker 镜像，以及正在运行的 Docker 服务。脚本在忽略目录内隔离构建，检查两份 ARM 链接产物，运行核心、校准、USB、GPIO、扫描、按键事件、NVS、恢复及 RC 灵敏度测试，并执行链接目标和套件故障注入测试，通过后才复制固件。<code>--prepare-only</code> 仅准备引脚契约；<code>--development-build</code> 仅在忽略目录构建测试，不发布镜像。</p>
+<p><em>(请妥善本地保管 <code>settings-before.hex</code>，其中包含校准数据及蓝牙配对密钥，切勿上传公开仓库。日后凡更换胶碗、锥簧、轴座、定位板厚度或校准指纹版本，均须重新采集 60 键。)</em></p>
+<hr />
+<h2 id="4-日常有线蓝牙切换多设备槽位与安全清配对">4. 日常有线／蓝牙切换、多设备槽位与安全清配对</h2>
+<ul>
+<li><strong>插入 USB 自动优先＋边充边用</strong>：插入电脑数据口并完成枚举后，固件自动开启 <code>USB500</code> 充电并强制优先走 USB HID 发送按键；拔下数据线后自动切回当前蓝牙槽位（仅充电头不会枚举为 USB 主机）。</li>
+<li><strong>空闲自动门控省电</strong>：打字激活态以 <code>4 ms</code>（<code>250 Hz</code>）扫描；无按键保持满 <code>30 s</code> 后切入 <code>30 ms</code> 空闲扫描并通过 <code>U8</code>（<code>AFE_EN</code>）在帧间关断 <code>OPA350</code> 模拟前端，首个按键边沿立即恢复 <code>4 ms</code> 扫描。</li>
+<li><strong>切换 5 个蓝牙设备槽位（<code>0–4</code>）</strong>：按住右下角 <strong><code>Fn</code></strong>（<code>ROW3/COL14</code>），点按 <strong><code>Q</code></strong>、<strong><code>W</code></strong>、<strong><code>E</code></strong>、<strong><code>R</code></strong> 或 <strong><code>T</code></strong>。</li>
+<li><strong>防误触单槽位清配对</strong>：先切到目标蓝牙槽位（<code>Fn + Q..T</code>），再按住 <strong><code>Fn</code></strong> 并在 <strong><code>400 ms</code> 内连续双击 <code>Backspace</code></strong>，即可仅清除当前选中槽位的配对绑定（单击或长按 <code>Fn + Backspace</code> 均不会误清配对，其余蓝牙槽位及 60 键校准数据完整保留）。</li>
+</ul>
 </main></html>

@@ -1,28 +1,27 @@
-# YETI60 nRF52840 control-core simulation
-
 English | [Chinese](README.zh-CN.md)
 
-`core.c` is a new portable control core bound to the current E73-2G4M08S1C pin assignment. `board_pins.h` is generated from the schematic XML and module pin contract. Scan ADC is P0.28/AIN4; battery ADC is P0.05/AIN3.
+# YETI60 Portable nRF52840 Control Core
 
-Run from the repository root:
+`core.c` and `calibration.c` implement the platform-independent electrocapacitive scan state machine, two-frame hysteresis/debounce, `6σ` guarded calibration, AFE idle power gating (`yeti_afe()`), and USB/BLE HID handover logic. `board_pins.h` is generated from the schematic XML and E73-2G4M08S1C pin contract (`P0.28 / AIN4` scan ADC, `P0.05 / AIN3` battery ADC).
+
+---
+
+## Host Sanitizer Simulation & Coverage
+
+Verify the pin contract against the CORNER-07 schematic or run the full isolated firmware + ASan/UBSan host suite from the repository root:
 
 ```sh
-python3 scripts/generate_yeti60_pin_contract.py --check
-python3 scripts/simulate_yeti60_firmware.py
+python3 scripts/build_e73_corner_firmware.py --prepare-only
+python3 scripts/build_e73_corner_firmware.py --development-build
 ```
 
-The host executable runs the actual core C source under AddressSanitizer and UndefinedBehaviorSanitizer. Coverage includes all 75 scan positions, mux bank/address and open-drain sequencing, one driven row at a time, explicit settling/discharge/acquisition waits, hysteresis and two-frame debounce, ADC failure with atomic frame abort, released keys on fault, AFE high-Z shutdown, USB100/USB500/suspend controls, held-key USB/BLE report handover, boot-protocol rollover, send retries, reentrancy exclusion and a 50 ms battery-divider settling delay. A deterministic 2,000-frame noise scenario checks logic behavior within the hysteresis band.
+Compiled under AddressSanitizer and UndefinedBehaviorSanitizer (`tests/yeti60/sim.c`), the host test exercises:
+- All 75 raw matrix intersections (`5 × 15`), `74HC4051` mux bank/channel sequencing, single-row open-drain excitation, and explicit discharge/settling/acquisition waits;
+- Hysteresis, two-frame press/release debounce, and a deterministic `2,000`-frame noise stream inside the hysteresis band;
+- Atomic frame abort and key release on ADC fault, `U8` (`AFE_3V3`) shutdown/wake settling, `USB100`/`USB500`/suspend controls, held-key USB↔BLE transport handover, `6KRO` rollover, send retries, `50 ms` battery-divider settling (`1 MΩ : 1 MΩ`, `0.6 V` ref, `1/6` gain), and callback reentrancy rejection.
 
-The core also checks aliased HAL/configuration reinitialization, invalid USB mode values and retrying a failed old-host release during transport changes. `yeti_afe()` can remove U8/AFE_3V3 while preserving the `powered` state and key matrix; `yeti_scan()` rejects an off AFE and a wake waits for the configured settling time. Host tests cover shutdown, scan rejection and recovery. Successful scan frames are exported as a [CSV trace](../../docs/audit/yeti60-firmware-trace.csv), with a [trace-derived plot](../../renders/yeti60-firmware/README.md).
+---
 
-## Limits
+## Scope & Integration
 
-This is native host simulation with mocked GPIO, ADC and HID transports, **not** an nRF52840 binary, peripheral-register/instruction emulator, USB enumeration test or BLE pairing/radio test. `usage[][]` is supplied by the caller; the test mapping is not a finished HHKB keymap. The target module integrates the GPIO/ADC HAL and ZMK USB/BLE stacks; physical validation remains pending.
-
-The test timing and thresholds are illustrative configuration values, not physical calibration. The battery conversion assumes a 12-bit SAADC using a 0.6 V reference, gain 1/6 and the board's 1M:1M divider. Hardware must serialize access to the shared SAADC and configure that reference/gain. USB current limits must reflect host enumeration; the charger NTC protection remains a hardware function.
-
-Results and source hashes: [yeti60-firmware-simulation.json](../../docs/audit/yeti60-firmware-simulation.json). Original GPL EC60 sources remain in the `EC60` submodule; duplicate legacy tests are outside this pipeline.
-
-Use one owner for the core and queue other threads or interrupt requests. The busy flag rejects synchronous callback reentry; it is not an atomic thread lock. GPIO, wait and HID callbacks must return normally; initialize only a quiescent core. Tests cover reentry rejection during initialization, power, connection and scan callbacks, including fault reporting.
-
-The [target module](../target/README.md) now uses this core through an nRF GPIO/SAADC driver; transport output is handled by ZMK. Host tests remain separate from target-build and physical evidence.
+Host sanitizer simulation validates C control logic against mocked GPIO/ADC/HID callbacks (`usage[][]` test fixtures), whereas [`../target/`](../target/README.md) integrates the real nRF52840 GPIO/SAADC driver and ZMK USB/BLE stacks. Published CORNER-07 host simulation hashes and results live in [`hardware/e73-hhkb-corner/firmware/yeti60-firmware-simulation.json`](../../hardware/e73-hhkb-corner/firmware/yeti60-firmware-simulation.json).
