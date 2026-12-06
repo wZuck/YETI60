@@ -1,0 +1,173 @@
+site_name: YETI60 Documentation
+site_description: Single-nRF52840 wireless/USB dual-mode electrocapacitive 60% HHKB keyboard for the FELK60 enclosure.
+site_url: https://wzuck.github.io/YETI60/
+repo_name: wZuck/YETI60
+repo_url: https://github.com/wZuck/YETI60
+
+docs_dir: .site-work/docs
+site_dir: site
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang:
+        - en
+        - zh
+  - i18n:
+      docs_structure: folder
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: zh
+          name: 简体中文
+          build: true
+          site_name: YETI60 文档
+          nav_translations:
+            Home: 首页
+            Overview: 项目总览
+            Start Here: 快速上手路线图
+            Master Guide Index: E73 总目录索引
+            Purchasing: 购买与制造
+            Purchasing Overview: 购买与制造总览
+            BOM & Inventory: 75 件 BOM 与库存抵扣
+            PCB, Stencil & 3D Printing: PCB、钢网与 3D 打印下单
+            Battery Pack RFQ: 保护电池包询价规格
+            Installation: 安装与组装
+            Installation Roadmap: 安装与整机视图总览
+            1. PCB Soldering & Bring-Up: 第 1 步：PCB 焊接与上电
+            12-Step Soldering Guide: 12 步图文焊接教程
+            2. Firmware & 60-Key Calibration: 第 2 步：固件刷写与 60 键校准
+            3. Case Prep & 9-Wire Harness: 第 3 步：外壳与 9 芯线束
+            16 Retainers & 17 Films: 16 件理线件与 17 片胶膜
+            4. Switches, Stabilizers & Plate: 第 4 步：轴体、卫星轴与定位板
+            5. Service Covers & Disassembly: 第 5 步：检修盖与安全拆机
+            Parallel-Jaw Service Tool: 平行夹爪拔插工具
+            Connector Parking Supports: 插头停放支架
+            Development: 开发与验证
+            Developer Guide: 开发与工程总指南
+            KiCad Project Check: KiCad 工程核对
+            Offline Delivery Bundle: 独立离线交付包指南
+            Design Reviews: 工程设计与审查
+            CORNER-07 Layout Review: CORNER-07 布局审查
+            Power, Charging & PCB Process: 功耗、充电与工艺核算
+            Drill, Mask & Stencil Apertures: 钻孔、阻焊与钢网开口
+            9-Wire Harness Study: 9 芯线束走向核算
+            Closed-Case Service Study: 合壳拆修空间核算
+            First-Article Testing: 首件实物验收与测试
+            First-Article Checklist: 首件逐项验收表
+            Bench Power & NTC Test: 台架电源与 NTC 测试
+            USB Signal Test: 12 Mb/s USB 信号测试
+            BLE Range & Plate Trial: 蓝牙距离与定位板试验
+            Testing & Calibration: 静态校准与波形测试
+            Calibration Method: 60 键静电容校准方法
+            Source Architecture: 源码模块说明
+            Firmware Overview: 固件总览
+            Portable EC Core: 可移植静电容核心
+            ZMK Target Module: ZMK 目标板级模块
+            Mechanical CAD: 机械结构与 CAD
+            Raytac Variant: Raytac 方案
+            Raytac Overview: Raytac 方案总览
+            Raytac Build Handbook: Raytac 制作手册
+            Open-Bench Bring-Up: 无外壳台架验收
+            First-Article Order: 首件下单参数
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home:
+      - Overview: index.md
+      - Start Here: start-here.md
+      - Master Guide Index: build.md
+  - Purchasing:
+      - Purchasing Overview: purchasing/index.md
+      - BOM & Inventory: purchasing/bom-and-inventory.md
+      - PCB, Stencil & 3D Printing: purchasing/pcb-and-mechanical-ordering.md
+      - Battery Pack RFQ: purchasing/battery-pack-rfq.md
+  - Installation:
+      - Installation Roadmap: installation/index.md
+      - 1. PCB Soldering & Bring-Up: installation/01-pcb-soldering.md
+      - 12-Step Soldering Guide: assembly/e73-corner/soldering.md
+      - 2. Firmware & 60-Key Calibration: installation/02-firmware-and-calibration.md
+      - 3. Case Prep & 9-Wire Harness: installation/03-case-and-harness.md
+      - 16 Retainers & 17 Films: installation/retainers.md
+      - 4. Switches, Stabilizers & Plate: installation/04-switches-and-plate.md
+      - 5. Service Covers & Disassembly: installation/05-service-and-disassembly.md
+      - Parallel-Jaw Service Tool: installation/service-tool.md
+      - Connector Parking Supports: installation/parking-support.md
+  - Development:
+      - Developer Guide: development/index.md
+      - KiCad Project Check: development/project-files.md
+      - Offline Delivery Bundle: development/delivery-guide.md
+      - Design Reviews:
+          - CORNER-07 Layout Review: development/corner-review.md
+          - Power, Charging & PCB Process: development/power-and-process.md
+          - Drill, Mask & Stencil Apertures: development/aperture-review.md
+          - 9-Wire Harness Study: development/harness-study.md
+          - Closed-Case Service Study: development/case-service-study.md
+      - First-Article Testing:
+          - First-Article Checklist: development/first-article-checklist.md
+          - Bench Power & NTC Test: development/bench-power-test.md
+          - USB Signal Test: development/usb-signal-test.md
+          - BLE Range & Plate Trial: development/ble-range-test.md
+          - Testing & Calibration: testing/index.md
+          - Calibration Method: testing/calibration.md
+      - Source Architecture:
+          - Firmware Overview: firmware/index.md
+          - Portable EC Core: firmware/yeti60/index.md
+          - ZMK Target Module: firmware/target/index.md
+          - Mechanical CAD: mechanical/index.md
+  - Raytac Variant:
+      - Raytac Overview: variants/raytac/index.md
+      - Raytac Build Handbook: variants/raytac/BUILD.md
+      - Open-Bench Bring-Up: variants/raytac/OPEN-BENCH.md
+      - First-Article Order: variants/raytac/hardware/usb-short-route/FIRST-ARTICLE.md
