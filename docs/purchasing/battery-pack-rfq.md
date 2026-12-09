@@ -67,3 +67,17 @@ The pigtail is supplied pre-assembled on the pack (do not order loose battery wi
 
 1. **Unpowered check**: Measure finished `L × W × T` (`≤ 85 × 43 × 4.8 mm`), verify `SHR-03V-S` pin 1/2 voltage polarity and pin 3–2 room-temperature resistance (`~10 kΩ` at `25 °C`), and dry-fit lead routing only after testing with the [inert pack gauge](../installation/03-case-and-harness.md#2-inert-battery-fit-gauge).
 2. **Charged qualification**: After the board passes simulator bring-up ([Bench Power Test](../development/bench-power-test.md)), log full CC/CV/termination curves in both configured `USB500` (`SW100` ON) and autonomous `USB100` (`SW100` OFF), verify independent hot/cold cutoff, and record closed-case cell/IC temperatures in the [First-Article Checklist](../development/first-article-checklist.md).
+
+---
+
+## 5. Practical Off-the-Shelf Substitution Rules (Personal DIY / First-Article Builds)
+
+The full `YETI60-BAT-1600-1S` specification above is the formal release standard (including independent PCM thermal cutoff during autonomous `SW100`-OFF `USB100` trickle charging). For a **personal DIY or single-unit prototype** where custom pack MOQ is impractical, **smaller outer dimensions (`≤ 85 × 43 × 4.8 mm`) alone are NOT sufficient**. Any smaller off-the-shelf 1S pouch pack MUST satisfy all **four hard requirements**:
+
+1. **Mandatory 3-wire `10 kΩ` NTC (`103AT-2` compatible, `B ≈ 3435 K`)**: Mainboard `J2.3` feeds BQ24074's `TS` pin. A standard **2-wire pack** leaves `TS` floating and BQ24074 will refuse to charge. Never bypass `TS` with a fixed resistor — doing so disables charger over-temperature protection.
+2. **Continuous charge rating `≥ 450 mA` (recommended `≥ 1000 mAh` at `0.5C`)**: Mainboard `R40 = 2.21 kΩ` hard-programs fast charge up to **`445.6 mA`** (`403 mA` typical) with termination up to **`29.3 mA`**. Do not plug in an undersized `200–500 mAh` cell rated only for `0.5C` without lowering `I_CHG` first (if you intentionally use a smaller cell such as `600 mAh`, raise `0402` resistor `R40` per `I_CHG ≈ 890 / R40`, e.g., `4.42 kΩ` for `~200 mA`).
+3. **Integrated PCM protection board**: Always use a protected `3.7 V` (`4.20 V` full) Li-ion/LiPo pack with OVP/UVP/OCP/short protection (never a bare cell).
+4. **`JST SH 1.0 mm 3-pin` (`SHR-03V-S`) with thin `28 AWG` leads (`OD ≤ 0.65 mm`, `~107–114 mm` free length)**: Most off-the-shelf 3-wire packs ship with `PH 2.0` or `MX 1.25` plugs and short leads — re-terminate to `SHR-03V-S` and **verify every pin with a multimeter before mating** (`Pin 1 = PACK+`, `Pin 2 = PACK−`, `Pin 3 = NTC ~10 kΩ to PACK−`; never trust wire colors). Pad any extra `L × W` pocket gap gently with thin insulating foam without exceeding the `4.8 mm` height limit.
+
+> [!TIP]
+> **No battery is needed for early bring-up**: Bare-PCB soldering, `3.3 V` rail checks, SWD flashing, USB/BLE debugging, and 60-key EC calibration all run without a battery installed. Typical off-the-shelf DIY candidates are protected 3-wire (`10k` NTC) packs around `404060` / `404065` / `404070` (`≤ 80 × 40 × 4.5 mm`, `1000–1500 mAh`), re-terminated to `SHR-03V-S`.

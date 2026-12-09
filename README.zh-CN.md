@@ -16,17 +16,17 @@
 
 ---
 
-## E73 分角色文档导航
+## E73 分阶段文档导航
 
-仓库根目录主线方案为 **E73 CORNER-07**（`Ebyte E73-2G4M08S1C` 正面贴装于标准 HHKB 未用的右下角，`285.0 × 94.6 mm` 普通四层板，配套带 `J2`／`J4` 底部检修盖的 **M05** 底壳）。所有文档已按**购买制造**、**安装组装**、**开发验证**三条独立主线重排：
+仓库根目录主线方案为 **E73 CORNER-07**（`Ebyte E73-2G4M08S1C` 正面贴装于标准 HHKB 未用的右下角，`285.0 × 94.6 mm` 普通四层板，推荐首件采用带 `J2`／`J4` 底部检修盖的 **M05 让位试装底壳**）。首次制作建议按 **[START-HERE.zh-CN.md](START-HERE.zh-CN.md)** 五步推进，或按阶段直达：
 
-| 指南分类 | 适用场景 | 总入口与核心分册 |
+| 阶段分区 | 适用场景 | 核心入口与分册 |
 |---|---|---|
-| **1. 购买与制造指南** | 物料清点、库存抵扣、PCB／钢网／CNC／3D 打印下单参数、定制电池包询价 | **[购买与制造总览](docs/purchasing/README.zh-CN.md)** · [75 件 BOM 与库存抵扣](docs/purchasing/bom-and-inventory.zh-CN.md) · [PCB、钢网与 3D 打印下单](docs/purchasing/pcb-and-mechanical-ordering.zh-CN.md) · [保护电池包询价规格](docs/purchasing/battery-pack-rfq.zh-CN.md) |
-| **2. 安装、焊接与刷机指南** | 空板分步焊接、SWD 刷机、60 键静电容校准、壳体嵌件与 9 芯线束、NiZ 轴体组装及拆修 | **[安装与组装路线图](docs/installation/README.zh-CN.md)** · [第 1 步：PCB 焊接与上电](docs/installation/01-pcb-soldering.zh-CN.md) · [第 2 步：固件刷写与校准](docs/installation/02-firmware-and-calibration.zh-CN.md) · [第 3 步：外壳与线束制作](docs/installation/03-case-and-harness.zh-CN.md) · [第 4 步：轴体与定位板](docs/installation/04-switches-and-plate.zh-CN.md) · [第 5 步：检修盖与拆机工具](docs/installation/05-service-and-disassembly.zh-CN.md) |
-| **3. 开发、工程与验收指南** | 仓库架构、KiCad／CAD／ZMK 源码、固件编译与模拟测试、工程核算报告及首件验收记录表 | **[开发与工程总指南](docs/development/README.zh-CN.md)** · [KiCad 工程核对](docs/development/project-files.zh-CN.md) · [CORNER-07 工程审查](docs/development/corner-review.zh-CN.md) · [功耗、充电与工艺核算](docs/development/power-and-process.zh-CN.md) · [首件逐项验收表](docs/development/first-article-checklist.zh-CN.md) |
+| **1. 购买与下单** | 75 件 BOM、库存抵扣、PCB／钢网／CNC／SLA 下单参数、定制与 DIY 三线电池要求 | **[购买总览](docs/purchasing/README.zh-CN.md)** · [BOM 与库存抵扣](docs/purchasing/bom-and-inventory.zh-CN.md) · [PCB、钢网与 3D 打印下单](docs/purchasing/pcb-and-mechanical-ordering.zh-CN.md) · [电池规格与 DIY 替代要求](docs/purchasing/battery-pack-rfq.zh-CN.md) |
+| **2. 焊接、刷机与组装** | 空板分步焊接、SWD 刷机、60 键校准、M05 外壳嵌件与 9 芯线束、NiZ 轴体与拆修 | **[安装路线图](docs/installation/README.zh-CN.md)** · [第 1 步：PCB 焊接](docs/installation/01-pcb-soldering.zh-CN.md)（[12 步图文网页](docs/assembly/e73-corner/soldering.zh-CN.html)） · [第 2 步：固件与校准](docs/installation/02-firmware-and-calibration.zh-CN.md) · [第 3 步：外壳与线束](docs/installation/03-case-and-harness.zh-CN.md) · [第 4 步：轴体与定位板](docs/installation/04-switches-and-plate.zh-CN.md) · [第 5 步：检修与拆机](docs/installation/05-service-and-disassembly.zh-CN.md) |
+| **3. 首件测试与验收** | 12 阶段首件验收表、台架电源／NTC／浪涌测试、12 Mb/s USB 与蓝牙距离试验 | **[首件逐项验收表](docs/development/first-article-checklist.zh-CN.md)** · [台架电源与 NTC](docs/development/bench-power-test.zh-CN.md) · [USB 信号测试](docs/development/usb-signal-test.zh-CN.md) · [蓝牙距离测试](docs/development/ble-range-test.zh-CN.md) · [校准算法规范](docs/testing/calibration.zh-CN.md) |
+| **4. 工程审查与源码** | 仓库架构、KiCad／CAD／ZMK 源码、自动化校验脚本与工程核算报告 | **[开发总指南](docs/development/README.zh-CN.md)** · [KiCad 工程核对](docs/development/project-files.zh-CN.md) · [CORNER-07 审查](docs/development/corner-review.zh-CN.md) · [功耗与工艺核算](docs/development/power-and-process.zh-CN.md) · [完整总索引](BUILD.zh-CN.md) |
 
-- **五步快速上手路线图**：[START-HERE.zh-CN.md](START-HERE.zh-CN.md) · [E73 总目录索引](BUILD.zh-CN.md)
 - **独立离线交付包**：[`delivery/YETI60-E73/START-HERE.zh-CN.md`](delivery/YETI60-E73/START-HERE.zh-CN.md) · [离线网页手册 (`index.zh-CN.html`)](delivery/YETI60-E73/index.zh-CN.html) · 随时运行 `python3 scripts/check_e73_delivery.py` 校验完整性
 
 ---

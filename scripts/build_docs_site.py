@@ -51,9 +51,23 @@ def load_upstream_dirs() -> list[Path]:
     return [(ROOT / cfg[s]["path"]).resolve() for s in cfg.sections() if "path" in cfg[s]]
 
 
+RAYTAC_ENTRY_FILES = {
+    Path("variants/raytac/README.md"),
+    Path("variants/raytac/README.zh-CN.md"),
+    Path("variants/raytac/BUILD.md"),
+    Path("variants/raytac/BUILD.zh-CN.md"),
+    Path("variants/raytac/OPEN-BENCH.md"),
+    Path("variants/raytac/OPEN-BENCH.zh-CN.md"),
+    Path("variants/raytac/hardware/usb-short-route/FIRST-ARTICLE.md"),
+    Path("variants/raytac/hardware/usb-short-route/FIRST-ARTICLE.zh-CN.md"),
+}
+
+
 def repo_to_staged_rel(rel: Path) -> tuple[str, Path] | None:
     """Map a repo-relative Markdown path to (locale, path_inside_locale)."""
     if rel.parts and rel.parts[0] == "delivery":
+        return None
+    if rel.parts and rel.parts[0] == "variants" and rel not in RAYTAC_ENTRY_FILES:
         return None
     zh = rel.name.endswith(".zh-CN.md")
     locale = "zh" if zh else "en"
@@ -281,6 +295,8 @@ def build_site_docs() -> None:
             return match.group(0)
 
         text = MD_LINK_RE.sub(rewrite_link, text)
+        if inner_path.parts and inner_path.parts[0] == "variants":
+            text = "---\nsearch:\n  exclude: true\n---\n\n" + text
         dst_file.write_text(text, encoding="utf-8")
 
     print(

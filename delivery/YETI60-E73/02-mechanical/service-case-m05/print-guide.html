@@ -59,8 +59,8 @@
 <p>[!IMPORTANT]
 <strong>Free Length vs Cut Length</strong>: CSV values below are <strong>exposed insulation lengths</strong> from housing exit plane to housing exit plane (or pack exit face). Measure your contact crimp insertion allowance on a test piece and <strong>add both end allowances</strong> before cutting wire! Match the CSV to your printed bottom:</p>
 <ul>
-<li><strong>M05 Relieved Trial Bottom + Enlarged Front Guides</strong>: <a href="relieved-trial/wire-lengths-relieved.csv"><code>wire-lengths-relieved.csv</code></a></li>
-<li><strong>Standard M05 Bottom + Standard Guides</strong>: <a href="harness/wire-lengths-m05.csv"><code>wire-lengths-m05.csv</code></a></li>
+<li><strong>M05 Relieved Trial Bottom + Enlarged Front Guides (Recommended First-Article Baseline)</strong>: <a href="relieved-trial/wire-lengths-relieved.csv"><code>wire-lengths-relieved.csv</code></a></li>
+<li><strong>Standard M05 Bottom + Standard Guides (Precision-Channel Reference Only)</strong>: <a href="harness/wire-lengths-m05.csv"><code>wire-lengths-m05.csv</code></a></li>
 </ul>
 </blockquote>
 <p><img src="../../06-validation/m05-harness-plan.png" alt="M05 installed cable paths and winding stations" /></p>
@@ -98,7 +98,7 @@
 <h2 id="4-dry-fit-retainers-covers--harness-before-live-power">4. Dry-Fit Retainers, Covers &amp; Harness Before Live Power</h2>
 <ol>
 <li>Trim and inspect all <strong>16 rigid retainers</strong> (<code>3 USB-R</code>, <code>4 USB-F</code> base/lid pieces, <code>7 PWR-*</code>, and <code>2 M05 BAT-R</code> at <a href="harness/BAT-R1-M05.step">BAT-R1-M05.step</a> / <a href="harness/BAT-R2-M05.step">BAT-R2-M05.step</a>) and cut the <strong>17 polyimide film pieces</strong> (<code>3M 5413</code>, measured <code>≤0.075 mm</code> thick, including <a href="harness/BAT-R1-film-M05.step">BAT-R1-film-M05.step</a> / <a href="harness/BAT-R2-film-M05.step">BAT-R2-film-M05.step</a>) per the <a href="../../04-assembly/retainers.html">Retainers &amp; Films Guide</a>.</li>
-<li>Temporarily position the 7 case-mounted guides in the lower shell and 6 PCB-mounted guides on the unpowered mainboard underside, seat the C5 board, inert battery gauge, and unpowered 9-wire harness, and check continuity/polarity with a multimeter.</li>
+<li>Temporarily position the <strong>7 case-mounted bases/guides</strong> (<code>USB-R1..R3</code>, <code>USB-F1/F2-base</code>, <code>BAT-R1/R2</code>) in the lower shell and <strong>6 PCB-mounted bases/guides</strong> (<code>PWR-R1..R5</code>, <code>PWR-F-upper</code>) on the unpowered mainboard underside, seat the C5 board, inert battery gauge, and unpowered 9-wire harness, close the <strong>3 matching lids</strong> (<code>USB-F1/F2-lid</code>, <code>PWR-F-lower</code>, totaling <strong>16</strong> rigid retainers), and check continuity/polarity with a multimeter.</li>
 <li>With <code>J2</code> and <code>J4</code> covers removed, verify the full extraction/parking/25 mm vertical deck-lift sequence (<a href="../../04-assembly/service-disassembly.html">Stage 5: Cover Service</a>) before permanently bonding any guide or connecting a real battery.</li>
 </ol>
 </main></html>

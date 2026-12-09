@@ -16,18 +16,18 @@ When a host configures USB, the keyboard reports over USB HID with automatic pri
 
 ---
 
-## E73 Documentation Guides (By Role)
+## E73 Documentation Guides (By Track)
 
-The primary root design is **E73 CORNER-07** (`Ebyte E73-2G4M08S1C` front-mounted in the unused lower-right HHKB corner, `285.0 × 94.6 mm` ordinary 4-layer PCB, **M05** bottom shell with `J2`/`J4` service covers). Documentation is organized into three separated tracks:
+The primary root design is **E73 CORNER-07** (`Ebyte E73-2G4M08S1C` front-mounted in the unused lower-right HHKB corner, `285.0 × 94.6 mm` ordinary 4-layer PCB, **M05 relieved-trial** bottom shell with `J2`/`J4` service covers). Start with **[START-HERE.md](START-HERE.md)** for the 5-step build order, or jump directly to your track:
 
 | Track | Scope | Entry Guide & Key Sub-Guides |
 |---|---|---|
-| **1. Purchasing & Manufacturing** | What to buy, stock deduction, PCB/stencil/CNC/3DP order settings, custom battery RFQ | **[Purchasing Overview](docs/purchasing/README.md)** · [75-Part BOM & Inventory](docs/purchasing/bom-and-inventory.md) · [PCB, Stencil & 3DP Ordering](docs/purchasing/pcb-and-mechanical-ordering.md) · [Battery Pack RFQ](docs/purchasing/battery-pack-rfq.md) |
-| **2. Installation & Assembly** | Bare-PCB reflow, SWD flashing, 60-key EC calibration, case prep, 9-wire harness, NiZ switch assembly & service | **[Installation Roadmap](docs/installation/README.md)** · [Stage 1: PCB Soldering](docs/installation/01-pcb-soldering.md) · [Stage 2: Firmware & Calibration](docs/installation/02-firmware-and-calibration.md) · [Stage 3: Case & Harness](docs/installation/03-case-and-harness.md) · [Stage 4: Switches & Plate](docs/installation/04-switches-and-plate.md) · [Stage 5: Cover Service](docs/installation/05-service-and-disassembly.md) |
-| **3. Development & Validation** | Repository architecture, KiCad/CAD/ZMK sources, build/audit scripts, engineering studies & first-article test sheets | **[Developer Guide](docs/development/README.md)** · [KiCad Project Check](docs/development/project-files.md) · [CORNER-07 Review](docs/development/corner-review.md) · [Power & Process](docs/development/power-and-process.md) · [First-Article Checklist](docs/development/first-article-checklist.md) |
+| **1. Purchasing & Ordering** | 75-part BOM, stock deduction, PCB/stencil/CNC/SLA orders, custom & DIY 3-wire NTC battery rules | **[Purchasing Overview](docs/purchasing/README.md)** · [BOM & Inventory](docs/purchasing/bom-and-inventory.md) · [PCB, Stencil & 3DP Ordering](docs/purchasing/pcb-and-mechanical-ordering.md) · [Battery Pack Spec & DIY Rules](docs/purchasing/battery-pack-rfq.md) |
+| **2. Installation & Assembly** | Bare-PCB reflow, SWD flashing, 60-key EC calibration, M05 case/harness, NiZ switches & cover service | **[Installation Roadmap](docs/installation/README.md)** · [1. PCB Soldering](docs/installation/01-pcb-soldering.md) ([12-Step Visual Guide](docs/assembly/e73-corner/soldering.html)) · [2. Firmware & Calibration](docs/installation/02-firmware-and-calibration.md) · [3. Case & Harness](docs/installation/03-case-and-harness.md) · [4. Switches & Plate](docs/installation/04-switches-and-plate.md) · [5. Service & Disassembly](docs/installation/05-service-and-disassembly.md) |
+| **3. First-Article Validation** | 12-stage acceptance checklist, bench power/NTC/inrush tests, 12 Mb/s USB & BLE range trials | **[First-Article Checklist](docs/development/first-article-checklist.md)** · [Bench Power & NTC](docs/development/bench-power-test.md) · [USB Signal](docs/development/usb-signal-test.md) · [BLE Range](docs/development/ble-range-test.md) · [Calibration Spec](docs/testing/calibration.md) |
+| **4. Engineering & Sources** | Repo layout, KiCad/CAD/ZMK sources, build/audit scripts & design studies | **[Developer Guide](docs/development/README.md)** · [KiCad Project Check](docs/development/project-files.md) · [CORNER-07 Review](docs/development/corner-review.md) · [Power & Process](docs/development/power-and-process.md) · [Full Master Index](BUILD.md) |
 
-- **Quick-Start Roadmap**: [START-HERE.md](START-HERE.md) · [E73 Master Index](BUILD.md)
-- **Self-Contained Offline Bundle**: [`delivery/YETI60-E73/START-HERE.md`](delivery/YETI60-E73/START-HERE.md) · [Offline Web Manual (`index.html`)](delivery/YETI60-E73/index.html) · Verify integrity anytime with `python3 scripts/check_e73_delivery.py`
+- **Self-Contained Offline Bundle**: [`delivery/YETI60-E73/START-HERE.md`](delivery/YETI60-E73/START-HERE.md) · [Offline Web Manual (`index.html`)](delivery/YETI60-E73/index.html) · Verify anytime with `python3 scripts/check_e73_delivery.py`
 
 ---
 

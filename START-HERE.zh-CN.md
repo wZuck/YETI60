@@ -8,9 +8,9 @@
 
 按以下五个阶段依次推进：
 
-1. **采购物料与外发加工** —— 清点现有库存，补购主板 67 件元件与静电容结构件，按参数下四层 PCB、双面 0.12 mm 钢网、CNC 钢定位板与 SLA 树脂壳／理线件毛坯，并向电芯厂发送定制保护电池包询价：
+1. **采购物料与外发加工** —— 清点现有库存，补购主板 67 件元件与静电容结构件，按参数下四层 PCB、双面 0.12 mm 钢网、CNC 钢定位板与 **M05 让位试装版** SLA 树脂壳／理线件毛坯，并按定制询价或个人 DIY 4 条硬性要求准备带 `10k` NTC 的三线保护电池包：
    - [购买与制造总览](docs/purchasing/README.zh-CN.md)
-   - [75 件 BOM 与库存抵扣](docs/purchasing/bom-and-inventory.zh-CN.md) · [PCB、钢网与 3D 打印下单](docs/purchasing/pcb-and-mechanical-ordering.zh-CN.md) · [保护电池包询价规格](docs/purchasing/battery-pack-rfq.zh-CN.md)
+   - [75 件 BOM 与库存抵扣](docs/purchasing/bom-and-inventory.zh-CN.md) · [PCB、钢网与 3D 打印下单](docs/purchasing/pcb-and-mechanical-ordering.zh-CN.md) · [电池包规格与 DIY 替代要求](docs/purchasing/battery-pack-rfq.zh-CN.md)
 2. **空板焊接与限流上电** —— 按分阶段顺序回流焊接主板（先焊背面 `B.Paste` 电源与模拟器件，再焊正面 `F.Paste` `U1` E73 模组），不接真实电池完成台架 3.3 V 上电检查：
    - [第 1 步：空板焊接与上电](docs/installation/01-pcb-soldering.zh-CN.md) · [12 步图文焊接网页](docs/assembly/e73-corner/soldering.zh-CN.html)
 3. **刷写固件与 60 键校准** —— 通过背面 `J3` SWD 触点刷入 `calibrator.hex`，装好定位板／胶碗／锥簧后完成 60 键有界采样保存，并以保留设置分区的方式升级至 `normal.hex`：

@@ -8,9 +8,9 @@ Choose one hardware variant and keep its PCB, plate, shell, harness, and firmwar
 
 Follow these five stages in order:
 
-1. **Purchase & Fabricate** — Count stock, buy the 67 net mainboard parts + mechanical kit, submit the 4-layer PCB / two-sided 0.12 mm stencils / CNC plate / SLA shell & guide blanks, and send the custom battery RFQ:
+1. **Purchase & Fabricate** — Count stock, buy the 67 net mainboard parts + mechanical kit, submit the 4-layer PCB / two-sided 0.12 mm stencils / CNC plate / **M05 relieved-trial** SLA shell & guide blanks, and source a protected 3-wire (`10k` NTC) battery pack (custom RFQ or DIY off-the-shelf rules):
    - [Purchasing & Manufacturing Overview](docs/purchasing/README.md)
-   - [75-Part BOM & Inventory Plan](docs/purchasing/bom-and-inventory.md) · [PCB, Stencil & 3DP Ordering](docs/purchasing/pcb-and-mechanical-ordering.md) · [Battery Pack RFQ](docs/purchasing/battery-pack-rfq.md)
+   - [75-Part BOM & Inventory Plan](docs/purchasing/bom-and-inventory.md) · [PCB, Stencil & 3DP Ordering](docs/purchasing/pcb-and-mechanical-ordering.md) · [Battery Pack Spec & DIY Rules](docs/purchasing/battery-pack-rfq.md)
 2. **Solder & Bench Check** — Reflow the bare mainboard in stages (`B.Paste` back parts first, then `F.Paste` `U1` E73 module) and verify 3.3 V power on an open bench without a battery:
    - [Stage 1: Bare-PCB Soldering](docs/installation/01-pcb-soldering.md) · [Illustrated 12-Step Bench Guide](docs/assembly/e73-corner/soldering.html)
 3. **Flash & Calibrate** — Flash `calibrator.hex` over `J3` SWD, assemble the plate/domes/springs on an insulating bench support, capture all 60 keys, and upgrade to `normal.hex` while preserving the settings partition:

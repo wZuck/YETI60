@@ -43,8 +43,8 @@
 
 > [!IMPORTANT]
 > **自由长度 ≠ 裁线总长**：CSV 表中数值均为胶壳尾面至胶壳尾面（或电池出线面）之间的**外露绝缘皮自由长度**。裁线前请先在样线上实测两端端子压入胶壳的吃线余量并**叠加到自由长度上**！请严格按所打印的底壳版本选用对应表格：
-> - **M05 让位试装底壳＋加大前理线件**：[`wire-lengths-relieved.zh-CN.csv`](../../delivery/YETI60-E73/02-mechanical/service-case-m05/relieved-trial/wire-lengths-relieved.zh-CN.csv)
-> - **标准 M05 底壳＋标准理线件**：[`wire-lengths-m05.zh-CN.csv`](../../hardware/e73-hhkb-corner/mechanical/service-case-m05/harness/wire-lengths-m05.zh-CN.csv)
+> - **M05 让位试装底壳＋加大前理线件（推荐首件基线）**：[`wire-lengths-relieved.zh-CN.csv`](../../delivery/YETI60-E73/02-mechanical/service-case-m05/relieved-trial/wire-lengths-relieved.zh-CN.csv)
+> - **标准 M05 底壳＋标准理线件（仅精密渠道参考）**：[`wire-lengths-m05.zh-CN.csv`](../../hardware/e73-hhkb-corner/mechanical/service-case-m05/harness/wire-lengths-m05.zh-CN.csv)
 
 ![M05 内部线束路径与双绞工位图](../../hardware/e73-hhkb-corner/audit/m05-harness-plan.zh-CN.png)
 
@@ -59,5 +59,5 @@
 ## 4. 通电前的理线件、检修盖与整套干试装
 
 1. 按[理线件与胶膜详解](retainers.zh-CN.md)切分精修全部 **16 件刚性理线件**（`3` 件 `USB-R`、`4` 件 `USB-F` 底座／上盖、`7` 件 `PWR-*` 以及 `2` 件 M05 电池理线件 [BAT-R1-M05.step](../../hardware/e73-hhkb-corner/mechanical/service-case-m05/harness/BAT-R1-M05.step)／[BAT-R2-M05.step](../../hardware/e73-hhkb-corner/mechanical/service-case-m05/harness/BAT-R2-M05.step)），并用实测厚度 `≤0.075 mm` 的 `3M 5413` 胶带净裁 **17 片保持胶膜**（含折叠参考 [BAT-R1-film-M05.step](../../hardware/e73-hhkb-corner/mechanical/service-case-m05/harness/BAT-R1-film-M05.step)／[BAT-R2-film-M05.step](../../hardware/e73-hhkb-corner/mechanical/service-case-m05/harness/BAT-R2-film-M05.step)）。
-2. 在**不通电**状态下，将 7 件底壳理线件与 6 件主板背面理线件临时定位，装入 C5 子板、惰性电池量规及 9 芯线束，用万用表复测每根针脚导通与极性。
+2. 在**不通电**状态下，将 **7 件底壳底座／理线件**（`USB-R1..R3`、`USB-F1/F2-base`、`BAT-R1/R2`）与 **6 件主板背面底座／理线件**（`PWR-R1..R5`、`PWR-F-upper`）临时定位，装入 C5 子板、惰性电池量规及 9 芯线束，扣合 **3 件配套盖板**（`USB-F1/F2-lid`、`PWR-F-lower`，合计 **16** 件刚性理线件），并用万用表复测每根针脚导通与极性。
 3. 拆下 `J2`、`J4` 两块检修盖，按[第 5 步：底部检修与拆机](05-service-and-disassembly.zh-CN.md)完整演练一次夹爪拔插、支架停放与 25 mm 垂直抬升无干涉后，方可正式粘固理线件。

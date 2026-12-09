@@ -69,6 +69,9 @@ Order metal parts in millimetres at `100%` scale. Cut and test the small coupon 
 
 ## M05 relieved trial STL upload list
 
+> [!TIP]
+> **Recommended First-Article Baseline**: Use the **M05 relieved-trial** bottom shell, enlarged front guides, and relieved wire-length table below as your primary first-article build set. (Standard non-relieved M05 files remain in the repo only for precision-channel reference.)
+
 For the M05 relieved trial, quote one copy of each mandatory STL below as separate items in **tough engineering SLA resin** at **`100%` scale in millimetres** (do not rescale or add arbitrary shrinkage factors; keep supports off mating ledges, cover pockets, wire channels, and insert bores, and fully post-cure). Print the front guide carrier and pilot floor coupon first to confirm fit before printing the full bottom shell. Keep the relieved bottom, enlarged front guides, and relieved wire lengths together as a matched set ([standard M05 vs relieved trial details](../installation/03-case-and-harness.md)).
 
 | Category | Direct STL Upload Link | Qty per STL | Units / Scale | Yield & Purpose |
@@ -87,7 +90,7 @@ For the M05 relieved trial, quote one copy of each mandatory STL below as separa
 
 ---
 
-## 4. Optional Test & Service Fixtures to Print
+## Optional Test & Service Fixtures to Print
 
 For dry-fit verification and safe connector extraction, also print these insulating resin fixtures (`100%` scale in `mm`):
 
