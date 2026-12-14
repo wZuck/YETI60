@@ -14,7 +14,7 @@ Use the complete 12-step illustrated soldering manual to populate all **75 fitte
 
 1. **Inspect the bare 4-layer PCB first**:
    - Confirm outline (`285.0 × 94.6 mm`), ENIG flatness across all 60 front EC electrodes, tented through-vias, and intact solder-mask islands on `U5`, `U6`, `C42`, and `SW1`.
-   - With a multimeter in continuity/resistance mode, confirm **no bare-board short** between `+3.3V`, `USB_5V`, `VSYS`, `VBAT`, and `GND`.
+   - With a multimeter in continuity/resistance mode, confirm **no bare-board short** between `+3.3V`, `USB_5V` (`VBUS`/`USB_FEED`), `VSYS`, `BAT_CELL` (battery positive), and `GND`.
 2. **Keep `JP1` and `J3` clean of solder**:
    - `JP1` is an unpopulated AFE gain jumper (`R16`/`R17` already set nominal gain `101`); leave `JP1` open.
    - `J3` is a bare 6-pad `1.27 mm`-pitch SWD pogo contact array; solder domes on `J3` cause uneven spring-pin contact.

@@ -4,59 +4,59 @@
   "CMake_mutation_cases": [
     {
       "case": "same",
-      "version": "0xa2a6b2b5"
+      "version": "0x2aefd711"
     },
     {
       "case": "scanner",
-      "version": "0xb273fe23"
+      "version": "0x3d27b683"
     },
     {
       "case": "GPIO-mode",
-      "version": "0xb49a2269"
+      "version": "0x500e4039"
     },
     {
       "case": "scan-control",
-      "version": "0x439339f6"
+      "version": "0x12b01166"
     },
     {
       "case": "waveform",
-      "version": "0xa8566b41"
+      "version": "0x4a2a152d"
     },
     {
       "case": "calibration",
-      "version": "0xd70f6fb4"
+      "version": "0xb8521612"
     },
     {
       "case": "header",
-      "version": "0xb5b5c8db"
+      "version": "0xa45d4a83"
     },
     {
       "case": "fit-limits",
-      "version": "0x2f9062fd"
+      "version": "0x28a78215"
     },
     {
       "case": "mechanism",
-      "version": "0xd9f64a42"
+      "version": "0x9959f8ac"
     },
     {
       "case": "stack",
-      "version": "0x825fdf6b"
+      "version": "0x81eec9c6"
     },
     {
       "case": "plate",
-      "version": "0x549968f0"
+      "version": "0x17bc387f"
     },
     {
       "case": "keymap-only",
-      "version": "0xa2a6b2b5"
+      "version": "0x2aefd711"
     },
     {
       "case": "effective-idle",
-      "version": "0xbcea7c6d"
+      "version": "0xfc22fadc"
     },
     {
       "case": "effective-gating",
-      "version": "0xcc616a50"
+      "version": "0xd150fb65"
     }
   ],
   "native_gesture_output": "Pinned ZMK tap dance: single, hold, slow taps and interrupted taps do not clear; double tap dispatches selected-profile clear once",
@@ -72,12 +72,12 @@
     "firmware/target/Kconfig": "66d9b8b01ae813218f36297561d89b524fe824e30f06f18e49ac45feb1c3c912",
     "firmware/target/boards/yeti/yeti60/yeti60.dts": "2434f8a86afd1571c7c34d320e18f71195bac5ee3cc32dd75f098fc6088ec8a8",
     "firmware/target/boards/yeti/yeti60/yeti60_defconfig": "982aaf599a5c844146777dee6ea5a6d4ffcd9651e4ba76246cfd506b7ce1b12f",
-    "firmware/target/calibration-contract.cmake": "4f9fc4b15d803be0d2657a43fac1766061d60c40c22a683fb20b00b6320ec0e1",
+    "firmware/target/calibration-contract.cmake": "a40028891919d6945026d82e23b83b793235e034283c175f93f4d9dfab066bb7",
     "firmware/target/config/west.yml": "04dfc8292b18ac323cc82ebd76e37f12891eb4c4ff4e49593a65409a7023d912",
     "firmware/target/config/yeti60.conf": "13332769ae78f197d3268ec8ad9c9aa1e7578f19387c3f8a1ef4f9355a6acc7f",
     "firmware/target/config/yeti60.keymap": "bb26bb848769ada293de3ee11fa968692a502139c186fabbda408edadb322979",
     "firmware/target/src/gpio_modes.h": "3fae72b5f56a0ecddcb21cd68c103612aa2ab219363373b4275381e203796a8b",
-    "firmware/target/src/scanner.c": "ca00bfc24035baafb02c55cecdf65880b45497882eaa322d66784df1a8bd055d",
+    "firmware/target/src/scanner.c": "1d2b964a28818ecfd2fe22271568a399e81c1f5a5a877b50f37c550c0c4a3903",
     "firmware/target/src/scanner_control.c": "7214d930f8c4d6144a7d74657e79b14380a336356f508edf59f0fc1ddcf5006a",
     "firmware/target/src/scanner_control.h": "8198cb579fde32f52247776bfc4d07f3fa91969b0c095b3e0633133539f057fd",
     "firmware/yeti60/board_pins.h": "600c09916700dd1087d4394d867c3843ed853852be2b890045508fd2d6668773",

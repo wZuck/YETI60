@@ -59,8 +59,8 @@ int yeti_target_usb_init(void) {
     return failed ? -EIO : 0;
   }
   int err = configure_pin(PIN_CHG_CE_N, GPIO_OUTPUT_HIGH);
-  err |= configure_pin(PIN_CHG_EN1, GPIO_OUTPUT_LOW);
   err |= configure_pin(PIN_CHG_EN2, GPIO_OUTPUT_LOW);
+  err |= configure_pin(PIN_CHG_EN1, GPIO_OUTPUT_LOW);
   initialized = true;
   fault |= err != 0;
   apply_charger();
@@ -112,10 +112,11 @@ extern int __real_usb_enable(usb_dc_status_callback callback);
 int __wrap_usb_enable(usb_dc_status_callback callback) {
   k_spinlock_key_t key = k_spin_lock(&lock);
   bool ready = initialized && !fault;
+  if (ready)
+    upstream = callback;
   k_spin_unlock(&lock, key);
   if (!ready)
     return -ENODEV;
-  upstream = callback;
   int err = __real_usb_enable(usb_status);
   if (err) {
     k_spinlock_key_t key = k_spin_lock(&lock);

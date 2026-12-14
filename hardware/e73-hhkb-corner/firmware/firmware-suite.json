@@ -9,16 +9,16 @@
   "NVS_cut_trials": 14795,
   "analog_model": "passive RC sensitivity only; measured NiZ/opamp/timing margins remain open",
   "evidence_sha256": {
-    "docs/audit/gpio-mode-policy.json": "9ae9e07df03e8fd72975a131511f6df25b5cb9dd791b64d73005d7900ddf79ea",
-    "docs/audit/scan-control.json": "cbb337ee761dfc3f2eb32e67b30d247f3a1bee08f522d3a90fd18440ec2acabf",
-    "docs/audit/key-pipeline.json": "5b076e099d5332f3d30a2dfb1399e343283d26bab0dc4c696612095b10ba4e89",
-    "docs/audit/nvs-powercut.json": "1ca5c3456a0e684db3b6a871e51ca038dcde85010139aeb0488b877b735fc1d0",
-    "docs/audit/firmware-recovery.json": "27ba5a1c22bdf562844b2a9b033175f7e622dd7e3795f6567678d4bf001c3468",
-    "docs/audit/analog-waveform.json": "bca81e9c354b6cce62f215134c53ad6a014af8922455f0364d682960c172c74c",
+    "docs/audit/gpio-mode-policy.json": "5e2cbf80f6865548ab358d28c38d32115870d78c8b5a0d445726cd08383317c6",
+    "docs/audit/scan-control.json": "72387cdbdb437147147d8245ebd3ef3c6091fbd1769a1251b3c8f1e0d56674a9",
+    "docs/audit/key-pipeline.json": "978a88d19352e2e7f47ad863c5b188eded72953b310d7d9c77a15b0452fc8365",
+    "docs/audit/nvs-powercut.json": "5e270a4f5df7ddfa600691c2b730679425f2148bf1d3b51784715d5b733d40ca",
+    "docs/audit/firmware-recovery.json": "9dae81d2826e5218a6eb9159a7ce163b161e07fd0ab377c9c4840fe0813fa0f2",
+    "docs/audit/analog-waveform.json": "ccbd5d80b0f13a5a731947d6a406696a0c90ccc00a804483f36686009a49d803",
     "docs/audit/calibration.json": "7bd498d4b0da480c99e8ae7a72c971856a3fdd69f32a8a7343cca6866f49b092",
-    "docs/audit/usb-event-policy.json": "9dd9634eb2b2cf768cf045f8e5d1f6f5715423c4003aa2cc572862585c647771",
-    "docs/audit/yeti60-target-build.json": "fd2d5dfceb93c2d4f87727b5fed9f91eb2c577690145643ee6bedfe12c4a8879",
-    "docs/audit/yeti60-target-check.json": "b2ec0d41f916e984cba41f7ee60621fae2486ef34474f19619af19ea4f730a80"
+    "docs/audit/usb-event-policy.json": "682415ba17ae9aca68a657ffb9dfd53f426c4c80768835071dd7bd5afe04b406",
+    "docs/audit/yeti60-target-build.json": "9d1b552717910599545f58c9d02bc846a024f1d70c8b824b792e0dddb025bbd9",
+    "docs/audit/yeti60-target-check.json": "e3758a6cf396a7beebbfa1b40a7d60595a64a567254d95f9fe8466c135aa44af"
   },
   "source_sha256": {
     "scripts/check_yeti60_firmware_suite.py": "b45ad04bfcd65e77e93ed7603f8353b6f139c9fc0924d68ffa8d60ddcc94c867"

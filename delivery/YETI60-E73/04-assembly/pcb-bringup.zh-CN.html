@@ -7,12 +7,12 @@
 <li><strong>75 件位号与规格对照表</strong>：<a href="../03-bom/mainboard-purchase.zh-CN.csv"><code>hardware/e73-hhkb-corner/mainboard-purchase.zh-CN.csv</code></a></li>
 </ul>
 <hr />
-<h2 id="印刷锡膏与焊接前的四条铁律">印刷锡膏与焊接前的四条铁律</h2>
+<h2 id="印刷锡膏与焊接前的三条铁律">印刷锡膏与焊接前的三条铁律</h2>
 <ol>
 <li><strong>先做裸板目检与开短路复核</strong>：
 <ul>
 <li>检查板框尺寸（<code>285.0 × 94.6 mm</code>）、正面 60 个静电容沉金电极平整度、双面盖油过孔以及 <code>U5</code>、<code>U6</code>、<code>C42</code>、<code>SW1</code> 处的阻焊桥完整性。</li>
-<li>用万用表电阻档确认裸板 <code>+3.3V</code>、<code>USB_5V</code>、<code>VSYS</code>、<code>VBAT</code> 对 <code>GND</code> 均无短路。</li>
+<li>用万用表电阻档确认裸板 <code>+3.3V</code>、<code>USB_5V</code>（<code>VBUS</code>／<code>USB_FEED</code>）、<code>VSYS</code>、<code>BAT_CELL</code>（电池正极）对 <code>GND</code> 均无短路。</li>
 </ul>
 </li>
 <li><strong>严禁给 <code>JP1</code> 与 <code>J3</code> 上锡</strong>：

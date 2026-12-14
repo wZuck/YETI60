@@ -4,8 +4,9 @@ import hashlib,json,os,subprocess,tempfile,sys,re
 from pathlib import Path
 import pcbnew as pcb
 from kicad_sexpr import loads,dumps,children,child,Atom
+from yeti60_tools import find_kicad_3dmodels, find_kicad_cli
 ROOT=Path(__file__).resolve().parents[1];UP=ROOT/'hardware/usb-daughterboard/upstream';WORK=ROOT/'.assembly-work/daughterboard';WORK.mkdir(parents=True,exist_ok=True)
-CLI=os.environ.get('KICAD_CLI','/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli');MODELS=Path(os.environ.get('KICAD10_3DMODEL_DIR','/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels'))
+CLI=find_kicad_cli();MODELS=Path(find_kicad_3dmodels())
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def normalize_step(path):
     # KiCad/OpenCascade emits presentation styles in a nondeterministic order.

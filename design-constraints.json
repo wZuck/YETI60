@@ -7,7 +7,7 @@
     "rear_definition": "Esc and number-row side, away from the typist",
     "front_definition": "spacebar side, near the typist",
     "front_port_allowed": false,
-    "connector_path": "rear-daughterboard-to-J1",
+    "connector_path": "rear-daughterboard-to-J4-and-J5-to-J1-power-bridge",
     "onboard_USB1_external_port_allowed": false,
     "pcb_frame": "top view, X left-to-right, Y rear-to-front",
     "baseline_rear_row_references": [
@@ -33,8 +33,8 @@
   "signal_interference_analysis": {
     "phase": "after PCB design completion",
     "blocking_current_layout": true,
-    "status": "antenna-projections-remediated-USB-and-physical-qualification-open",
-    "report": "docs/testing/interference.md"
+    "status": "corner07-routed-plate-antenna-overlap-and-physical-qualification-open",
+    "report": "docs/development/corner-review.md"
   },
   "open_requirements": [
     {
@@ -85,7 +85,7 @@
     {
       "id": "signal-interference",
       "status": "open",
-      "description": "Both native antenna projections now clear host copper and original plate metal; E73 region remains provisional. USB protection branch layout, complete USB SI, RF and physical immunity qualification remain open"
+      "description": "E73 CORNER-07 provisional antenna band clears host PCB copper but remains covered by the 304 stainless steel plate (39 mm^2 at 1.10 mm Z clearance); USB SI, BLE 2-3 m range, and physical immunity qualification remain open"
     }
   ],
   "fabrication": {
@@ -96,5 +96,5 @@
     "blind_buried_vias_allowed": false,
     "resin_fill_copper_cap_required": false
   },
-  "PCB_geometry_control": "Original front signal/ground lands and 29 mounting centers retained; controlled rounded RF wing and internal case relief documented in mechanical/rf-remediation.json"
+  "PCB_geometry_control": "Straight 285.0 x 94.6 mm ordinary 4-layer outline restored; 60 active HHKB electrodes retained (unused SW72/SW73 removed) and 28 PCB mounts installed (H26 unused)"
 }

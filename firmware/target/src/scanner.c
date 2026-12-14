@@ -122,7 +122,10 @@ static void gpio(void *ctx, uint8_t pin, enum yeti_mode mode) {
 }
 static void wait_us(void *ctx, uint32_t us) {
   ARG_UNUSED(ctx);
-  k_busy_wait(us);
+  if (us >= 1000)
+    k_sleep(K_USEC(us));
+  else
+    k_busy_wait(us);
 }
 /* nRF52840 single-ended 12-bit SAADC outputs signed two's-complement counts and
  * can legitimately return small negative values near 0 V (unused matrix slots or
@@ -340,8 +343,10 @@ static void run(void *a, void *b, void *c) {
                  pressed_row, pressed_col, stats->count, stats->minimum, stats->maximum);
         }
       }
-      if (!calibrated)
+      if (!calibrated) {
         memset(core.matrix, 0, sizeof(core.matrix));
+        memset(core.count, 0, sizeof(core.count));
+      }
       bool changed = false;
       for (unsigned row = 0; row < YETI_ROWS; row++) {
         uint16_t bits = previous[row] ^ core.matrix[row];
@@ -382,7 +387,7 @@ static void run(void *a, void *b, void *c) {
                              : CONFIG_YETI60_ACTIVE_SCAN_MS));
   }
 }
-K_THREAD_DEFINE(scan_thread, 4096, run, NULL, NULL, NULL, 10, 0, 0);
+K_THREAD_DEFINE(scan_thread, 4096, run, NULL, NULL, NULL, 2, 0, 0);
 static int configure(const struct device *dev, kscan_callback_t cb) {
   ARG_UNUSED(dev);
   callback = cb;
